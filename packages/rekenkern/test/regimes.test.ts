@@ -97,6 +97,13 @@ describe("overgangsrecht art. 78ff Pw", () => {
     expect(v.bedrag.toFixed(2)).toBe("289.00");
     expect(lezer.gebruikt.find((g) => g.id === "pw.vrijlating_n.maximum")?.geldigVan).toBe("2026-07-01");
   });
+  it("lid 2: het oude onderdeel n gaat voor de medische urenbeperking", () => {
+    expect(vrijlating(l(), { ...vraag, nettoArbeid: D(2000), overgang: "n", medischUrenbeperkt: true }).bedrag.toFixed(2)).toBe("289.00");
+  });
+  it("na het oude onderdeel n: wel de toets vooraf bij een medische urenbeperking", () => {
+    const v = vrijlating(l(), { ...vraag, fase: "later", nettoArbeid: D(1500), overgang: "n", medischUrenbeperkt: true, huishoudinkomen: D(1500), norm: D(1450) });
+    expect(v.bedrag.toFixed(2)).toBe("0.00");
+  });
   it("lid 2: na 12 maanden na 1 januari 2027 vervalt het overgangsrecht", () => {
     const v = vrijlating(l("2028-01-01"), { ...vraag, nettoArbeid: D(2000), overgang: "n" });
     expect(v.bedrag.toFixed(2)).toBe("300.00"); // gewone bijverdienregeling, 15%
