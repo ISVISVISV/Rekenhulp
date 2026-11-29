@@ -26,11 +26,11 @@ export const CITATEN = {
       "Een aantal inwoners is uitgesloten om een aanvraag te doen voor een Sleutelpas, dat zijn: a. Inwoners die in detentie of een instelling te verblijven. […] c. Inwoners die uit Rijkskas bekostigd onderwijs volgen en in verband daarmee aanspraak kunnen maken op studiefinanciering op grond van de Wet studiefinanciering 2000 of de Wet tegemoetkoming onderwijsbijdrage en schoolkosten, tenzij deze persoon zorgt draagt over een ten laste komend kind en het gezinsinkomen niet meer bedraagt dan 130% van het sociaal minimum. […] De Sleutelpas wordt ambtshalve toegekend aan inwoners, die: a. Een algemene bijstandsuitkering ontvangen vanuit de Participatiewet; b. Een uitkering ontvangen vanuit de IOAW, IOAZ of Bbz;",
   },
   kindtegoedKind: {
-    titel: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 1.1 d",
-    url: "https://zoek.officielebekendmakingen.nl/gmb-2025-508798.html",
-    versie: "geldend vanaf 1 januari 2026",
+    titel: "Leiden, Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, art. 1.1",
+    url: "https://lokaleregelgeving.overheid.nl/CVDR770178",
+    versie: "geldend vanaf 1 januari 2027",
     tekst:
-      "Kind: de minderjarige (tot 18 jaar) die op moment van aanvraag op hetzelfde adres woont als de rechthebbende en voor wie kinderbijslag wordt ontvangen zoals bedoeld in de Algemene Kinderbijslagwet, of zal worden ontvangen vanaf het eerstvolgende kwartaal of het pleegkind waarvoor een pleegkindvergoeding wordt ontvangen.",
+      "Kind: de minderjarige (tot 18 jaar) die op moment van aanvraag in de BRP op hetzelfde woonadres of briefadres staat ingeschreven als de rechthebbende en voor wie kinderbijslag wordt ontvangen zoals bedoeld in de Algemene Kinderbijslagwet, of zal worden ontvangen vanaf het eerstvolgende kwartaal of het pleegkind waarvoor een pleegkindvergoeding wordt ontvangen.",
   },
   volwassenentegoed: {
     titel: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 3.4",

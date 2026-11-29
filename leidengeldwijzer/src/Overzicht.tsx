@@ -22,12 +22,12 @@ const HULP = { kop: "Als u het nodig heeft", uitleg: "Dit hangt af van uw situat
 const REDEN: Partial<Record<Kans, string>> = { ja: "Waarom waarschijnlijk wel?", misschien: "Waarom misschien?", nee: "Waarom waarschijnlijk niet?" };
 
 /**
- * De regelingen die u via de Sleutelpas krijgt: het Kindtegoed en de laptop (Beleidsregels Sleutelpas 2026, hoofdstuk 2 en art. 3.2).
+ * De regelingen die u via de Sleutelpas krijgt: het Kindtegoed, de laptop en de koelkast of wasmachine (hoofdstuk 2, art. 3.2 en 3.4).
  * Zwemles en het Volwassenenfonds staan er bewust niet bij. Ze staan wel in dezelfde beleidsregels (art. 3.3 en 3.4),
  * maar u vraagt ze aan bij het Jeugdfonds Sport & Cultuur of via een tussenpersoon. Zo staat het op de pagina van de gemeente
  * (Hulp bij kosten sport en cultuur). Zwemles heeft ook een andere grens (140%) dan de Sleutelpas (130%).
  */
-const OP_DE_PAS = ["kindtegoed", "laptop"];
+const OP_DE_PAS = ["kindtegoed", "laptop", "witgoed"];
 
 type Blok = "sleutelpas" | "gemeente" | "svb" | "uwv" | "toeslagen";
 /** De volgorde van de blokken: eerst Leiden (met de Sleutelpas erin), dan het Rijk. */

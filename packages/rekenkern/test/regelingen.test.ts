@@ -73,7 +73,7 @@ describe("grenzen van de gemeente", () => {
   });
 });
 
-describe("Sleutelpas, Kindtegoed, laptop en zwemles", () => {
+describe("Sleutelpas, Kindtegoed, laptop en koelkast of wasmachine (regels van 2027)", () => {
   it("niet in een instelling (art. 2.2 a)", () => {
     expect(kans(invoer({ wonen: "instelling" }), "sleutelpas")).toBe("nee");
   });
@@ -91,20 +91,26 @@ describe("Sleutelpas, Kindtegoed, laptop en zwemles", () => {
     const laag = uitslag(checkRegelingen(invoer({ aanvrager: { leeftijd: 40, inkomen: { loon: 1200 } } })), "sleutelpas")!;
     expect(laag.waarom).not.toContain("schuldregeling");
   });
-  it("Kindtegoed per leeftijd: € 150 + € 350 + € 550 = € 1.050", () => {
+  it("Kindtegoed per leeftijd: € 150 + € 400 + € 550 = € 1.100", () => {
     const u = uitslag(checkRegelingen(invoer({ kinderen: [{ leeftijd: 2 }, { leeftijd: 8 }, { leeftijd: 15 }], kinderbijslag: true })), "kindtegoed")!;
-    expect(u.bedrag).toBe("€ 1.050 per jaar");
+    expect(u.bedrag).toBe("€ 1.100 per jaar");
   });
   it("Kindtegoed niet zonder kinderbijslag (art. 1.1 d)", () => {
     expect(kans(invoer({ kinderen: [{ leeftijd: 8 }], kinderbijslag: false }), "kindtegoed")).toBe("nee");
   });
   it("laptop: 1 voor de kinderen van 4 tot en met 11 samen, 1 per kind van 12 tot en met 17", () => {
     const u = uitslag(checkRegelingen(invoer({ kinderen: [{ leeftijd: 5 }, { leeftijd: 9 }, { leeftijd: 13 }, { leeftijd: 16 }], kinderbijslag: true })), "laptop")!;
-    expect(u.bedrag).toBe("3 laptops per 5 jaar");
+    expect(u.bedrag).toBe("3 laptops per 4 jaar");
   });
-  it("zwemles alleen met een kind van 5 jaar of ouder", () => {
-    expect(kans(invoer({ kinderen: [{ leeftijd: 4 }], kinderbijslag: true }), "zwemles")).toBeUndefined();
-    expect(kans(invoer({ kinderen: [{ leeftijd: 5 }], kinderbijslag: true }), "zwemles")).toBe("ja");
+  it("Kindtegoed alleen tot 130%, net als de gratis Sleutelpas (art. 2.1)", () => {
+    const tussen = invoer({ aanvrager: { leeftijd: 40, inkomen: { loon: 2300 } }, kinderen: [{ leeftijd: 8 }], kinderbijslag: true });
+    expect(kans(tussen, "sleutelpas")).toBe(kans(tussen, "kindtegoed"));
+  });
+  it("koelkast of wasmachine: zelfde uitslag als de gratis Sleutelpas (art. 3.4)", () => {
+    for (const i of [invoer({}), invoer({ wonen: "instelling" }), invoer({ aanvrager: { leeftijd: 40, inkomen: { loon: 2500 } } })]) {
+      expect(kans(i, "witgoed")).toBe(kans(i, "sleutelpas"));
+    }
+    expect(uitslag(checkRegelingen(invoer({})), "witgoed")!.bedrag).toContain("500");
   });
 });
 
@@ -587,7 +593,7 @@ describe("bij elke uitslag staat waarom", () => {
 
   it("met een eigen bedrijf staat het bedrijf als reden bij elke Leidse regeling die daardoor misschien is", () => {
     const zzp = checkRegelingen(voorbeelden[0]);
-    for (const id of ["sleutelpas", "kindtegoed", "laptop", "zwemles", "volwassenenfonds", "gemeentepolis", "ovpas"]) {
+    for (const id of ["sleutelpas", "kindtegoed", "laptop", "witgoed", "volwassenenfonds", "gemeentepolis", "ovpas"]) {
       const u = uitslag(zzp, id)!;
       expect(u.kans, id).toBe("misschien");
       expect(u.waarom, id).toContain("U heeft een eigen bedrijf.");

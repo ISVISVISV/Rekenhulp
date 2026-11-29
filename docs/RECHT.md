@@ -291,8 +291,9 @@ De gemeente noemt op [Hulp bij laag inkomen](https://gemeente.leiden.nl/inwoners
 | Vermogen | Geen vermogensgrens. Alleen bij ondernemers gelden privé-onttrekkingen als vermogen (art. 4.3 c) | ✓ | idem |
 | Uitgesloten | Detentie of instelling, geen geldig verblijfsrecht (behalve azc), studenten met studiefinanciering of tegemoetkoming (behalve met een kind ten laste en inkomen tot 130%), sommige EU-studenten en studievergunningen (art. 2.2) | ✓ | idem |
 | Automatisch | Wie bijstand, IOAW, IOAZ of Bbz krijgt, krijgt de pas zonder aanvraag (art. 3.1) | ✓ | idem |
-| Kindtegoed | Voor kinderen tot 18 met kinderbijslag (of pleegkindvergoeding) op hetzelfde adres. € 150 (0 t/m 3), € 350 (4 t/m 11), € 550 (12 t/m 17) (art. 1.1 d, 2.2) | ✓ | [Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, CVDR747564](https://lokaleregelgeving.overheid.nl/CVDR747564/1) |
-| Kindtegoed tussen 130% en 140% | Wel Kindtegoed, geen gratis Sleutelpas (art. 4.1 a) | ✓ | idem |
+| Kindtegoed | Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). Met een gratis Sleutelpas, dus tot 130% (art. 2.1). Voor kinderen tot 18 met kinderbijslag (of pleegkindvergoeding) op hetzelfde adres. € 150 (0 t/m 3), € 400 (4 t/m 11), € 550 (12 t/m 17) (art. 1.1, 2.2). Wie vóór 1 oktober 12 wordt, krijgt het bedrag voor 12 t/m 17 (art. 2.2.1); Leidengeldwijzer rekent met de leeftijd die is ingevuld. Ook voor zwemles voor diploma B en C, niet voor diploma A (art. 2.3 en 2.4) | ✓ | [Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, CVDR770178](https://lokaleregelgeving.overheid.nl/CVDR770178) |
+| Aanvullend Kindtegoed | Als het Kindtegoed niet genoeg is: aanvragen bij Incluzio of het Jeugdfonds Sport en Cultuur. Eén keer per kind per jaar, niet voor 0 t/m 3 jaar, hoogstens € 200 (schoolspullen en overblijven), € 200 (fiets), € 500 (sport), € 600 (cultuur) (art. 3.3). Leidengeldwijzer noemt het bij het Kindtegoed | ✓ | idem |
+| Koelkast of wasmachine | € 500 op de Sleutelpas, één keer per huishouden, vanaf 18 jaar, met een gratis Sleutelpas; 400 tegoeden in 2027, eerste ronde vanaf 1 februari 2027 (art. 3.4). Leidengeldwijzer geeft dezelfde uitslag als de Sleutelpas | ✓ | idem |
 | Volwassenentegoed | "Inwoners met een inkomen tot 120% van het WSM komen in aanmerking voor een Volwassenentegoed" (art. 3.4 a). Boven de 18 jaar aanvragen bij het Volwassenenfonds Sport en Cultuur (art. 3.4 c). "Het maximale tegoed dat het Volwassenenfonds kan toekennen is €250,-" (art. 3.4 e). Het Volwassenentegoed en het Volwassenenfonds zijn dus één regeling | ✓ | [Gemeenteblad 2025, 508798](https://zoek.officielebekendmakingen.nl/gmb-2025-508798.html) |
 | Aanvullend Kindtegoed | Wijziging van 27 oktober 2026, geldt vanaf 1 januari 2027 (CVDR747564, versie 2; de rest van de beleidsregels is gelijk gebleven): per aanvraag hoogstens € 350 schoolspullen, € 350 fiets, € 480 tussenschoolse opvang, € 500 sport, € 600 cultuur, alleen als het Kindtegoed niet genoeg is | ✓ (aanvullend, niet automatisch) | [Gemeenteblad 2026, 496852](https://zoek.officielebekendmakingen.nl/gmb-2026-496852.pdf) |
 
@@ -322,14 +323,6 @@ De gemeente noemt op [Hulp bij laag inkomen](https://gemeente.leiden.nl/inwoners
 | Inkomen | "tot 120% van het sociaal minimum". Netto per maand zonder vakantiegeld: alleenstaand 18 tot 21 € 399,48, alleenstaand 21 tot AOW € 1.618,18, getrouwd of samenwonend 21 tot AOW € 2.311,68, alleenstaand in een instelling € 512,36, alleenstaand AOW € 1.809,57, getrouwd of samenwonend AOW € 2.480,75 | ✓ | [Gemeente Leiden, hulp bij kosten sport en cultuur](https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen/hulp-bij-kosten-sport-en-cultuur/) |
 | Vermogen | Niet genoemd | ? | idem |
 | Bedrag | Een sport- of cultuuractiviteit tot € 250 per jaar, via een tussenpersoon | ✓ | idem |
-
-#### Jeugdfonds Sport & Cultuur, zwemles
-
-| Voorwaarde | Uit de bron | Status | Bron |
-| --- | --- | --- | --- |
-| Inkomen | "maximaal 140% van het sociaal minimum". Netto per maand zonder vakantiegeld: eenoudergezin 21 tot AOW € 1.864,00, eenoudergezin AOW € 2.081,04, tweeoudergezin 21 tot AOW € 2.662,83, tweeoudergezin AOW € 2.851,73 | ✓ | idem |
-| Leeftijd | Kinderen vanaf 5 jaar | ✓ | idem |
-| Bedrag | Zwemdiploma A helemaal, B of C € 250 | ✓ | idem |
 
 #### Gratis openbaar vervoer
 
@@ -362,7 +355,7 @@ De gemeente noemt op [Hulp bij laag inkomen](https://gemeente.leiden.nl/inwoners
 | Voorwaarde | Uit de bron | Status | Bron |
 | --- | --- | --- | --- |
 | Inkomen 130% | Netto per maand zonder vakantiegeld: eenoudergezin 21 tot AOW € 1.753,04, eenoudergezin AOW € 1.960,36, tweeoudergezin 21 tot AOW € 2.504,32, tweeoudergezin AOW € 2.687,48 | ✓ | [Gemeente Leiden, hulp bij kosten schoolgaande kinderen](https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen/hulp-bij-kosten-schoolgaande-kinderen/) |
-| Laptop | Een voucher op de Sleutelpas: kinderen van 4 t/m 11 één laptop per huishouden per 5 jaar, kinderen van 12 t/m 17 elk een laptop per 5 jaar | ✓ | idem |
+| Laptop | Op de Sleutelpas: kinderen van 4 t/m 11 één laptop per huishouden per 4 jaar, kinderen van 12 t/m 17 elk een laptop per 4 jaar (art. 3.2, regels van 2027) | ✓ | [Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, CVDR770178](https://lokaleregelgeving.overheid.nl/CVDR770178) |
 
 #### Kinderopvangtoeslag: wie kan het krijgen
 
@@ -429,7 +422,7 @@ Per regeling een korte lijst, alleen uit de bron van de organisatie die de regel
 | Bijstand | gemeente.leiden.nl, Bijstandsaanvraag voorbereiden: "Dit hebt u altijd nodig" |
 | Zorgtoeslag, kindgebonden budget, huurtoeslag, kinderopvangtoeslag | belastingdienst.nl, "Hoe moet ik … aanvragen?": aanvraag voorbereiden |
 
-Geen lijst bij de AIO-aanvulling, de toeslag van UWV, de Gemeentepolis, het Volwassenenfonds, zwemles, bijzondere bijstand en kinderbijslag: de bronnen noemen geen papieren.
+Geen lijst bij de AIO-aanvulling, de toeslag van UWV, de Gemeentepolis, het Volwassenenfonds, de koelkast of wasmachine, bijzondere bijstand en kinderbijslag: de bronnen noemen geen papieren.
 
 #### Als u het nodig heeft
 

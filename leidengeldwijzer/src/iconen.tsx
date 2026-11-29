@@ -95,6 +95,12 @@ const PADEN: Record<string, ReactNode> = {
       <path d="M16.5 13v4M16.5 17l-1.5 4M16.5 17l1.5 4M13.5 12l3 2.2 3-1" />
     </>
   ),
+  koelkast: (
+    <>
+      <rect x="6" y="3" width="12" height="18" rx="2" />
+      <path d="M6 10h12M9 6v2M9 13v3" />
+    </>
+  ),
   pijl: <path d="M9 6l6 6-6 6" />,
   kruis: <path d="M6 6l12 12M18 6L6 18" />,
   vink: <path d="M5 12.5l4.5 4.5L19 7.5" />,
@@ -112,7 +118,7 @@ const PADEN: Record<string, ReactNode> = {
 const BIJ: Record<string, keyof typeof PADEN> = {
   kindtegoed: "kind",
   laptop: "laptop",
-  zwemles: "zwem",
+  witgoed: "koelkast",
   volwassenenfonds: "sport",
   gemeentepolis: "hart",
   ovpas: "bus",

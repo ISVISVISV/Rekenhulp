@@ -5,11 +5,11 @@ Gemaakt met `npm run audit:leidengeldwijzer` met rekendatum 2026-11-21. 23 perso
 | Controle | Aantal keer | Niet goed |
 | --- | --- | --- |
 | Formulier keurt de persoon goed | 23 | 0 |
-| Elke uitslag staat op de pagina | 353 | 0 |
-| Reden en bron bij elke regeling | 330 | 0 |
-| Links naar officiële sites | 265 | 0 |
-| Grens past bij de groep | 91 | 0 |
-| Grens past bij het inkomen | 91 | 0 |
+| Elke uitslag staat op de pagina | 370 | 0 |
+| Reden en bron bij elke regeling | 347 | 0 |
+| Links naar officiële sites | 279 | 0 |
+| Grens past bij de groep | 105 | 0 |
+| Grens past bij het inkomen | 105 | 0 |
 | Geen ; in teksten | 23 | 0 |
 | Bedragen met een punt | 23 | 0 |
 | Geen kapotte tekst | 23 | 0 |

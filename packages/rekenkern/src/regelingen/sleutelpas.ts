@@ -1,6 +1,7 @@
 /**
- * De Sleutelpas en wat erop staat (Beleidsregels Sleutelpas 2026 van de gemeente Leiden):
- * de pas zelf, het Kindtegoed, de laptop, zwemles en het Volwassenenfonds Sport & Cultuur.
+ * De Sleutelpas en wat erop staat (Beleidsregels Sleutelpas 2026 en Beleidsregels Kindtegoed en minimaregelingen
+ * Sleutelpas, vanaf 2027): de pas zelf, het Kindtegoed, de laptop, de koelkast- en wasmachineregeling en het
+ * Volwassenenfonds Sport & Cultuur. De regels van 2027 gelden hier al (besluit van de beheerder, 29 november 2026).
  */
 import { CITATEN } from "../citaten.ts";
 import { NUL } from "../geld.ts";
@@ -48,7 +49,7 @@ export function sleutelpas(c: Context): MogelijkeUitslag {
   return { ...basis, kans, bronnen: c.metGrensBronnen(bronnen, t), waarom };
 }
 
-/** Kindtegoed (art. 2.2): per kind jonger dan 18 met kinderbijslag, tot 140%. Tussen 130% en 140% zonder gratis pas. */
+/** Kindtegoed (art. 2.1 en 2.2): per kind jonger dan 18 met kinderbijslag, met een gratis Sleutelpas (tot 130%). */
 export function kindtegoed(c: Context): MogelijkeUitslag {
   const { l, invoer, minderjarig } = c;
   if (minderjarig.length === 0) return undefined;
@@ -62,7 +63,7 @@ export function kindtegoed(c: Context): MogelijkeUitslag {
     naam: "Kindtegoed",
     groep: "gemeente" as const,
     bedrag: `${heel(totaal)} per jaar`,
-    wat: "U krijgt geld op de Sleutelpas. Daarmee betaalt u schoolspullen, sport en cultuur voor uw kinderen.",
+    wat: "U krijgt geld op de Sleutelpas. Daarmee betaalt u schoolspullen, sport en cultuur voor uw kinderen. Ook zwemles voor diploma B en C. Is het Kindtegoed niet genoeg? Dan kunt u bij Incluzio of het Jeugdfonds Sport & Cultuur extra tegoed aanvragen.",
     bronnen,
     aanvragen: { tekst: "Meer informatie en aanvragen", url: URL.sleutelpas },
   };
@@ -114,24 +115,24 @@ export function laptop(c: Context): MogelijkeUitslag {
   };
 }
 
-/** Zwemles (art. 3.3): kinderen vanaf 5 jaar, tot 140%. */
-export function zwemles(c: Context): MogelijkeUitslag {
-  const { l, invoer, minderjarig } = c;
-  if (minderjarig.length === 0) return undefined;
-  const vanaf = l.aantal("leiden.zwemles.minimumleeftijd");
-  if (!minderjarig.some((k) => vanaf.lte(k.leeftijd))) return undefined;
-  const t = c.toets("leiden.zwemles.inkomensgrens");
-  const bc = heel(l.bedrag("leiden.zwemles.diploma_bc"));
+/**
+ * Koelkast- en wasmachineregeling 2027 (art. 3.4): € 500 op de Sleutelpas, voor iedereen met een gratis pas.
+ * Een aparte inkomenstoets is er niet: de gratis Sleutelpas is het bewijs. De uitslag volgt die van de Sleutelpas.
+ */
+export function witgoed(c: Context): MogelijkeUitslag {
+  const { l } = c;
+  const pas = sleutelpas(c);
+  if (!pas) return undefined;
   return {
-    id: "zwemles",
-    naam: "Zwemles",
+    id: "witgoed",
+    naam: "Koelkast of wasmachine",
     groep: "gemeente",
-    kans: invoer.kinderbijslag === false ? "nee" : c.kansMetBedrijf(t),
-    bedrag: `Diploma A: alles betaald. Diploma B of C: ${bc}.`,
-    wat: `Dit is voor kinderen vanaf ${vanaf.toString()} jaar. U vraagt het aan bij het Jeugdfonds Sport & Cultuur.`,
-    waarom: invoer.kinderbijslag === false ? "Zwemles is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt." : c.waaromMetBedrijf(t),
-    aanvragen: { tekst: "Meer informatie", url: URL.sportCultuur },
-    bronnen: invoer.kinderbijslag === false ? [CITATEN.kindtegoedKind] : c.metGrensBronnen(bron(l, "leiden.zwemles.inkomensgrens"), t),
+    kans: pas.kans,
+    bedrag: `${heel(l.bedrag("leiden.witgoed.bedrag"))}, één keer per huishouden`,
+    wat: "Op de Sleutelpas komt geld voor een nieuwe, zuinige koelkast of wasmachine. U levert het oude apparaat in. Er zijn 400 tegoeden. Aanvragen kan vanaf 1 februari 2027. Op is op.",
+    waarom: pas.kans === "nee" ? `Dit is voor mensen met een gratis Sleutelpas. ${pas.waarom}` : `Dit is voor iedereen met een gratis Sleutelpas. ${pas.waarom}`,
+    aanvragen: { tekst: "Meer informatie", url: URL.sleutelpas },
+    bronnen: [...bron(l, "leiden.witgoed.bedrag"), ...pas.bronnen],
   };
 }
 
