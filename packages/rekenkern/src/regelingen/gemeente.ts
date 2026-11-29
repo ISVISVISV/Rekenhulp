@@ -5,7 +5,7 @@
 import { CITATEN } from "../citaten.ts";
 import { D, euro, type Bedrag } from "../geld.ts";
 import { regimeOp } from "../regimes.ts";
-import { URL, bron, heel, heeft, totaalVan, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
+import { URL, bron, heel, heeft, nettoInkomen, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
 import type { Context } from "./context.ts";
 import type { CheckPersoon } from "./types.ts";
 
@@ -312,8 +312,8 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
         ? zonderVakantiegeld(l.bedrag("pw.norm.alleenstaande"))
         : zonderVakantiegeld(l.bedrag("pw.norm.gehuwden").times(l.breuk("pw.niet_rechthebbende.deel")));
   const normbedrag = l.bedrag(invoer.wonen === "inwonend" ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend");
-  const inkomen = D(totaalVan(ander))
-    .plus(D(totaalVan(student)))
+  const inkomen = nettoInkomen(l, ander)
+    .plus(nettoInkomen(l, student))
     .minus(D(student.inkomen.studiefinanciering ?? 0))
     .plus(normbedrag);
   const bronnen = [

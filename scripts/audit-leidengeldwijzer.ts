@@ -17,7 +17,7 @@ import { Controles, bestandsnaam, browserMetPaginas, optie, overlapIn, pagina, r
 import { PERSONEN, REKENDATUM, formulier, type Persoon, type Verwachting } from "../audit/leidengeldwijzer/personen.ts";
 import { willekeurigePersonen } from "../audit/leidengeldwijzer/willekeurig.ts";
 import type { Formulier } from "../leidengeldwijzer/src/formulier.ts";
-import type { CheckInvoer } from "../packages/rekenkern/src/index.ts";
+import { Lezer, standaardRegels, type CheckInvoer } from "../packages/rekenkern/src/index.ts";
 
 const wortel = join(dirname(fileURLToPath(import.meta.url)), "..");
 const map = join(wortel, "audit", "leidengeldwijzer");
@@ -72,9 +72,12 @@ async function main() {
     return { ...w, tekst: `${afdruk}\n\n## Uitleg per regeling (op het scherm, in het venster)\n\n${w.uitleg}`, afdruk, overlap, nietOpPapier };
   }
 
-  /** Het inkomen van het huishouden per maand, zoals de gemeente het telt (zonder bijstand). */
+  /** Het inkomen van het huishouden per maand, zoals de gemeente het telt (zonder bijstand). Partneralimentatie na aftrek van het tarief van de eerste schijf (art. 31 lid 3 Pw). */
+  const schijf1 = Number(new Lezer(standaardRegels, REKENDATUM).schijven("ib.box1.schijven")[0].percentage);
   const huishoudinkomen = (i: CheckInvoer) =>
-    i.bijstand ? undefined : [i.aanvrager, i.partner].filter(Boolean).reduce((s, p) => s + Object.values(p!.inkomen).reduce((t, x) => t + (x ?? 0), 0), 0);
+    i.bijstand
+      ? undefined
+      : [i.aanvrager, i.partner].filter(Boolean).reduce((s, p) => s + Object.values(p!.inkomen).reduce((t, x) => t + (x ?? 0), 0) - (p!.inkomen.partneralimentatie ?? 0) * schijf1, 0);
   const getal = (x: string) => Number(x.replace(/\./g, "").replace(",", "."));
 
   function controleer(p: Persoon, waar: string, w: Awaited<ReturnType<typeof bekijk>>) {

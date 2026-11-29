@@ -13,7 +13,7 @@ Geld en bezit: betaalrekening € 0, spaarrekening € 0, voertuigen geen, beleg
 
 Overzicht van 21 november 2026. Leidengeldwijzer versie 0.4.0.
 
-Dit kunt u waarschijnlijk krijgen (9)
+Dit kunt u waarschijnlijk krijgen (10)
 GEMEENTE LEIDEN
 Sleutelpas
 Kindtegoed
@@ -25,6 +25,7 @@ Diploma A: alles betaald. Diploma B of C: € 250.
 Sport en cultuur voor volwassenen
 tot € 250 per jaar
 Zorgverzekering van de gemeente
+Gratis OV-pas
 DIENST TOESLAGEN
 Zorgtoeslag
 ongeveer € 129 per maand
@@ -32,9 +33,9 @@ Kindgebonden budget
 ongeveer € 560 per maand
 Huurtoeslag
 ongeveer € 335 per maand
-Dit kunt u waarschijnlijk niet krijgen (4)
+Dit kunt u waarschijnlijk niet krijgen (3)
 
-Gratis OV-pas, Individuele inkomenstoeslag, Toeslag van UWV, Bijstand.
+Individuele inkomenstoeslag, Toeslag van UWV, Bijstand.
 
 Als u het nodig heeft
 
@@ -136,6 +137,11 @@ De Gemeentepolis is de zorgverzekering van de gemeente. Er zit een aanvullende v
 Waarom waarschijnlijk wel?
 Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.618 netto per maand. Vakantiegeld telt niet mee.
 
+Gratis OV-pas
+U reist gratis met de streekbus, buiten de spits. Het aantal passen is beperkt.
+Waarom waarschijnlijk wel?
+Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.348 netto per maand. Vakantiegeld telt niet mee.
+
 Zorgtoeslag
 ongeveer € 129 per maand
 Dit is geld voor de kosten van uw zorgverzekering.
@@ -153,11 +159,6 @@ ongeveer € 335 per maand
 Dit is geld voor uw huur.
 Waarom waarschijnlijk wel?
 Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. Uw geld en bezit zijn niet meer dan € 38.479. Het inkomen van de andere volwassenen in huis telt mee. Hun geld en bezit telt ook mee. Dat rekent Leidengeldwijzer niet uit.
-
-Gratis OV-pas
-U reist gratis met de streekbus, buiten de spits. Het aantal passen is beperkt.
-Waarom waarschijnlijk niet?
-Uw inkomen is hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.348 netto per maand. Vakantiegeld telt niet mee.
 
 Individuele inkomenstoeslag
 € 577, één keer per 12 maanden

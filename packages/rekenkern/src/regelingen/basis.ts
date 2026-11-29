@@ -8,7 +8,17 @@ import { brutoJaarMetAow, brutoMaandUitNetto, brutoUitNetto, brutoUitNettoMetAow
 import type { CheckInvoer, CheckPersoon, Inkomenssoort, Kans, Uitslag, Vermogen, Woonsoort } from "./types.ts";
 
 export const heeft = (p: CheckPersoon, s: Exclude<Inkomenssoort, "geen">) => p.inkomen[s] !== undefined;
-export const totaalVan = (p: CheckPersoon) => Object.values(p.inkomen).reduce((t, x) => t + (x ?? 0), 0);
+const totaalVan = (p: CheckPersoon) => Object.values(p.inkomen).reduce((t, x) => t + (x ?? 0), 0);
+
+/**
+ * Het netto inkomen per maand van een persoon, zoals de bijstand het telt. Partneralimentatie wordt bruto ingevuld en telt
+ * na aftrek van inkomstenbelasting (art. 31 lid 3 Pw): het tarief van de eerste schijf, net als in Leidenwerkt.
+ */
+export function nettoInkomen(l: Lezer, p: CheckPersoon): Bedrag {
+  const alimentatie = D(p.inkomen.partneralimentatie ?? 0);
+  const belasting = alimentatie.gt(0) ? alimentatie.times(D(l.schijven("ib.box1.schijven")[0].percentage)) : NUL;
+  return D(totaalVan(p)).minus(belasting);
+}
 
 const LEIDEN = "https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen";
 export const URL = {

@@ -680,3 +680,13 @@ describe("heffingskorting bij bijstand naast werk (praktijk Leiden, 26 november 
     expect(JSON.stringify(r)).toContain("Over de bijstand wordt dan geen loonheffingskorting berekend");
   });
 });
+
+describe("partneralimentatie telt voor de bijstand na aftrek van belasting (art. 31 lid 3 Pw)", () => {
+  it("€ 1.400 bruto partneralimentatie is netto minder dan de norm: bijstand niet 'waarschijnlijk niet'", () => {
+    const i = invoer({ aanvrager: { leeftijd: 40, inkomen: { partneralimentatie: 1400 } } });
+    expect(kans(i, "bijstand")).not.toBe("nee");
+  });
+  it("€ 2.500 bruto partneralimentatie: waarschijnlijk niet", () => {
+    expect(kans(invoer({ aanvrager: { leeftijd: 40, inkomen: { partneralimentatie: 2500 } } }), "bijstand")).toBe("nee");
+  });
+});
