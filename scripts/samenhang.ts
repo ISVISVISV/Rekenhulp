@@ -34,7 +34,7 @@ const publiccode = lees("publiccode.yml").match(/^softwareVersion:\s*(\S+)/m)?.[
 if (publiccode !== leidenwerkt) fouten.push(`publiccode.yml heeft versie ${publiccode}, package.json heeft ${leidenwerkt}.`);
 const changelog = lees("CHANGELOG.md").match(/^## (\d+\.\d+\.\d+)/m)?.[1];
 if (changelog !== leidenwerkt) fouten.push(`De laatste versie in CHANGELOG.md is ${changelog}, package.json heeft ${leidenwerkt}.`);
-const readme = lees("README.md").match(/Leidenwerkt versie (\S+), Leidengeldwijzer versie (\S+)/);
+const readme = lees("README.md").match(/Leidenwerkt (?:versie )?(\d\S*), Leidengeldwijzer (?:versie )?(\d[^\s.]*(?:\.\d+)*)/);
 const leidengeldwijzer = versie("leidengeldwijzer/package.json");
 if (readme?.[1] !== leidenwerkt || readme?.[2] !== leidengeldwijzer)
   fouten.push(`README.md noemt Leidenwerkt ${readme?.[1]} en Leidengeldwijzer ${readme?.[2]}. Dat moet ${leidenwerkt} en ${leidengeldwijzer} zijn.`);

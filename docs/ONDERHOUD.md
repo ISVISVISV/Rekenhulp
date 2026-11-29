@@ -24,7 +24,7 @@ Bedragen veranderen meestal op **1 januari** en **1 juli**, maar niet altijd. De
 5. **Controleer:** `npm test`. Daarna `npm run docs` (statustabel en proefpersonen bijwerken) en, als snapshots veranderen, een verklaring in de pull request (`docs/CONTROLE.md`, hoofdstuk 8).
 6. **Pull request** openen; na goedkeuring zet de CI de nieuwe versie online.
 
-Gewijzigde **regel** in plaats van bedrag (nieuwe voorwaarde, uitzondering, rekenvolgorde)? Dan hoort de wijziging in de engine, met tests. Voor de bijstand: een nieuw regime in `packages/rekenkern/src/regimes.ts` met een ingangsdatum en de regels in `packages/rekenkern/src/modules/vrijlating.ts`.
+Een gewijzigde **regel** (voorwaarde, uitzondering, rekenvolgorde) hoort in de rekenkern, met tests. Voor de bijstand: een nieuw regime in `packages/rekenkern/src/regimes.ts` met een ingangsdatum en de regels in `packages/rekenkern/src/modules/vrijlating.ts`.
 
 ## 3. Bewaking van wet- en regelgeving
 
@@ -38,7 +38,7 @@ Gewijzigde **regel** in plaats van bedrag (nieuwe voorwaarde, uitzondering, reke
 
 **Niet stil falen.** De bewaking zoekt vanaf de dag voor de laatste geslaagde geplande run, minstens 8 en hoogstens 90 dagen terug. Een gemiste week gaat zo niet verloren. Een antwoord van een zoekdienst zonder aantal resultaten, of met meer dan 50 resultaten, wordt een fout in het issue "[bewaking] Zoekdienst gaf een fout", en niet "niets nieuws".
 
-**Let op:** GitHub zet een geplande workflow uit als er 60 dagen niets in de repository gebeurt. Er komt dan geen melding. Is de repository een tijd stil? Kijk dan bij **Actions → Bewaking wet- en regelgeving** of de workflow nog aan staat, en zet hem zo nodig weer aan.
+**60 dagen:** GitHub zet een geplande workflow zonder melding uit na 60 dagen zonder activiteit in de repository. Na een stille periode: controleren bij **Actions → Bewaking wet- en regelgeving**, en zo nodig weer aanzetten.
 
 Elke vondst wordt een issue met het label `bewaking`. Er komt nooit twee keer een issue voor dezelfde vondst (de sleutel staat onzichtbaar in het issue).
 
@@ -64,6 +64,8 @@ Bedragen gelden altijd per datum. Een oud bestand blijft staan; zo kan de app oo
 De rekentests zien niet wat een gebruiker niet begrijpt. Doe daarom bij elke nieuwe versie met wijzigingen in vragen, teksten of de uitkomst een gebruikerstest met personages, en na het bijwerken van de bedragen voor een nieuw jaar. De werkwijze en de opdracht staan in [CONTROLE.md](CONTROLE.md), hoofdstuk 6.
 
 ## 6. Teksten schrijven
+
+**Documentatie** (README, `docs/`, commentaar in de code) is naslag voor beheerders en ontwikkelaars. Schrijf neutraal en kort: feiten, lijsten en tabellen. Geen vragen aan de lezer ("Wilt u …?"), geen uitleg vooraf van wat iets niet is, en niets twee keer. Wat hieronder staat over A2 en de u-vorm geldt voor de teksten in de apps.
 
 Alle teksten in de rekenhulp zijn in A2-Nederlands, in de stijl van ASD-STE100 (besluit 7 in [BESLUITEN.md](BESLUITEN.md)):
 

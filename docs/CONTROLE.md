@@ -125,7 +125,7 @@ De volledige lijst staat in [RECHT.md](RECHT.md), deel 4. De punten die een uitk
 - **2027.** De bedragen voor 2027 zijn nog niet gepubliceerd. Voor een datum in 2027 rekent de app met de laatste bekende regels en zegt dat erbij.
 - **Praktijk in Leiden.** Een paar keuzes volgen de praktijk en niet een beleidsregel, bijvoorbeeld dat bewoners van een woonvorm met begeleiding niets voor het verblijf betalen. Ze staan bij de betreffende regel in RECHT.md.
 
-Zie je iets dat niet klopt? Maak een melding aan in de repository, met de invoer, de uitkomst van de app en de bron waaruit blijkt wat het moet zijn.
+Een fout melden: een issue in de repository, met de invoer, de uitkomst van de app en de bron waaruit blijkt wat het moet zijn.
 
 ## 6. Gebruikerstest met personages
 
