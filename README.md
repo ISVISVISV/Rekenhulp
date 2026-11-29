@@ -45,7 +45,7 @@ npm run build:los  # één zelfstandig HTML-bestand in leidenwerkt/dist-los
 | `e2e/` | Browsertests |
 | `docs/` | Documentatie, zie hieronder |
 
-Werkwijze: [CONTRIBUTING.md](CONTRIBUTING.md). Overdracht en geautomatiseerde assistenten: [AGENTS.md](AGENTS.md).
+Werkwijze: [AGENTS.md](AGENTS.md).
 
 ## Documentatie
 

@@ -8,7 +8,7 @@ Wat er in algemene zin bij het bijwerken van bedragen hoort, staat in [ONDERHOUD
 
 ## 0. Voor u begint
 
-- Lees de afspraken in [CONTRIBUTING.md](../CONTRIBUTING.md), vooral "Afspraken voor commits en pull requests".
+- De werkwijze staat in [AGENTS.md](../AGENTS.md).
 - Lees in [PLANNING.md](PLANNING.md) wat er voor dit jaar al besloten is. Voorbeeld: de kinderopvangtoeslag van 2027 wacht tot de andere bedragen van 2027 er zijn (besluit van Ian Vriend, 23 november 2026).
 - Lees de open issues met het label `bewaking`. Dat is de takenlijst:
   - het issue "Regeldata loopt af op … zonder opvolger" noemt elke parameter die nog een waarde voor het nieuwe jaar nodig heeft;
@@ -54,7 +54,7 @@ Lees bij elke nieuwe publicatie of er ook een voorwaarde, uitzondering of rekenv
 - Voor 2027 staat er al een punt klaar in [PLANNING.md](PLANNING.md): de toeslagpartner volgens art. 3 Awir verandert. Beslis met de beheerder of Leidengeldwijzer daar een vraag voor krijgt.
 - Een gewijzigde regel hoort in de rekenkern, met tests en met een ingangsdatum (zie `packages/rekenkern/src/regimes.ts`).
 - Leg de bron vast in [RECHT.md](RECHT.md).
-- Verandert daardoor wat gebruikers zien? Vraag dan eerst de beheerder (zie CONTRIBUTING.md).
+- Verandert daardoor wat gebruikers zien? Vraag dan eerst de beheerder (zie AGENTS.md).
 
 ## 4. Controleren
 
@@ -88,7 +88,7 @@ Zodra Dienst Toeslagen de proefberekening voor het nieuwe jaar online heeft:
    - [CHANGELOG.md](../CHANGELOG.md), onder "Nog niet uitgebracht";
    - de zin over 2027 in [README.md](../README.md), bij "Status".
 2. Doe een gebruikerstest met personages ([CONTROLE.md](CONTROLE.md), hoofdstuk 6). Dat is de afspraak na het bijwerken van de bedragen voor een nieuw jaar.
-3. Een nieuwe versie maakt de beheerder zelf. Zie CONTRIBUTING.md, "Een nieuwe versie".
+3. Een nieuwe versie maakt de beheerder zelf. Zie AGENTS.md, "Een nieuwe versie".
 4. Kijk op 2 januari of de CI nog slaagt. De browsertests rekenen met de datum van vandaag. Ontbreekt er dan nog een bedrag, dan toont de app een waarschuwing.
 
 ## Valkuilen
