@@ -189,6 +189,8 @@ test("een nieuwe stap begint bovenaan de pagina", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   // Terug met de knop van de browser: weer bovenaan.
   await page.mouse.wheel(0, 2000);
+  // Wachten tot het scrollen klaar is. Anders kan het scrollen na de stap terug nog doorgaan.
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.goBack();
   await expect(page.getByRole("button", { name: "Begin de check" })).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
