@@ -348,14 +348,20 @@ async function main() {
       const zoalsEcht = reeks.every((x, i) => x === echt[i]);
       const stappen = reeks.slice(1).map((x, i) => x - reeks[i]);
       // Een stap van € 1 terug tegen de richting in (bijvoorbeeld 289, 290, 290, 289) is afronding, geen echte verandering.
+      // Een zigzag die het echte bedrag ook heeft (bijvoorbeeld doordat bijzondere bijstand en toeslagen samen dalen), is
+      // geen fout van de tabel. Alleen een zigzag die er zonder afronding per rij niet is, telt.
+      const stappenEcht = echt.slice(1).map((x, i) => x - echt[i]);
       let laatste = 0;
+      let laatsteIndex = -1;
       let zigzag = false;
-      for (const s of stappen) {
-        if (s === 0) continue;
+      stappen.forEach((s, i) => {
+        if (s === 0) return;
         // Alleen € 1 heen en € 1 terug is afronding. Een echte daling (zoals door de combinatiekorting) telt niet.
-        if (Math.abs(s) === 1 && Math.abs(laatste) === 1 && Math.sign(s) !== Math.sign(laatste)) zigzag = true;
+        const ookEcht = stappenEcht[i] === s && laatsteIndex >= 0 && stappenEcht[laatsteIndex] === laatste;
+        if (Math.abs(s) === 1 && Math.abs(laatste) === 1 && Math.sign(s) !== Math.sign(laatste) && !ookEcht) zigzag = true;
         laatste = s;
-      }
+        laatsteIndex = i;
+      });
       controle(
         "Urenschuif verspringt niet met € 1",
         p.naam,
