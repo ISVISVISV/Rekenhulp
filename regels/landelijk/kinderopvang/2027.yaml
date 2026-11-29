@@ -1,0 +1,130 @@
+gebied: Kinderopvangtoeslag 2027
+geldig_van: 2027-01-01
+geldig_tot: 2027-12-31
+parameters:
+  - id: kot.max_uurprijs.dagopvang
+    omschrijving: Maximum uurprijs dagopvang
+    eenheid: euro_per_uur
+    waarde: { soort: bedrag, bedrag: "11.60" }
+    status: geverifieerd
+    bron: &stb308
+      titel: Besluit van 3 oktober 2026 tot wijziging van het Besluit kinderopvangtoeslag (Stb. 2026, 308)
+      url: https://zoek.officielebekendmakingen.nl/stb-2026-308.html
+      geraadpleegd_op: 2026-11-29
+    citaat: &cuur
+      kop: "Besluit kinderopvangtoeslag, art. 4 lid 1 (Stb. 2026, 308)"
+      tekst: "1. In onderdeel a wordt «€ 11,23» vervangen door «€ 11,60». 2. In onderdeel b wordt «€ 9,98» vervangen door «€ 10,31». 3. In onderdeel c wordt «€ 8,49» vervangen door «€ 8,77»."
+      versie: "Staatsblad 2026, 308, in werking op 1 januari 2027"
+  - id: kot.max_uurprijs.bso
+    omschrijving: Maximum uurprijs buitenschoolse opvang
+    eenheid: euro_per_uur
+    waarde: { soort: bedrag, bedrag: "10.31" }
+    status: geverifieerd
+    bron: *stb308
+    citaat: *cuur
+  - id: kot.max_uurprijs.gastouder
+    omschrijving: Maximum uurprijs gastouderopvang
+    eenheid: euro_per_uur
+    waarde: { soort: bedrag, bedrag: "8.77" }
+    status: geverifieerd
+    bron: *stb308
+    citaat: *cuur
+  - id: kot.max_uren_per_maand
+    omschrijving: Maximaal aantal opvanguren per kind per maand waarover toeslag wordt berekend
+    eenheid: uren_per_maand
+    waarde: { soort: aantal, aantal: "230" }
+    status: geverifieerd
+    bron:
+      titel: Besluit kinderopvangtoeslag, art. 8a lid 1
+      url: https://wetten.overheid.nl/BWBR0017321/2026-01-01
+      geraadpleegd_op: 2026-11-29
+    notitie: Stb. 2026, 308 en 391 veranderen art. 8a lid 1 onder a niet. Per jaar geldt ten hoogste het aantal gewerkte maanden × 230 uur.
+    citaat:
+      kop: "Besluit kinderopvangtoeslag, art. 8a lid 1"
+      tekst: "Het aantal uren kinderopvang dat voor kinderopvangtoeslag in aanmerking komt, bedraagt voor ieder kind niet meer dan: a. 230 uren per kalendermaand;"
+      versie: "geldend vanaf 1 januari 2026; Stb. 2026, 308 en 391 wijzigen dit onderdeel niet"
+  - id: kot.tabel
+    omschrijving: Kinderopvangtoeslagtabel 2027 (bijlage I Besluit kinderopvangtoeslag, Stb. 2026, 391)
+    eenheid: tabel
+    waarde:
+      soort: kot_tabel
+      rijen:
+        - { vanaf: "0", tot: "24987", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "24988", tot: "26650", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "26651", tot: "28312", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "28313", tot: "29978", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "29979", tot: "31640", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "31641", tot: "33306", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "33307", tot: "34968", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "34969", tot: "36628", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "36629", tot: "38417", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "38418", tot: "40203", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "40204", tot: "41994", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "41995", tot: "43781", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "43782", tot: "45574", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "45575", tot: "47364", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "47365", tot: "49196", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "49197", tot: "51029", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "51030", tot: "52865", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "52866", tot: "54698", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "54699", tot: "56537", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "56538", tot: "58369", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "58370", tot: "60203", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "60204", tot: "62038", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "62039", tot: "64043", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "64044", tot: "67975", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "67976", tot: "71903", eerste_kind: "0.96", volgend_kind: "0.96" }
+        - { vanaf: "71904", tot: "75835", eerste_kind: "0.956", volgend_kind: "0.96" }
+        - { vanaf: "75836", tot: "79769", eerste_kind: "0.933", volgend_kind: "0.957" }
+        - { vanaf: "79770", tot: "83698", eerste_kind: "0.91", volgend_kind: "0.954" }
+        - { vanaf: "83699", tot: "87632", eerste_kind: "0.888", volgend_kind: "0.947" }
+        - { vanaf: "87633", tot: "91562", eerste_kind: "0.863", volgend_kind: "0.942" }
+        - { vanaf: "91563", tot: "95493", eerste_kind: "0.84", volgend_kind: "0.937" }
+        - { vanaf: "95494", tot: "99425", eerste_kind: "0.818", volgend_kind: "0.93" }
+        - { vanaf: "99426", tot: "103355", eerste_kind: "0.794", volgend_kind: "0.924" }
+        - { vanaf: "103356", tot: "107292", eerste_kind: "0.772", volgend_kind: "0.92" }
+        - { vanaf: "107293", tot: "111222", eerste_kind: "0.747", volgend_kind: "0.917" }
+        - { vanaf: "111223", tot: "115152", eerste_kind: "0.724", volgend_kind: "0.91" }
+        - { vanaf: "115153", tot: "119084", eerste_kind: "0.702", volgend_kind: "0.906" }
+        - { vanaf: "119085", tot: "123091", eerste_kind: "0.678", volgend_kind: "0.901" }
+        - { vanaf: "123092", tot: "127120", eerste_kind: "0.657", volgend_kind: "0.894" }
+        - { vanaf: "127121", tot: "131145", eerste_kind: "0.636", volgend_kind: "0.889" }
+        - { vanaf: "131146", tot: "135171", eerste_kind: "0.615", volgend_kind: "0.885" }
+        - { vanaf: "135172", tot: "139195", eerste_kind: "0.593", volgend_kind: "0.882" }
+        - { vanaf: "139196", tot: "143223", eerste_kind: "0.574", volgend_kind: "0.875" }
+        - { vanaf: "143224", tot: "147250", eerste_kind: "0.555", volgend_kind: "0.869" }
+        - { vanaf: "147251", tot: "151278", eerste_kind: "0.536", volgend_kind: "0.865" }
+        - { vanaf: "151279", tot: "155300", eerste_kind: "0.516", volgend_kind: "0.859" }
+        - { vanaf: "155301", tot: "159325", eerste_kind: "0.496", volgend_kind: "0.855" }
+        - { vanaf: "159326", tot: "163355", eerste_kind: "0.476", volgend_kind: "0.848" }
+        - { vanaf: "163356", tot: "167379", eerste_kind: "0.456", volgend_kind: "0.842" }
+        - { vanaf: "167380", tot: "171405", eerste_kind: "0.436", volgend_kind: "0.832" }
+        - { vanaf: "171406", tot: "175430", eerste_kind: "0.416", volgend_kind: "0.829" }
+        - { vanaf: "175431", tot: "179458", eerste_kind: "0.396", volgend_kind: "0.821" }
+        - { vanaf: "179459", tot: "183489", eerste_kind: "0.391", volgend_kind: "0.812" }
+        - { vanaf: "183490", tot: "187511", eerste_kind: "0.391", volgend_kind: "0.806" }
+        - { vanaf: "187512", tot: "191537", eerste_kind: "0.391", volgend_kind: "0.797" }
+        - { vanaf: "191538", tot: "195560", eerste_kind: "0.391", volgend_kind: "0.792" }
+        - { vanaf: "195561", tot: "199589", eerste_kind: "0.391", volgend_kind: "0.784" }
+        - { vanaf: "199590", tot: "203618", eerste_kind: "0.391", volgend_kind: "0.777" }
+        - { vanaf: "203619", tot: "207645", eerste_kind: "0.391", volgend_kind: "0.77" }
+        - { vanaf: "207646", tot: "211670", eerste_kind: "0.391", volgend_kind: "0.76" }
+        - { vanaf: "211671", tot: "215691", eerste_kind: "0.391", volgend_kind: "0.755" }
+        - { vanaf: "215692", tot: "219722", eerste_kind: "0.391", volgend_kind: "0.748" }
+        - { vanaf: "219723", tot: "223746", eerste_kind: "0.391", volgend_kind: "0.74" }
+        - { vanaf: "223747", tot: "227773", eerste_kind: "0.391", volgend_kind: "0.733" }
+        - { vanaf: "227774", tot: "231800", eerste_kind: "0.391", volgend_kind: "0.727" }
+        - { vanaf: "231801", tot: "235824", eerste_kind: "0.391", volgend_kind: "0.719" }
+        - { vanaf: "235825", tot: "239851", eerste_kind: "0.391", volgend_kind: "0.711" }
+        - { vanaf: "239852", tot: "243876", eerste_kind: "0.391", volgend_kind: "0.706" }
+        - { vanaf: "243877", tot: null, eerste_kind: "0.391", volgend_kind: "0.697" }
+    status: geverifieerd
+    bron:
+      titel: Besluit van 11 november 2026 tot wijziging van het Besluit kinderopvangtoeslag in verband met een verhoging van de toeslagpercentages (Stb. 2026, 391)
+      url: https://zoek.officielebekendmakingen.nl/stb-2026-391.html
+      geraadpleegd_op: 2026-11-29
+    notitie: Deze bijlage vervangt de tabel uit Stb. 2026, 308, met hogere percentages boven ongeveer € 58.000. Alle 69 rijen zijn uit de HTML-tabel van het Staatsblad overgenomen. Het toetsingsinkomen telt in hele euro's.
+    citaat:
+      kop: "Besluit kinderopvangtoeslag, bijlage I, Kinderopvangtoeslagtabel 2027 (Stb. 2026, 391)"
+      tekst: "€ 0 € 24.987 96,0% 96,0% € 24.988 € 26.650 96,0% 96,0% […] € 243.877 en hoger 39,1% 69,7%"
+      versie: "Staatsblad 2026, 391, in werking op 1 januari 2027"
