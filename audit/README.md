@@ -2,7 +2,7 @@
 
 Dit is de audit van Leidenwerkt. Leidengeldwijzer heeft een eigen audit met dezelfde opzet: zie [leidengeldwijzer/README.md](leidengeldwijzer/README.md).
 
-`npm run audit` rekent de verzonnen personen uit [personen.ts](personen.ts) en [extern/](extern/) door met de echte uitkomstpagina en controleert automatisch wat testers eerder met de hand vonden. Er is geen AI en geen internet voor nodig. Het duurt ongeveer een halve minuut.
+`npm run audit` rekent de verzonnen personen uit [personen.ts](personen.ts) en [extern/](extern/) door met de echte uitkomstpagina en controleert automatisch wat testers eerder met de hand vonden, zonder internet.
 
 ## Wat eruit komt
 
@@ -50,7 +50,7 @@ Gebruik alleen verzonnen gegevens. De audit legt de rekenhulp naast elk bedrag e
 
 ## Willekeurige personen
 
-`npm run audit -- --willekeurig 200 --zaad 7` maakt 200 willekeurige, verzonnen personen en doet dezelfde controles (behalve de omwegen). Alleen personen die het formulier goedkeurt, doen mee. Met hetzelfde zaad komen dezelfde personen terug, zodat een fout na te doen is. Het rapport staat in `audit/rapport-willekeurig.md`, de formulieren van personen met een melding in `audit/willekeurig-fouten.json`. 200 personen duren ongeveer 4 minuten.
+`npm run audit -- --willekeurig 200 --zaad 7` maakt 200 willekeurige, verzonnen personen en doet dezelfde controles (behalve de omwegen). Alleen personen die het formulier goedkeurt, doen mee. Met hetzelfde zaad komen dezelfde personen terug, zodat een fout na te doen is. Het rapport staat in `audit/rapport-willekeurig.md`, de formulieren van personen met een melding in `audit/willekeurig-fouten.json`.
 
 ## Een persoon of omweg toevoegen
 
