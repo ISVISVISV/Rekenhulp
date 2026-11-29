@@ -19,7 +19,7 @@ Rekenwijze, grondslag en bronnen. De waarden staan in `regels/`; de statustabel 
 | `onbevestigd` | Waarde nog niet in de definitieve officiële publicatie nagelezen | Gebruikt, met zichtbare markering |
 | `ontbrekend` | Geen betrouwbare waarde gevonden | Onderdeel wordt niet berekend |
 
-Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl, lokaleregelgeving.overheid.nl, rijksoverheid.nl, belastingdienst.nl, svb.nl, leiden.nl. De CI controleert dit (zie `scripts/bouw-regels.ts`).
+Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl, lokaleregelgeving.overheid.nl, repository.overheid.nl, rijksoverheid.nl, belastingdienst.nl, svb.nl, uwv.nl, leiden.nl, en voor de voorwaarden van de voedselbank voedselbankleiden.nl (besluit 36). De CI controleert dit (zie `scripts/bouw-regels.ts`).
 
 ### Status per onderwerp en jaar
 
@@ -385,7 +385,7 @@ Aanvragen kan van 13 april tot en met 31 juli. De grens van 120% van de bijstand
 | Kinderbijslag | Alleen bij kinderen jonger dan 18 voor wie iemand nog geen kinderbijslag krijgt. Bedrag per kwartaal uit de tabel van de SVB. Hangt niet af van het inkomen | [SVB, Wat is kinderbijslag](https://www.svb.nl/nl/kinderbijslag/wat-is-kinderbijslag/wat-is-kinderbijslag) |
 | Kinderopvang bij sociale of medische problemen | Bij "Als u het nodig heeft", alleen met een kind jonger dan 13. Leidengeldwijzer vraagt niet naar klachten (besluit 41) | [Gemeente Leiden](https://gemeente.leiden.nl/inwoners-en-ondernemers/zorg-en-onderwijs/kinderopvang/kinderopvang-bij-sociale-of-medische-problemen/), [Geldzaken](https://geldzaken.leiden.nl/regeling/kinderopvang-bij-sociale-of-medische-problemen/) |
 | Kwijtschelding | "Misschien" tot het sociaal minimum. BSGR rekent het zelf uit | [Geldzaken](https://geldzaken.leiden.nl/regeling/kwijtschelding-of-geld-terugkrijgen/) |
-| Bijzondere bijstand | "Misschien" tot 150% van de bijstandsnorm. Maatwerk | [Geldzaken](https://geldzaken.leiden.nl/regeling/bijzondere-bijstand-als-het-echt-nodig-is/) |
+| Bijzondere bijstand | Een tip onder "Hulp" tot 150% van de bijstandsnorm; voor een alleenstaande ouder 150% van 90% van de gezinsnorm (art. 1 onder d). Maatwerk | [Geldzaken](https://geldzaken.leiden.nl/regeling/bijzondere-bijstand-als-het-echt-nodig-is/) |
 | Goed om te weten | Goede Buur Spreekuur, Stadsbank, Voedselbank. Voor iedereen | [Geldzaken](https://geldzaken.leiden.nl/) |
 
 #### Mensen met de AOW-leeftijd
@@ -485,7 +485,7 @@ Deze vragen blijven wel, omdat ze de uitslag concreet maken: kinderbijslag (Kind
 
 - **Woont er nog iemand anders bij u? Ja**, in een huurwoning: Leidengeldwijzer vraagt hoeveel mensen dat zijn en hun bruto inkomen per jaar samen, met "Ik weet dit inkomen niet". Zo rekent Leidengeldwijzer de huurtoeslag uit (art. 7 Wet op de huurtoeslag). Hun geld en bezit vraagt Leidengeldwijzer niet. Het overzicht zegt dat.
 - **Kinderen van 18 jaar of ouder**, in een huurwoning: hun bruto inkomen per jaar, met "Ik weet dit inkomen niet". Jonger dan 23 op 1 januari: de vrijstelling van de huurtoeslag. Zelfde vragen als Leidenwerkt.
-- **Kinderen jonger dan 13**: gaat dit kind naar de opvang? Zo ja: soort, uren per week en prijs per uur (leeg: de hoogste prijs waarover u toeslag krijgt). Zelfde vragen als Leidenwerkt. Werken of studeren alle ouders? Dan rekent Leidengeldwijzer de kinderopvangtoeslag uit. Anders: misschien (bijvoorbeeld met inburgering of een traject naar werk).
+- **Kinderen jonger dan 13**: gaat dit kind naar de opvang? Zo ja: soort, uren per week en prijs per uur (leeg: de hoogste prijs waarover u toeslag krijgt). Zelfde vragen als Leidenwerkt. Werken of studeren alle ouders? Dan rekent Leidengeldwijzer de kinderopvangtoeslag uit. Anders: waarschijnlijk niet, met de zin dat het wel kan met inburgering of een traject naar werk.
 - **Heeft u al 5 jaar of langer een laag inkomen?** De uitleg noemt het bedrag van de bijstand voor het huishouden (sociaal minimum zonder vakantiegeld), niet "de bijstand". "Minimuminkomen" is bewust niet gebruikt: veel mensen denken dan aan het minimumloon, en dat is hoger.
 
 ### Bijstand en schulden
@@ -530,7 +530,7 @@ Vragen die beantwoord en ingebouwd zijn, met de bron. De status van elk bedrag s
 - **Sleutelpas bij verblijf in een instelling**: de beleidsregels zeggen niet wat het WSM is. De gemeente noemt op dezelfde pagina als de Sleutelpas voor "alleenstaand, in instelling" een sociaal minimum op basis van de norm van art. 23 lid 1 (Volwassenenfonds: € 512,36 bij 120%). De app gebruikt die norm ook voor de Sleutelpas. Voor een paar in een instelling noemt de gemeente geen bedrag; de app geeft dan geen melding.
 - **Huurtoeslag met huisgenoten van elke leeftijd en kinderen met inkomen**: iedereen op het adres telt mee (Awir art. 1 en 7); kinderen jonger dan 23 pas boven € 6.218 (brochure Berekening huurtoeslag 2026, stap 5).
 - **Woonvorm met begeleiding (art. 23 Pw)**: norm bij verblijf in een inrichting ingebouwd, met de verhoging van lid 2. De app gaat ervan uit dat bewoners niets betalen voor het verblijf dat invloed heeft op de bijstand. Dat klopt meestal, maar hangt af van de instelling; er is geen bron die het vastlegt. De app zegt dit bij de aannames. Instelling met zorg en woonvorm met begeleiding zijn één keuze (zelfde norm).
-- **Geen of lage woonkosten (Leiden)**: lagere norm volgens de Beleidsregels Vermogen en Algemene Bijstandsnorm bij lage woonkosten of verblijf in inrichting 2026 (CVDR760406, art. 3.1): 10% van de gehuwdennorm zonder woonkosten, 9% zonder woonlasten, 19% samen; bij woonkosten onder 10% het verschil. Alleen bij de norm van art. 21, niet bij de kostendelersnorm. Wonen in een instelling (art. 23) rekent de app niet.
+- **Geen of lage woonkosten (Leiden)**: lagere norm volgens de Beleidsregels Vermogen en Algemene Bijstandsnorm bij lage woonkosten of verblijf in inrichting 2026 (CVDR760406, art. 3.1): 10% van de gehuwdennorm zonder woonkosten, 9% zonder woonlasten, 19% samen; bij woonkosten onder 10% het verschil. Alleen bij de norm van art. 21, niet bij de kostendelersnorm en niet bij wonen in een instelling (art. 23).
 - **Kamer of onzelfstandige woning**: geen huurtoeslag (voorwaarde zelfstandige woonruimte, belastingdienst.nl "Kan ik huurtoeslag krijgen?"). De app vraagt de huur wel, voor de Leidse verlaging bij lage woonkosten.
 - **Eigen bijdrage kinderopvang**: Volgens de Leidse beleidsregels bijzondere bijstand (CVDR677687, art. 7 lid 1 onder f) komt "de eigen bijdrage in de kosten van formele kinderopvang, wanneer deze kosten noodzakelijk zijn voor werk" "in ieder geval" in aanmerking voor bijzondere bijstand. De app gaat ervan uit dat de opvang nodig is om te kunnen werken, en rekent de vergoeding mee met de draagkrachtregels van art. 6 en de rekennorm van art. 1 onder d, en zegt dat het aangevraagd moet worden.
 
