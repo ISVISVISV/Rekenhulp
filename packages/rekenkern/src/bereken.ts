@@ -623,7 +623,9 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         const loon = nodig(kern.loon, "het netto loon");
         const iack = stuksgewijs(l.schijven("ib.iack"), loon.belastbaarJaar);
         // De korting gaat af van de belasting over het hele inkomen: loon, bijstand en ander inkomen samen.
-        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(ander).times(12));
+        // Zelfde grondslag als het toetsingsinkomen: kinderalimentatie is onbelast, partneralimentatie telt bruto, en over
+        // de bijstand gaat geen heffingskorting, want die krijgt u op het loon.
+        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), false).plus(partneralimentatie.times(12));
         const totaal = loon.belastbaarJaar.plus(overig);
         const belasting = max(
           NUL,
@@ -1024,7 +1026,8 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
       const bedrag = l.bedrag(id);
       const jaren = l.aantal("leiden.iit.referteperiode").toString();
       const minLeeftijd = l.aantal("leiden.iit.minimumleeftijd");
-      if (minLeeftijd.gt(invoer.leeftijd)) return;
+      // Bij een stel moeten beide partners aan de voorwaarden voldoen (toelichting bij art. 4 Verordening IIT Leiden 2020).
+      if (minLeeftijd.gt(invoer.leeftijd) || (invoer.partner && minLeeftijd.gt(invoer.partner.leeftijd))) return;
       // Voorwaarde (gemeente.leiden.nl): 5 jaar of langer een inkomen van maximaal 100% van de geldende bijstandsnorm.
       // Stopt de bijstand door het werk, dan is het inkomen hoger dan de norm. Houdt iemand bijstand, dan telt de
       // rekenhulp het als een inkomen tot de norm; of de gemeente het vrijgelaten loon meetelt, is open vraag V18.

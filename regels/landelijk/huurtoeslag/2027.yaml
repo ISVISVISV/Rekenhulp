@@ -145,8 +145,16 @@ parameters:
   - id: ht.vrijstelling_kind_onder_23
     omschrijving: Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5)
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening huurtoeslag 2027. Nog niet gepubliceerd op 25 november 2026.
+    waarde: { soort: bedrag, bedrag: "6380" }
+    status: geverifieerd
+    bron:
+      titel: Dienst Toeslagen, Mijn kind woont thuis en verdient geld. Heeft dat gevolgen voor mijn huurtoeslag?
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/toeslagen/huurtoeslag/uw-inkomen-is-niet-te-hoog-voor-de-huurtoeslag/ik-heb-thuiswonende-kinderen-met-inkomen
+      geraadpleegd_op: 2026-11-29
+    citaat:
+      kop: "Dienst Toeslagen, vrijstelling voor kinderen tot 23 jaar"
+      tekst: "Is uw kind jonger dan 23 jaar? Dan tellen we een deel van het inkomen niet mee. Dat noemen we een vrijstelling. In 2027 is de vrijstelling € 6.380."
+      versie: "geraadpleegd op 29 november 2026"
   - id: ht.vermogen.zonder_partner
     omschrijving: Huurtoeslag 2027, hoogste vermogen op 1 januari 2027 zonder toeslagpartner (ook per medebewoner)
     eenheid: euro

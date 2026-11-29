@@ -2,13 +2,13 @@
 
 ## 24 uur, Maand 1 t/⁠m 6
 
-Met dit werk houdt u in maand 1 t/⁠m 6 ongeveer € 394 per maand meer over.
+Met dit werk houdt u in maand 1 t/⁠m 6 ongeveer € 337 per maand meer over.
 
 Bij 24 uur per week:
 
-Maand 1 t/⁠m 6: € 394 per maand meer
-Vanaf maand 7: € 369 per maand meer
-De eerste 12 maanden samen: € 4.578 meer
+Maand 1 t/⁠m 6: € 337 per maand meer
+Vanaf maand 7: € 299 per maand meer
+De eerste 12 maanden samen: € 3.816 meer
 
 In deze periode houdt u nog € 25 bijstand per maand, door de vrijlating. Vanaf maand 7 stopt uw bijstand.
 
@@ -27,7 +27,7 @@ Vanaf maand 7
 
 Maand 1 t/⁠m 6 na de start van uw werk. U mag dan 25% van uw netto loon houden naast de bijstand, tot € 289 per maand. Het deel dat u mag houden, heet de vrijlating. De gemeente beslist of die voor u geldt.
 
-Zonder vrijlating zou u € 369 per maand meer overhouden dan nu.
+Zonder vrijlating zou u € 299 per maand meer overhouden dan nu.
 
 Bron: Participatiewet, art. 31 lid 2 onder n
 
@@ -37,18 +37,18 @@ Wat er binnenkomt
 Netto loon (met vakantiegeld)	–	€ 1.404
 Kinderalimentatie	€ 280	€ 280
 Bijstand	€ 1.140	€ 25
-Combinatiekorting (via belastingaangifte)	–	€ 105
+Combinatiekorting (via belastingaangifte)	–	€ 48
 Zorgtoeslag	€ 129	€ 129
 Huurtoeslag	€ 422	€ 422
 Kindgebonden budget	€ 499	€ 499
 Kinderbijslag	€ 99	€ 99
 Kinderopvangtoeslag	–	€ 1.279
 Vergoeding eigen bijdrage kinderopvang (gemeente)	–	€ 54
-Totaal binnen	€ 2.569	€ 4.296
+Totaal binnen	€ 2.569	€ 4.239
 Wat eraf gaat
 Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
-U houdt over	€ 2.569	€ 2.963
+U houdt over	€ 2.569	€ 2.906
 U vulde € 1.300 netto per maand in. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
 Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
@@ -184,9 +184,9 @@ Met dit werk
 Combinatiekorting volgens de tabel, per maand
 € 105,21
 Belasting over loon en bijstand samen, na heffingskortingen, per maand
-€ 143,66
+€ 48,43
 Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt)
-€ 105,21
+€ 48,43
 Gebruikte regels
 Inkomensafhankelijke combinatiekorting (ouder met kind jonger dan 12 jaar): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
@@ -387,13 +387,13 @@ Kosten per maandgeen ingevuld
 
 ## 24 uur, Vanaf maand 7
 
-Met dit werk houdt u vanaf maand 7 ongeveer € 369 per maand meer over.
+Met dit werk houdt u vanaf maand 7 ongeveer € 299 per maand meer over.
 
 Bij 24 uur per week:
 
-Maand 1 t/⁠m 6: € 394 per maand meer
-Vanaf maand 7: € 369 per maand meer
-De eerste 12 maanden samen: € 4.578 meer
+Maand 1 t/⁠m 6: € 337 per maand meer
+Vanaf maand 7: € 299 per maand meer
+De eerste 12 maanden samen: € 3.816 meer
 
 Uw bijstand van € 1.140 per maand stopt. Met dit werk heeft u genoeg inkomen om geen bijstand meer nodig te hebben.
 
@@ -415,18 +415,18 @@ Wat er binnenkomt
 Netto loon (met vakantiegeld)	–	€ 1.404
 Kinderalimentatie	€ 280	€ 280
 Bijstand	€ 1.140	€ 0
-Combinatiekorting (via belastingaangifte)	–	€ 105
+Combinatiekorting (via belastingaangifte)	–	€ 35
 Zorgtoeslag	€ 129	€ 129
 Huurtoeslag	€ 422	€ 422
 Kindgebonden budget	€ 499	€ 499
 Kinderbijslag	€ 99	€ 99
 Kinderopvangtoeslag	–	€ 1.279
 Vergoeding eigen bijdrage kinderopvang (gemeente)	–	€ 54
-Totaal binnen	€ 2.569	€ 4.271
+Totaal binnen	€ 2.569	€ 4.201
 Wat eraf gaat
 Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
-U houdt over	€ 2.569	€ 2.938
+U houdt over	€ 2.569	€ 2.868
 U vulde € 1.300 netto per maand in. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
 Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
@@ -573,10 +573,8 @@ Combinatiekorting (via belastingaangifte)
 Met dit werk
 Combinatiekorting volgens de tabel, per maand
 € 105,21
-Belasting over loon en bijstand samen, na heffingskortingen, per maand
-€ 134,92
 Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt)
-€ 105,21
+€ 34,82
 Gebruikte regels
 Inkomensafhankelijke combinatiekorting (ouder met kind jonger dan 12 jaar): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
@@ -719,7 +717,7 @@ Met dit werk
 Uren × prijs per uur, alle kinderen samen
 € 1.332,50
 Waar deze berekening van uitgaat
-Bekijk de 15 aannames
+Bekijk de 14 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.
@@ -734,7 +732,6 @@ De opvanguren zijn zoals u ze invulde, ook als u de urenschuif verplaatst.
 De gemeente Leiden vergoedt de eigen bijdrage voor kinderopvang als u de opvang anders niet kunt betalen en daardoor niet kunt werken (Beleidsregels bijzondere bijstand 2022). Er is aangenomen dat dat voor u zo is en dat u de vergoeding aanvraagt.
 Voor de vergoeding kijkt de gemeente naar uw inkomen zonder vakantiegeld. Dat is hier benaderd door het gemiddelde netto loon te delen door 1,08.
 De combinatiekorting krijgt u via de aangifte of een voorlopige aanslag, niet via de werkgever.
-De korting gaat af van de belasting over uw loon en uw bijstand samen. Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag.
 
 Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.8.0.
 
@@ -758,7 +755,7 @@ Kosten per maandgeen ingevuld
 
 ## 32 uur
 
-Met dit werk houdt u per maand ongeveer € 859 meer over.
+Met dit werk houdt u per maand ongeveer € 759 meer over.
 
 Bij 32 uur per week.
 
@@ -779,18 +776,18 @@ Wat er binnenkomt
 Netto loon (met vakantiegeld)	–	€ 1.861
 Kinderalimentatie	€ 280	€ 280
 Bijstand	€ 1.140	€ 0
-Combinatiekorting (via belastingaangifte)	–	€ 158
+Combinatiekorting (via belastingaangifte)	–	€ 58
 Zorgtoeslag	€ 129	€ 129
 Huurtoeslag	€ 422	€ 422
 Kindgebonden budget	€ 499	€ 499
 Kinderbijslag	€ 99	€ 99
 Kinderopvangtoeslag	–	€ 1.279
 Vergoeding eigen bijdrage kinderopvang (gemeente)	–	€ 34
-Totaal binnen	€ 2.569	€ 4.761
+Totaal binnen	€ 2.569	€ 4.661
 Wat eraf gaat
 Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
-U houdt over	€ 2.569	€ 3.428
+U houdt over	€ 2.569	€ 3.328
 U vulde € 1.300 netto per maand in, bij 24 uur per week. Bij 32 uur is dat ongeveer € 1.723 netto per maand. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
 Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
@@ -939,10 +936,8 @@ Combinatiekorting (via belastingaangifte)
 Met dit werk
 Combinatiekorting volgens de tabel, per maand
 € 160,13
-Belasting over loon en bijstand samen, na heffingskortingen, per maand
-€ 157,65
 Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt)
-€ 157,65
+€ 57,55
 Gebruikte regels
 Inkomensafhankelijke combinatiekorting (ouder met kind jonger dan 12 jaar): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
@@ -1085,7 +1080,7 @@ Met dit werk
 Uren × prijs per uur, alle kinderen samen
 € 1.332,50
 Waar deze berekening van uitgaat
-Bekijk de 14 aannames
+Bekijk de 13 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.
@@ -1099,7 +1094,6 @@ De opvanguren zijn zoals u ze invulde, ook als u de urenschuif verplaatst.
 De gemeente Leiden vergoedt de eigen bijdrage voor kinderopvang als u de opvang anders niet kunt betalen en daardoor niet kunt werken (Beleidsregels bijzondere bijstand 2022). Er is aangenomen dat dat voor u zo is en dat u de vergoeding aanvraagt.
 Voor de vergoeding kijkt de gemeente naar uw inkomen zonder vakantiegeld. Dat is hier benaderd door het gemiddelde netto loon te delen door 1,08.
 De combinatiekorting krijgt u via de aangifte of een voorlopige aanslag, niet via de werkgever.
-De korting gaat af van de belasting over uw loon en uw bijstand samen. Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag.
 
 Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.8.0.
 

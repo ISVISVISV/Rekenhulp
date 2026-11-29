@@ -47,7 +47,7 @@ Regels:
 - Komen de bedragen in delen binnen? Dat mag. Maak dan een pull request per onderwerp. Elke pull request noemt het issue dat hij sluit, met "Closes #87". Alleen dat Engelse woord sluit het issue vanzelf.
 - De Leidse regels komen vaak later dan de landelijke. Tot die er zijn, gelden de regels van het oude jaar niet vanzelf door. Staat op de site van de gemeente dat de regels gelijk blijven? Neem die zin dan als bron op.
 
-## 3. Verandert er een regel, niet alleen een bedrag?
+## 3. Een gewijzigde regel, niet alleen een bedrag
 
 Lees bij elke nieuwe publicatie of er ook een voorwaarde, uitzondering of rekenvolgorde verandert. Voorbeelden: de Participatiewet in balans per 1 januari 2027, en de wijziging van de Wet op de huurtoeslag die BESLUITEN.md nummer 23 noemt.
 

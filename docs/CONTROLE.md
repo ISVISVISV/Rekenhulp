@@ -1,6 +1,6 @@
 # Zo controleer je Leidenwerkt
 
-Deze pagina is voor wie wil nagaan of de rekenhulp te vertrouwen is, zonder eerst alle documentatie te lezen. Je hebt er een kwartier voor nodig; voor de technische controle een half uur.
+Deze pagina is voor wie wil nagaan of de rekenhulp te vertrouwen is, zonder eerst alle documentatie te lezen.
 
 ## Wat de app beweert, en wat niet
 
@@ -75,7 +75,7 @@ Dit is het patroon dat de app zichtbaar wil maken: onder de bijstandsnorm levert
 
 ```sh
 git clone https://github.com/ISVISVISV/Rekenhulp.git
-cd Leidenwerkt
+cd Rekenhulp
 npm ci
 npm test          # rekenkern, regeldata en documentatie
 npm run test:e2e  # de app in een browser, inclusief toegankelijkheid

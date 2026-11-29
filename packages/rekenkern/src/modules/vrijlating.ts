@@ -90,14 +90,15 @@ function pw31(l: Lezer, v: VrijlatingVraag): VrijlatingUitkomst {
 
 function pw34a(l: Lezer, v: VrijlatingVraag): VrijlatingUitkomst {
   const nieuw = REGIMES.find((r) => r.id === "pw34a")!;
-  const overgangN = v.overgang === "n" && v.fase !== "geen" && l.datum < plusMaanden(nieuw.vanaf, l.aantal("pw.overgang_n.duur").toNumber());
+  const overgangN = v.overgang === "n" && v.fase === "start" && l.datum < plusMaanden(nieuw.vanaf, l.aantal("pw.overgang_n.duur").toNumber());
   // Memorie van toelichting bij art. 34a (Kamerstuk 36582, nr. 3): "eerst getoetst [...] of er een inkomen
   // onder de bijstandsnorm is. Als het inkomen hoger is dan de bijstandsnorm eindigt het recht op bijstand
   // en wordt niet toegekomen aan de toepassing van het nieuwe artikel 34a." Niet bij het oude onderdeel n.
   if (!overgangN && v.huishoudinkomen && v.norm && v.huishoudinkomen.gt(v.norm)) {
     return geen("Uw inkomen is hoger dan de bijstandsnorm. Dan stopt de bijstand en geldt de bijverdienregeling niet");
   }
-  if (v.medischUrenbeperkt && v.fase !== "geen") {
+  // Het oude onderdeel n gaat voor (art. 78ff lid 2 Pw), zoals onderdeel y vóór 2027 alleen gold "tenzij onderdeel n van toepassing is".
+  if (v.medischUrenbeperkt && v.fase !== "geen" && !overgangN) {
     const p = l.breuk("pw.bijverdien.medisch_percentage");
     return {
       bedrag: v.nettoArbeid.times(p),

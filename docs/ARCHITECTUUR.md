@@ -1,6 +1,6 @@
 # Architectuur
 
-Leidenwerkt bestaat uit drie lagen: regeldata, rekenengine en app. Alles draait in de browser van de gebruiker; er is geen server.
+Leidenwerkt en Leidengeldwijzer bestaan uit drie lagen: regeldata, rekenengine en app. Alles draait in de browser van de gebruiker; er is geen server.
 
 ```
 regels/**/*.yaml ──(scripts/bouw-regels.ts: valideren)──► packages/rekenkern/src/generated/regels.json

@@ -122,3 +122,48 @@ parameters:
     eenheid: euro_per_maand
     status: ontbrekend
     notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.vermogensgrens.alleenstaande
+    omschrijving: Vermogensgrens bijstand, alleenstaande (art. 34 lid 3 a Pw)
+    eenheid: euro
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.vermogensgrens.alleenstaande_ouder
+    omschrijving: Vermogensgrens bijstand, alleenstaande ouder (art. 34 lid 3 b Pw)
+    eenheid: euro
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.vermogensgrens.gehuwden
+    omschrijving: Vermogensgrens bijstand, gehuwden samen (art. 34 lid 3 c Pw)
+    eenheid: euro
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.vermogen.woning_vrij
+    omschrijving: Vermogen in de eigen woning dat niet meetelt voor de bijstand (art. 34 lid 2 d Pw)
+    eenheid: euro
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.studietoeslag.18
+    omschrijving: Studietoeslag, wettelijk minimum per maand, 18 jaar (art. 7a d)
+    eenheid: euro_per_maand
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.studietoeslag.19
+    omschrijving: Studietoeslag, wettelijk minimum per maand, 19 jaar (art. 7a c)
+    eenheid: euro_per_maand
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.studietoeslag.20
+    omschrijving: Studietoeslag, wettelijk minimum per maand, 20 jaar (art. 7a b)
+    eenheid: euro_per_maand
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.studietoeslag.21
+    omschrijving: Studietoeslag, wettelijk minimum per maand, 21 jaar en ouder (art. 7a a Besluit, art. 36b Pw)
+    eenheid: euro_per_maand
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+  - id: pw.premie.maximum
+    omschrijving: Premie die niet meetelt als inkomen, als die helpt bij werk (art. 31 lid 2 onder j Pw), per kalenderjaar
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.

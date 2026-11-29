@@ -86,11 +86,15 @@ export function laptop(c: Context): MogelijkeUitslag {
   const middelbaar = schoolkinderen.filter((k) => k.leeftijd >= 12).length;
   const aantal = middelbaar + (schoolkinderen.length > middelbaar ? 1 : 0);
   const sleutelpasNee = invoer.wonen === "instelling" || (c.studeert && minderjarig.length === 0);
-  const kans: Kans = sleutelpasNee ? "nee" : c.bedrijf && t.kans !== "nee" ? "misschien" : invoer.bijstand ? "ja" : t.kans;
+  // Art. 1.1 d: een kind is een kind met kinderbijslag of een pleegkindvergoeding.
+  const geenKinderbijslag = invoer.kinderbijslag === false;
+  const kans: Kans = sleutelpasNee || geenKinderbijslag ? "nee" : c.bedrijf && t.kans !== "nee" ? "misschien" : invoer.bijstand ? (c.metAow && !t.grens ? "misschien" : "ja") : t.kans;
   // De bon staat op de Sleutelpas: de reden is die van de Sleutelpas.
   const vanzelf = invoer.bijstand && !c.metAow && kans === "ja";
-  const viaGrens = !sleutelpasNee && !vanzelf;
-  const waarom = sleutelpasNee
+  const viaGrens = !sleutelpasNee && !geenKinderbijslag && !vanzelf;
+  const waarom = geenKinderbijslag
+    ? "De laptop is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt."
+    : sleutelpasNee
     ? "De bon staat op de Sleutelpas. U woont in een instelling. Dan kunt u de Sleutelpas niet krijgen."
     : vanzelf
       ? "Met bijstand krijgt u de Sleutelpas vanzelf. De bon staat op de pas."
@@ -104,13 +108,15 @@ export function laptop(c: Context): MogelijkeUitslag {
     wat: "Op de Sleutelpas staat een bon voor een laptop. Kinderen van 4 tot en met 11 jaar krijgen samen 1 laptop. Kinderen van 12 tot en met 17 jaar krijgen elk een laptop.",
     waarom,
     aanvragen: { tekst: "Meer informatie", url: URL.sleutelpas },
-    bronnen: viaGrens ? c.metGrensBronnen([...bron(l, "leiden.laptop.termijn"), ...bron(l, "leiden.sleutelpas.inkomensgrens")], t) : bron(l, "leiden.laptop.termijn"),
+    bronnen: viaGrens
+      ? c.metGrensBronnen([...bron(l, "leiden.laptop.termijn"), ...bron(l, "leiden.sleutelpas.inkomensgrens")], t)
+      : [...bron(l, "leiden.laptop.termijn"), ...(geenKinderbijslag ? [CITATEN.kindtegoedKind] : [])],
   };
 }
 
 /** Zwemles (art. 3.3): kinderen vanaf 5 jaar, tot 140%. */
 export function zwemles(c: Context): MogelijkeUitslag {
-  const { l, minderjarig } = c;
+  const { l, invoer, minderjarig } = c;
   if (minderjarig.length === 0) return undefined;
   const vanaf = l.aantal("leiden.zwemles.minimumleeftijd");
   if (!minderjarig.some((k) => vanaf.lte(k.leeftijd))) return undefined;
@@ -120,12 +126,12 @@ export function zwemles(c: Context): MogelijkeUitslag {
     id: "zwemles",
     naam: "Zwemles",
     groep: "gemeente",
-    kans: c.kansMetBedrijf(t),
+    kans: invoer.kinderbijslag === false ? "nee" : c.kansMetBedrijf(t),
     bedrag: `Diploma A: alles betaald. Diploma B of C: ${bc}.`,
     wat: `Dit is voor kinderen vanaf ${vanaf.toString()} jaar. U vraagt het aan bij het Jeugdfonds Sport & Cultuur.`,
-    waarom: c.waaromMetBedrijf(t),
+    waarom: invoer.kinderbijslag === false ? "Zwemles is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt." : c.waaromMetBedrijf(t),
     aanvragen: { tekst: "Meer informatie", url: URL.sportCultuur },
-    bronnen: c.metGrensBronnen(bron(l, "leiden.zwemles.inkomensgrens"), t),
+    bronnen: invoer.kinderbijslag === false ? [CITATEN.kindtegoedKind] : c.metGrensBronnen(bron(l, "leiden.zwemles.inkomensgrens"), t),
   };
 }
 
