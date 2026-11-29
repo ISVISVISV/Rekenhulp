@@ -6,59 +6,38 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ## Nog niet uitgebracht
 
-### Veranderd
+### Leidengeldwijzer
 
-- Bewaking: zoekt vanaf de laatste geslaagde run, zodat een gemiste week niet verloren gaat. Een afwijkend antwoord van een zoekdienst wordt een fout in plaats van "niets nieuws". Ook de AOW-wet, de Toeslagenwet, de Wet minimumloon, de Zorgverzekeringswet en de Wet studiefinanciering worden nu bewaakt.
-- Leidenwerkt, twee of meer kinderen: elk kind heeft een kopje ("Kind 1", "Kind 2"). De foutsamenvatting zegt welk kind het is.
-- Leidengeldwijzer: wie bij iemand anders in huis woont, krijgt meteen de vraag hoeveel mensen er in dat huis wonen: "Tel de persoon bij wie u woont mee." Zoals in Leidenwerkt.
-- Leidenwerkt, "Goed om te weten": elke kop begint met "Let op:" of "Goed:". Niet alleen de kleur zegt het. De uitleg zegt "Klik of tik".
-- Leidenwerkt: de tabel met de uitkomst past nu ook op een telefoon van 390 px breed.
+- Geen proefversie meer; nog niet in zoekmachines.
+- Bijstand: studiefinanciering vanaf 27 jaar gaat voor; stel met één partner met studiefinanciering volgens art. 24 Pw en het normbedrag (art. 33 lid 2 Pw). Partneralimentatie na aftrek van belasting (art. 31 lid 3 Pw).
+- Toeslagen: met bijstand en kostendelers het toetsingsinkomen met de kostendelersnorm. Kinderopvangtoeslag met bijstand: vraag naar werk naast de bijstand. Kinderopvangtoeslag zonder werk of studie: de uitzonderingen erbij.
+- Individuele inkomenstoeslag kijkt ook naar de partner (jonger dan 23, studiefinanciering).
+- Alleenstaande ouder alleen met een kind jonger dan 18 (art. 4 Pw).
+- Uitkomst: per regeling wat het is en waarom; koppen die zeggen wat te doen; blokken in de kleur van de organisatie; "Als u het nodig heeft" (aanvraaghulp, bijzondere bijstand, schulden, Voedselbank, kinderopvang bij sociale of medische problemen); "Hulp bij schulden" bij de gemeente als iemand schulden invult.
+- Vragen: opvang "Nog niet, maar dat wil ik"; prijs per uur niet verplicht (0 of leeg: de hoogste prijs); "inkomen op bijstandsniveau"; "Ander inkomen, zoals inkomsten uit verhuur"; bij iemand anders in huis meteen het aantal bewoners.
+- Na de jaarwissel zonder alle nieuwe bedragen: de regels van 31 december, met een melding.
 
-- Leidengeldwijzer is geen proefversie meer. Beide rekenhulpen zijn inhoudelijk nagelopen. Leidengeldwijzer staat nog niet in zoekmachines.
-- Leidengeldwijzer: bij de opvang kunt u nu ook kiezen "Nog niet, maar dat wil ik". De prijs per uur is niet verplicht. Weet u die nog niet? Dan rekent Leidengeldwijzer met de hoogste prijs waarvoor u toeslag krijgt.
-- Leidengeldwijzer: de vraag "Heeft u al 5 jaar of langer een laag inkomen?" is nu "… een inkomen op bijstandsniveau?". Dat is het woord van de gemeente, en het klinkt niet als een oordeel. Ook de teksten bij de inkomenstoeslag.
-- Leidengeldwijzer: zwemles staat niet meer bij "Deze regelingen horen bij de Sleutelpas". U vraagt het aan bij het Jeugdfonds Sport & Cultuur, zoals de gemeente het beschrijft.
-- Leidengeldwijzer: elk blok op de uitkomst heeft nu de rustige kleur van de organisatie. Rood voor de gemeente Leiden (met de gele Sleutelpas erin), blauw voor Dienst Toeslagen, groen voor de SVB en lichter blauw voor UWV. De tegels erin zijn wit.
-- Leidengeldwijzer: bij het inkomen heet de keuze nu "Ander inkomen, zoals inkomsten uit verhuur". Pensioen was een verwarrend voorbeeld: wie de AOW-leeftijd heeft, ziet al een aparte keuze voor pensioen.
-- Leidengeldwijzer: de individuele inkomenstoeslag kijkt nu ook naar de partner. Is uw partner jonger dan 23 jaar, of krijgt uw partner studiefinanciering? Dan is het "waarschijnlijk niet". Een stel krijgt de toeslag samen.
-- Leidengeldwijzer: "Hulp bij schulden" staat bij de gemeente, bij wat u waarschijnlijk kunt krijgen, als u schulden invult. Zonder schulden staat het bij "Als u het nodig heeft". Nooit op twee plekken.
-- Bij een bron staat niet meer wanneer wij de pagina hebben bekeken. Bij een wet staat wel welke versie geldt ("geldend vanaf …").
-- Leidengeldwijzer: kinderopvang bij sociale of medische problemen staat nu bij "Als u het nodig heeft", en niet meer bij "Dit kunt u misschien krijgen". Alleen als er een kind jonger dan 13 is. "Wat heeft u nodig?" blijft erbij.
-- Leidengeldwijzer: de uitleg bij de toeslag van UWV noemt nu ook de naam van de wet: de Toeslagenwet.
-- Een nieuwe stap begint nu altijd bovenaan de pagina, ook als u ver naar beneden stond. Ook bij terug met de knop van de browser.
-- Leidengeldwijzer: bij de kinderopvang heet het vak nu "Prijs per uur", zonder "(niet verplicht)". De uitleg eronder zegt al wat u doet als u de prijs nog niet weet.
-- Op een computer is de tekst nu 16 pixels in plaats van 18, de standaard van de browser. Op een telefoon blijft het 18. Op een laag scherm (een laptop) is het rode vlak in de rekenhulpen lager. Zo ziet u op een laptop de knop of de kaarten zonder te scrollen. Inzoomen werkt zoals altijd: bij 200% is de tekst 2 keer zo groot.
-- De molen en het water in de tekening bewegen nu ook in Leidenwerkt en Leidengeldwijzer, net als op de startpagina. Niet bij "minder beweging".
-- Leidengeldwijzer: de knop bij bijzondere bijstand gaat nu direct naar de aanvraagpagina van de gemeente Leiden.
-- Onderaan staat nu: "Dat beslist de organisatie die de regeling geeft." Zo klopt het ook voor de Voedselbank, het Jeugdfonds en de Stadsbank.
-- Leidengeldwijzer: bij elke regeling staat nu apart wat het is, en waarom u het waarschijnlijk wel, misschien of waarschijnlijk niet krijgt. Met een eigen bedrijf staat het bedrijf als reden erbij.
-- Leidengeldwijzer: "Hulp nodig?" heet nu "Als u het nodig heeft". Daarin staan hulp bij uw aanvraag, bijzondere bijstand (met voorbeelden), hulp bij schulden en de Voedselbank. De Voedselbank noemt de grens voor uw huishouden.
-- Leidengeldwijzer: op de afdruk staat nu ook wat u kunt krijgen als u het nodig heeft: bijzondere bijstand en de Voedselbank.
-- Leidengeldwijzer: de koppen op de uitkomst zeggen wat u moet doen. Bijvoorbeeld: "U moet deze regelingen zelf aanvragen. Kies een regeling. Dan ziet u hoe dat gaat."
-- Leidengeldwijzer: bij de kinderopvangtoeslag staat nu concreet wie niet werkt of studeert. U of uw partner. Dan krijgt u de toeslag meestal niet. De uitzonderingen staan erbij: inburgering, een traject naar werk, of zorg uit de Wet langdurige zorg.
-- Links naar andere websites hebben een klein pijltje ↗. Een schermlezer leest "opent in een nieuw tabblad". Onder de knop om aan te vragen staat de website.
-- Startpagina: nieuwe teksten. "Wat houdt u over als u gaat werken?", en duidelijker over privacy en bronnen. UWV staat nu bij wie er beslist.
-- De documentatie zegt nu eerlijk hoe er wordt gecontroleerd: er is één beheerder en nog geen tweede beoordelaar.
+### Leidenwerkt
 
-### Toegevoegd
+- Toeslagen: met werk naast de bijstand geen loonheffingskorting over de bijstand (praktijk van de gemeente). Gecontroleerd met de proefberekening van Dienst Toeslagen.
+- Alleenstaande ouder alleen met een kind jonger dan 18 (art. 4 Pw).
+- Kopje per kind bij twee of meer kinderen, ook in de foutsamenvatting. "Let op:" en "Goed:" bij "Goed om te weten". De tabel past op 390 px.
+- Na de jaarwissel: geen witte pagina meer bij partneralimentatie.
 
-- Bewaking: elke week controleert GitHub of alle links naar bronnen nog werken, en of onze letterlijke teksten nog op de webpagina's staan. Een verschil wordt een issue. Leestekens en opmaak tellen niet mee, een bedrag wel.
-- Regeldata: de huurtoeslag voor 2027 uit de Regeling huurtoeslaggrenzen 2027 (huurgrenzen, kwaliteitskortingsgrens, aftoppingsgrenzen en minimum-inkomensijkpunten). Ook de vermogensgrenzen voor 2027 (€ 39.480 alleen, € 78.960 samen). De basishuur en de vrijstelling voor kinderen volgen als Dienst Toeslagen ze publiceert. Tot alle bedragen van 2027 bekend zijn, rekenen beide rekenhulpen met 2026.
+### Beide
 
-### Opgelost
+- Bedragen: een punt of komma met 3 cijfers erachter scheidt duizendtallen ("40,000" is € 40.000).
+- Een melding met het telefoonnummer van de gemeente in plaats van een witte pagina bij een fout.
+- Een nieuwe stap begint bovenaan de pagina.
+- Tekst 16 pixels op een computer, 18 op een telefoon; lager rood vlak op een laag scherm. Bewegende tekening in beide apps (niet bij "minder beweging").
+- Bronnen: geen "geraadpleegd op" op het scherm; links naar andere sites met ↗.
+- Startpagina: nieuwe teksten.
 
-- Leidengeldwijzer: partneralimentatie telt voor de bijstand en de Leidse grenzen na aftrek van belasting (art. 31 lid 3 Pw), zoals in Leidenwerkt.
-- Leidenwerkt: met werk naast de bijstand telde de algemene heffingskorting twee keer mee in het inkomen voor de toeslagen. Over de bijstand wordt dan geen loonheffingskorting berekend (praktijk van de gemeente). Het inkomen voor de toeslagen is nu hoger, en de toeslagen zijn wat lager. Gecontroleerd met de proefberekening van Dienst Toeslagen.
-- Leidengeldwijzer, bijstand en studiefinanciering: vanaf 27 jaar met studiefinanciering nu "waarschijnlijk niet", want die gaat voor de bijstand. Bij een stel waarvan één partner studiefinanciering heeft, rekent Leidengeldwijzer met de lagere norm van art. 24 Pw en het normbedrag van de studiefinanciering. Eerst stond hier vaak "waarschijnlijk wel".
-- Bedragen met een komma voor de duizendtallen: "40,000" las de rekenhulp als € 40. Nu is een komma of punt met precies 3 cijfers erachter een scheiding tussen duizendtallen. "1.234,56" en "1,234.56" worden allebei € 1.234,56.
-- Leidengeldwijzer: een prijs per uur van 0 voor de opvang telt nu als "weet ik niet". Dan rekent Leidengeldwijzer met de hoogste prijs voor de toeslag.
-- Leidengeldwijzer: met bijstand stond de kinderopvangtoeslag altijd bij "waarschijnlijk niet", met de reden "U werkt niet". Gaat een kind naar de opvang, dan vraagt Leidengeldwijzer nu: "Werkt u naast de bijstand?"
-- Leidengeldwijzer: met bijstand en een huisgenoot van 27 jaar of ouder rekende de huurtoeslag met de volle bijstandsnorm. Nu met de kostendelersnorm, zoals Leidenwerkt. De huurtoeslag was te laag.
-- Een ouder met alleen kinderen van 18 jaar of ouder telde als alleenstaande ouder. Nu als alleenstaande: de vermogensgrens voor bijstand is € 8.000, en de inkomenstoeslag is het bedrag voor een alleenstaande (art. 4 Pw).
-- Na de jaarwissel, als nog niet alle bedragen van het nieuwe jaar bekend zijn: Leidengeldwijzer rekent dan met de regels van 31 december, met een melding bovenaan het overzicht. Eerst gaf Leidengeldwijzer een witte pagina, of verdwenen regelingen zonder uitleg. Leidenwerkt gaf een witte pagina bij partneralimentatie.
-- Gaat er bij het rekenen toch iets mis, dan ziet u een melding met het telefoonnummer van de gemeente, en geen witte pagina.
-- De link naar de bedragen van de kinderopvangtoeslag 2026 op rijksoverheid.nl werkte niet meer. Hij gaat nu naar het nieuwe adres.
-- De letterlijke teksten bij de vermogensgrenzen van de toeslagen zijn bijgewerkt. Dienst Toeslagen noemt op die pagina's nu 2027, en zegt wat het in 2026 was.
+### Regeldata en bewaking
+
+- Huurtoeslag 2027 (Regeling huurtoeslaggrenzen 2027 en de vermogensgrenzen). Normbedragen studiefinanciering 2026 en art. 24 Pw.
+- Bewaking van links en letterlijke teksten op webpagina's. Zoekt vanaf de laatste geslaagde run; een afwijkend antwoord is een fout. Ook bewaakt: AOW-wet, Toeslagenwet, Wet minimumloon, Zorgverzekeringswet, Wet studiefinanciering.
+- Bijgewerkt: de link naar de bedragen kinderopvangtoeslag 2026 en de citaten bij de vermogensgrenzen.
 
 ## 0.8.0 – 23 november 2026
 
