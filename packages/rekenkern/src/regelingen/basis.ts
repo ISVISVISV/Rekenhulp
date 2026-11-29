@@ -2,7 +2,7 @@
  * Gedeelde delen voor alle regelingen: bronnen, de normen, het vermogen en het bruto inkomen voor de toeslagen.
  */
 import { naarCitaat, type Citaat } from "../citaten.ts";
-import { D, NUL, euro, type Bedrag } from "../geld.ts";
+import { D, NUL, euro, max, type Bedrag } from "../geld.ts";
 import { Lezer, OntbrekendeParameter, type RegelSet } from "../regels.ts";
 import { brutoJaarMetAow, brutoMaandUitNetto, brutoUitNetto, brutoUitNettoMetAow } from "../modules/belasting.ts";
 import type { CheckInvoer, CheckPersoon, Inkomenssoort, Kans, Uitslag, Vermogen, Woonsoort } from "./types.ts";
@@ -112,10 +112,14 @@ export function sociaalMinimum(l: Lezer, paar: boolean, wonen: Woonsoort, kosten
  * - Bijstand (art. 34 Pw): alles, behalve één auto of motor tot € 4.500 (Leiden, Beleidsregels Vermogen 2026, art. 2.1).
  * - Toeslagen: zoals bij de belastingaangifte, de auto telt niet mee (Dienst Toeslagen).
  */
-export function telbaarVermogen(l: Lezer, v: Vermogen, voor: "bijstand" | "toeslagen"): Bedrag {
-  // Spullen voor eigen gebruik tellen niet mee voor de toeslagen, net als bij de belastingaangifte.
-  const basis = D(v.betaalrekening).plus(v.spaarrekening).plus(v.beleggingen).minus(v.schulden);
-  if (voor === "toeslagen") return basis;
+export function telbaarVermogen(l: Lezer, v: Vermogen, voor: "bijstand" | "toeslagen", paar = false): Bedrag {
+  const bezit = D(v.betaalrekening).plus(v.spaarrekening).plus(v.beleggingen);
+  // Spullen voor eigen gebruik tellen niet mee voor de toeslagen. Schulden alleen boven de drempel, net als bij de belastingaangifte (box 3).
+  if (voor === "toeslagen") {
+    const drempel = l.bedrag(paar ? "toeslagen.schulden.drempel.met_partner" : "toeslagen.schulden.drempel.zonder_partner");
+    return bezit.minus(max(NUL, D(v.schulden).minus(drempel)));
+  }
+  const basis = bezit.minus(v.schulden);
   const voertuigen = v.voertuigen.reduce((s, x) => s.plus(x), NUL);
   const hoogste = v.voertuigen.reduce((m, x) => Math.max(m, x), 0);
   const vrij = D(Math.min(hoogste, l.bedrag("leiden.vermogen.voertuig_vrij").toNumber()));
@@ -126,7 +130,7 @@ export function telbaarVermogen(l: Lezer, v: Vermogen, voor: "bijstand" | "toesl
 export function vermogenToets(l: Lezer, invoer: CheckInvoer, grensId: string): { kans: Kans; grens: Bedrag; zin: string } {
   const grens = l.bedrag(grensId);
   const bijstand = grensId.startsWith("pw.");
-  const vermogen = telbaarVermogen(l, invoer.vermogen, bijstand ? "bijstand" : "toeslagen");
+  const vermogen = telbaarVermogen(l, invoer.vermogen, bijstand ? "bijstand" : "toeslagen", !!invoer.partner);
   if (vermogen.gt(grens)) return { kans: "nee", grens, zin: "" };
   if (invoer.wonen === "koop" && bijstand)
     return { kans: "misschien", grens, zin: `Uw geld en bezit zijn niet meer dan ${heel(grens)}. De gemeente kijkt ook naar de waarde van uw huis.` };
@@ -152,9 +156,12 @@ export function toetsingsinkomen(l: Lezer, invoer: CheckInvoer, personen: CheckP
     const deel = normPerPersoon("pw.norm.aow.gehuwden", "pw.norm.aow.alleenstaande");
     return personen.reduce((t, p) => t.plus(p.aow ? brutoUitNettoMetAow(l, deel, !paar, !!p.geborenVoor1946) : brutoUitNetto(l, deel)), NUL);
   }
-  if (invoer.bijstand && invoer.wonen === "instelling" && !paar) {
-    // In een instelling geldt de norm van art. 23 Pw.
-    return brutoUitNetto(l, l.bedrag("pw.norm.inrichting.alleenstaande").times(12));
+  if (invoer.bijstand && invoer.wonen === "instelling") {
+    // In een instelling geldt de norm van art. 23 Pw, met de verhoging van lid 2 (zoals in Leidenwerkt). Bij een paar ieder de helft.
+    const norm = paar
+      ? l.bedrag("pw.norm.inrichting.gehuwden").plus(l.bedrag("pw.norm.inrichting.verhoging_gehuwden"))
+      : l.bedrag("pw.norm.inrichting.alleenstaande").plus(l.bedrag("pw.norm.inrichting.verhoging_alleenstaande"));
+    return paar ? brutoUitNetto(l, norm.times(6)).times(2) : brutoUitNetto(l, norm.times(12));
   }
   if (invoer.bijstand) {
     // Zoals Leidenwerkt: de bijstand (met vakantietoeslag) als uitkering, bij een paar half om half.

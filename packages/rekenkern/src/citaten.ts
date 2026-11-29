@@ -25,6 +25,13 @@ export const CITATEN = {
     tekst:
       "Een aantal inwoners is uitgesloten om een aanvraag te doen voor een Sleutelpas, dat zijn: a. Inwoners die in detentie of een instelling te verblijven. […] c. Inwoners die uit Rijkskas bekostigd onderwijs volgen en in verband daarmee aanspraak kunnen maken op studiefinanciering op grond van de Wet studiefinanciering 2000 of de Wet tegemoetkoming onderwijsbijdrage en schoolkosten, tenzij deze persoon zorgt draagt over een ten laste komend kind en het gezinsinkomen niet meer bedraagt dan 130% van het sociaal minimum. […] De Sleutelpas wordt ambtshalve toegekend aan inwoners, die: a. Een algemene bijstandsuitkering ontvangen vanuit de Participatiewet; b. Een uitkering ontvangen vanuit de IOAW, IOAZ of Bbz;",
   },
+  wkbKinderbijslag: {
+    titel: "Wet op het kindgebonden budget, art. 2 lid 1",
+    url: "https://wetten.overheid.nl/BWBR0022751/2026-07-01",
+    versie: "geldend vanaf 1 juli 2026",
+    tekst:
+      "Aanspraak op een kindgebonden budget heeft de ouder voor een kind voor wie aan die ouder op grond van artikel 18 van de Algemene Kinderbijslagwet kinderbijslag wordt betaald of zou worden betaald indien artikel 7, tweede lid van die wet niet van toepassing zou zijn, […]",
+  },
   kindtegoedKind: {
     titel: "Leiden, Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, art. 1.1",
     url: "https://lokaleregelgeving.overheid.nl/CVDR770178",

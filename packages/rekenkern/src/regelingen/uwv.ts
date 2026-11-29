@@ -3,7 +3,6 @@
  * naar het bruto inkomen per dag, en Leidengeldwijzer rekent het bruto inkomen terug uit het netto inkomen.
  */
 import { CITATEN } from "../citaten.ts";
-import { D } from "../geld.ts";
 import { bron, heel, probeer, toetsingsinkomen, type MogelijkeUitslag } from "./basis.ts";
 import type { Context } from "./context.ts";
 import type { CheckPersoon } from "./types.ts";
@@ -39,9 +38,10 @@ export function tw(c: Context): MogelijkeUitslag {
     };
   const minimum = l.bedrag(minimumId);
   const grens = ` Het sociaal minimum is ${heel(minimum)} bruto per maand${paar ? " voor u samen" : ""}.`;
-  // Het bruto inkomen per maand zonder vakantiegeld (8%), uit hetzelfde bruto inkomen als voor de toeslagen.
+  // Het bruto inkomen per maand zonder vakantiegeld, uit hetzelfde bruto inkomen als voor de toeslagen. Inkomen zonder
+  // vakantiegeld (alimentatie) wordt zo iets te laag geschat; dat geeft eerder "misschien" dan ten onrechte "nee".
   const ti = probeer(() => toetsingsinkomen(l, invoer, c.personen, c.kostendelers));
-  const brutoMaand = ti?.div(12).div(D("1.08"));
+  const brutoMaand = probeer(() => ti?.div(12).div(l.breuk("wml.vakantiebijslag").plus(1)));
   if (brutoMaand && brutoMaand.gt(minimum))
     return { ...basis, kans: "nee", waarom: `Uw bruto inkomen is ongeveer ${heel(brutoMaand)} per maand. Dat is meer dan het sociaal minimum van UWV.${grens}` };
   return {

@@ -69,6 +69,16 @@ export function kindtegoed(c: Context): MogelijkeUitslag {
   };
   if (invoer.kinderbijslag === false)
     return { ...basis, kans: "nee", waarom: "Het Kindtegoed is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt." };
+  // Art. 2.1: alleen met een gratis Sleutelpas. Daarom dezelfde uitsluitingen als de Sleutelpas.
+  const pas = sleutelpas(c);
+  if (pas?.kans === "nee" && !t.boven) return { ...basis, kans: "nee", waarom: `Het Kindtegoed staat op de gratis Sleutelpas. ${pas.waarom}` };
+  if (t.boven)
+    return {
+      ...basis,
+      kans: c.kansMetBedrijf(t),
+      bronnen: c.metGrensBronnen([...bronnen, CITATEN.sleutelpasSchuld], t),
+      waarom: `${c.waaromMetBedrijf(t)} Heeft u een schuldregeling? Dan kunt u het Kindtegoed misschien toch krijgen.`,
+    };
   return {
     ...basis,
     kans: c.kansMetBedrijf(t),

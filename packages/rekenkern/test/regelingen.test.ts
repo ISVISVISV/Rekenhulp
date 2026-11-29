@@ -157,9 +157,18 @@ describe("geld en bezit", () => {
     expect(kans(invoer({ aanvrager: laag, vermogen: geld(5000, { voertuigen: [4000, 2000] }) }), "iit")).toBe("ja");
     expect(kans(invoer({ aanvrager: laag, vermogen: geld(5000, { voertuigen: [4000, 3500] }) }), "iit")).toBe("nee");
   });
-  it("toeslagen: de auto telt niet mee, schulden gaan eraf", () => {
+  it("toeslagen: de auto telt niet mee, schulden alleen boven de drempel van box 3", () => {
     expect(kans(invoer({ vermogen: geld(38000, { voertuigen: [20000] }) }), "huurtoeslag")).toBe("ja");
-    expect(kans(invoer({ vermogen: geld(40000, { schulden: 2000 }) }), "huurtoeslag")).toBe("ja");
+    // € 40.000 − (€ 6.000 − € 3.800) = € 37.800: onder € 38.479.
+    expect(kans(invoer({ vermogen: geld(40000, { schulden: 6000 }) }), "huurtoeslag")).toBe("ja");
+    // € 40.000 − € 0 (€ 2.000 is onder de drempel): boven € 38.479.
+    expect(kans(invoer({ vermogen: geld(40000, { schulden: 2000 }) }), "huurtoeslag")).toBe("nee");
+  });
+  it("kindgebonden budget alleen met kinderbijslag (art. 2 lid 1 Wkb)", () => {
+    expect(kans(invoer({ kinderen: [{ leeftijd: 8 }], kinderbijslag: false }), "kgb")).toBe("nee");
+  });
+  it("Kindtegoed niet in een instelling: het staat op de gratis Sleutelpas", () => {
+    expect(kans(invoer({ wonen: "instelling", kinderen: [{ leeftijd: 8 }], kinderbijslag: true }), "kindtegoed")).toBe("nee");
   });
   it("toeslagen: boven € 59.357 geen bedrag, want inkomen uit vermogen telt mee", () => {
     const u = uitslag(checkRegelingen(invoer({ vermogen: geld(60000) })), "zorgtoeslag")!;

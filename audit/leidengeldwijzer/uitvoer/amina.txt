@@ -13,7 +13,7 @@ Geld en bezit: betaalrekening € 0, spaarrekening € 0, voertuigen geen, beleg
 
 Overzicht van 21 november 2026. Leidengeldwijzer versie 0.4.0.
 
-Dit kunt u waarschijnlijk krijgen (10)
+Dit kunt u waarschijnlijk krijgen (9)
 GEMEENTE LEIDEN
 Sleutelpas
 Koelkast of wasmachine
@@ -29,16 +29,14 @@ Kinderbijslag
 DIENST TOESLAGEN
 Zorgtoeslag
 ongeveer € 129 per maand
-Kindgebonden budget
-ongeveer € 714 per maand
 Huurtoeslag
 ongeveer € 396 per maand
 Dit kunt u misschien krijgen (1)
 GEMEENTE LEIDEN
 Kwijtschelding van gemeentelijke belastingen
-Dit kunt u waarschijnlijk niet krijgen (3)
+Dit kunt u waarschijnlijk niet krijgen (4)
 
-Kindtegoed, Laptop voor school, Individuele inkomenstoeslag.
+Kindtegoed, Laptop voor school, Individuele inkomenstoeslag, Kindgebonden budget.
 
 Als u het nodig heeft
 
@@ -149,12 +147,6 @@ Dit is geld voor de kosten van uw zorgverzekering.
 Waarom waarschijnlijk wel?
 Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. Uw geld en bezit zijn niet meer dan € 146.011.
 
-Kindgebonden budget
-ongeveer € 714 per maand
-Dit is extra geld voor ouders met kinderen jonger dan 18 jaar.
-Waarom waarschijnlijk wel?
-Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. Uw geld en bezit zijn niet meer dan € 146.011.
-
 Huurtoeslag
 ongeveer € 396 per maand
 Dit is geld voor uw huur.
@@ -183,6 +175,11 @@ Individuele inkomenstoeslag
 Dit is extra geld voor mensen die al 5 jaar of langer een inkomen op bijstandsniveau hebben. En die geen kans hebben op meer inkomen.
 Waarom waarschijnlijk niet?
 U heeft nog geen 5 jaar een inkomen op bijstandsniveau. U krijgt deze toeslag alleen als u al 5 jaar of langer een inkomen op bijstandsniveau heeft.
+
+Kindgebonden budget
+Dit is extra geld voor ouders met kinderen jonger dan 18 jaar.
+Waarom waarschijnlijk niet?
+Kindgebonden budget is alleen voor kinderen voor wie u kinderbijslag krijgt.
 
 Hulp bij uw aanvraag
 Wilt u hulp bij een aanvraag of bij uw geldzaken? Ga dan naar het Goede Buur Spreekuur. U hoeft geen afspraak te maken. De hulp is gratis.

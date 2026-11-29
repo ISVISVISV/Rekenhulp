@@ -257,8 +257,9 @@ export function controleer(f: Formulier, stap: number): Fouten {
     if (f.leefvorm === "alleenstaande_ouder" && f.kinderen.length === 0) fouten.kinderen = "Voeg minstens één kind toe.";
     f.kinderen.forEach((k, i) => {
       geboren(`kind${i}`, k.geboren, 0, 26, "Dit kind is 27 jaar of ouder. Haal het hier weg en vul het bij de volgende stap in, bij de andere bewoners.");
-      if ((leeftijdOp(k.geboren, vandaag()) ?? 99) < 13 && !k.opvangGekozen) fouten[`opvang${i}`] = kies;
-      if (k.opvang) {
+      const jong = (leeftijdOp(k.geboren, vandaag()) ?? 99) < 13;
+      if (jong && !k.opvangGekozen) fouten[`opvang${i}`] = kies;
+      if (jong && k.opvang) {
         if (!k.soort) fouten[`soort${i}`] = "Kies de soort opvang.";
         // Uren per week; boven het maximum van de toeslag rekent de rekenkern de kosten wel, de toeslag niet.
         moet(`kind${i}uren`, k.uren, 1, 60, "Vul het aantal uur per week in, van 1 tot en met 60.");
@@ -378,11 +379,11 @@ export function naarInvoer(f: Formulier, opties: { uren?: number; fase: Invoer["
     const prijs = getal(k.uurprijs);
     const geschat = prijs === undefined;
     return {
-      leeftijd: leeftijdOp(k.geboren, opties.datum) ?? 0,
+      leeftijd: leeftijdOp(k.geboren, vandaag()) ?? 0,
       leeftijdBeginJaar: leeftijdOp(k.geboren, `${opties.datum.slice(0, 4)}-01-01`) ?? undefined,
       inkomenJaar: vraagInkomenKind(f, k) && !k.inkomenOnbekend ? getal(k.inkomen) : undefined,
       inkomenOnbekend: vraagInkomenKind(f, k) && k.inkomenOnbekend ? true : undefined,
-      opvang: k.opvang
+      opvang: k.opvang && (leeftijdOp(k.geboren, vandaag()) ?? 99) < 13
         ? { soort: k.soort || "dagopvang", urenPerMaand: urenPerMaand(getal(k.uren) ?? 0), uurprijs: geschat ? maxUurprijs(l, k.soort || "dagopvang") : prijs, uurprijsGeschat: geschat || undefined }
         : undefined,
     };
@@ -392,9 +393,10 @@ export function naarInvoer(f: Formulier, opties: { uren?: number; fase: Invoer["
     datum: opties.datum,
     gemeente: "leiden",
     leefvorm: f.leefvorm,
-    leeftijd: leeftijdOp(f.geboren, opties.datum) ?? 0,
+    // Leeftijden op vandaag, zoals de controle van het formulier. Ook als de regels van een eerdere dag gelden.
+    leeftijd: leeftijdOp(f.geboren, vandaag()) ?? 0,
     partner: paar
-      ? { leeftijd: leeftijdOp(f.partnerGeboren, opties.datum) ?? 0, werk: f.partnerWerkt ? { brutoMaandloon: getal(f.partnerBruto) ?? 0 } : undefined, werktKort: f.partnerWerkt && f.partnerWerktAl === "kort" }
+      ? { leeftijd: leeftijdOp(f.partnerGeboren, vandaag()) ?? 0, werk: f.partnerWerkt ? { brutoMaandloon: getal(f.partnerBruto) ?? 0 } : undefined, werktKort: f.partnerWerkt && f.partnerWerktAl === "kort" }
       : undefined,
     kinderen,
     kostendelers: aantalKostendelers(f),
@@ -536,7 +538,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
       f.woont === "koop"
         ? "koopwoning"
         : f.woont === "inwonend"
-          ? `bij iemand in huis, betaalt niets voor de woonruimte. ${f.woonlasten ? "Betaalt wel" : "Betaalt geen"} gas, licht of water.`
+          ? `bij iemand in huis, betaalt niets voor de woonruimte.${vraagWoonlasten(f) ? ` ${f.woonlasten ? "Betaalt wel" : "Betaalt geen"} gas, licht of water.` : ""}`
           : f.woont === "dakloos"
             ? "geen vaste woonplek"
             : "instelling met zorg of begeleiding",
