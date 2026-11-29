@@ -31,12 +31,12 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Bijstandsnorm | geverifieerd | ontbrekend |
 | Kostendelersnorm | geverifieerd | onbevestigd |
 | Inkomstenvrijlating (art. 31) | geverifieerd | – |
-| Premie (art. 31 lid 2 j) | geverifieerd | – |
+| Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
 | Loonheffing en kortingen | geverifieerd | – |
 | Zorgtoeslag | geverifieerd | – |
-| Huurtoeslag | geverifieerd | 13 geverifieerd, 3 ontbrekend |
+| Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
 | Kindgebonden budget | geverifieerd | – |
 | Kinderbijslag | geverifieerd | – |
 | Kinderopvangtoeslag | geverifieerd | – |
@@ -46,7 +46,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 
 ### Bronvermelding in de app
 
-Bij de vrijlating, de gebruikte regels en elke melding toont de app de naam van de bron. Aanwijzen, Tab of tikken toont de letterlijke tekst, met een link naar de officiële bron. Teksten met bedragen staan bij de parameter in de regeldata (`citaat`), zodat ze per periode kloppen; teksten zonder bedragen staan in `packages/rekenkern/src/citaten.ts`.
+Bij de vrijlating, de gebruikte regels en elke melding toont de app de naam van de bron. Klikken, tikken of Enter toont de letterlijke tekst, met een link naar de officiële bron. Teksten met bedragen staan bij de parameter in de regeldata (`citaat`), zodat ze per periode kloppen; teksten zonder bedragen staan in `packages/rekenkern/src/citaten.ts`.
 
 ### Data tegenover mechanisme
 
@@ -151,7 +151,7 @@ Nieuw is ook een bufferbudget van ten hoogste € 1.000 per kalenderjaar (art. 3
 
 ### 4. Loonheffing en heffingskortingen
 
-Ongewijzigd ten opzichte van de vorige stand; alle waarden 2026 `geverifieerd` ([Belastingdienst, tarieven en heffingskortingen 2026](https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen)). Het netto loon wordt benaderd met een jaarberekening; zie ADR 0004. Waarden 2027: na aanneming van het Belastingplan (december 2026).
+Ongewijzigd ten opzichte van de vorige stand; alle waarden 2026 `geverifieerd` ([Belastingdienst, tarieven en heffingskortingen 2026](https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen)). Het netto loon wordt benaderd met een jaarberekening; zie BESLUITEN.md, besluit 31. Waarden 2027: na aanneming van het Belastingplan (december 2026).
 
 **Kosten voor het werk.** Reiskosten en andere werkkosten die iemand zelf betaalt, gaan niet van het inkomen af dat met de bijstand wordt verrekend: art. 31 en 32 Pw ([versie 1 juli 2026](https://wetten.overheid.nl/BWBR0015703/2026-07-01)) noemen de inkomsten uit arbeid en de vrijlatingen, maar geen aftrek van kosten. De app toont de kosten daarom als aparte post onder "Wat eraf gaat". Een reiskostenvergoeding van de werkgever telt de app niet mee als inkomen voor de bijstand en toont die als aparte post onder "Wat er binnenkomt". Een reiskostenvergoeding is een doelverstrekking en telt daarom niet mee als inkomen voor de bijstand. Dat is bevestigd door klantmanagers in Leiden (13 november 2026, was V13). Een officiële bron met deze tekst moet nog worden toegevoegd.
 
@@ -165,7 +165,7 @@ Ongewijzigd ten opzichte van de vorige stand; alle waarden 2026 `geverifieerd` (
 
 **Afdruk.** De afdruk toont boven de uitkomst wat de gebruiker heeft ingevuld (huishouden, woning, werk) en laat de bediening en de uitleg per onderdeel weg, zodat invoer en uitkomst samen op één of twee A4'tjes passen.
 
-**Geboortedatum en opvanguren.** De app vraagt de geboortedatum van de gebruiker, de partner en de kinderen (dag, maand, jaar) en rekent daarmee de leeftijd op de rekendatum uit; de engine rekent met die leeftijd in hele jaren. Bij de kinderopvang kan iemand hoogstens 230 uur per kind per maand invullen (parameter `kot.max_uren_per_maand`), net als in de Proefberekening van Dienst Toeslagen.
+**Geboortedatum en opvanguren.** De app vraagt de geboortedatum van de gebruiker, de partner en de kinderen (dag, maand, jaar) en rekent daarmee de leeftijd op de rekendatum uit; de engine rekent met die leeftijd in hele jaren. Bij de kinderopvang vult iemand de uren per week in, van 1 tot en met 60 per kind. De engine rekent met hoogstens 230 uur per kind per maand (parameter `kot.max_uren_per_maand`), net als de Proefberekening van Dienst Toeslagen.
 
 **Wie al werkt, hoe lang al.** De app vraagt wie al werkt of dat korter is dan 6 maanden of 6 maanden of langer. Bij 6 maanden of langer is de eerste vrijlating (art. 31 lid 2 onder n, ten hoogste zes maanden) voorbij: de app rekent dan nu én straks met de periode daarna, ook bij ander of extra werk, en toont geen keuze voor de periode. Wie al werkt en opvang heeft, krijgt de vraag of het kind nu al naar de opvang gaat; zo ja, dan tellen de opvangkosten, de kinderopvangtoeslag en de vergoeding ook bij "Nu" (veld `opvangNu`).
 
@@ -450,6 +450,7 @@ Antwoorden van de gemeente Leiden (Ian, na overleg met collega's). Er is geen we
 | Stel, allebei studiefinanciering | Geen bijstand | Waarschijnlijk niet | Art. 13 en 15 Pw |
 
 - **Het normbedrag hangt af van de opleiding:** per 1 januari 2026 mbo € 928,58 uitwonend en € 657,49 thuiswonend, hbo en wo € 1.130,77 en € 936,46 (art. 3.18 WSF 2000). Leidengeldwijzer vraagt niet naar de opleiding (besluit van Ian, 25 november 2026). Het rekent met het laagste bedrag voor uitwonend, of voor thuiswonend als het stel bij iemand anders in huis woont. Is het inkomen daarmee al te hoog, dan is het altijd te hoog. Anders zegt Leidengeldwijzer "misschien".
+- **Art. 32 lid 3 Pw:** "Indien een van de gehuwden geen recht op algemene bijstand heeft, wordt zijn inkomen slechts in aanmerking genomen voor zover het inkomen van de gehuwden tezamen, met inbegrip van de bijstand die zou worden verleend indien zijn inkomen niet in aanmerking wordt genomen, meer zou bedragen dan de bijstandsnorm voor gehuwden." Leidengeldwijzer telt het inkomen van de partner met studiefinanciering daarom alleen voor het deel boven de gehuwdennorm. Met alleen het normbedrag mbo (€ 928,58) is dat in 2026 niets.
 - **Art. 24 geldt alleen** als de partner met recht op bijstand 21 jaar of ouder is en geen kostendelers heeft. Anders: misschien.
 - **Vanaf 1 januari 2027** krijgt die partner de norm voor een alleenstaande (art. 24 lid a, versie 2027). Een ouder met een kind krijgt een verhoging (art. 24a). Leidengeldwijzer gebruikt de norm voor een alleenstaande, en zegt bij kinderen jonger dan 18 "misschien".
 - **Een partner van 27 jaar of ouder met studiefinanciering** telt Leidengeldwijzer ook als niet-rechthebbend, net als de aanvrager zelf (art. 15 Pw).

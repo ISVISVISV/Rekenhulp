@@ -3,7 +3,7 @@
  * de tegemoetkoming voor alleenverdieners, de studietoeslag, kinderopvang (SMI), kwijtschelding, bijzondere bijstand en bijstand.
  */
 import { CITATEN } from "../citaten.ts";
-import { D, euro, type Bedrag } from "../geld.ts";
+import { D, NUL, euro, type Bedrag } from "../geld.ts";
 import { regimeOp } from "../regimes.ts";
 import { URL, bron, heel, heeft, nettoInkomen, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
 import type { Context } from "./context.ts";
@@ -215,8 +215,16 @@ export function kwijtschelding(c: Context): MogelijkeUitslag {
 
 /** Bijzondere bijstand: maatwerk, tot 150% van de bijstandsnorm. Boven die grens geen melding. */
 export function bijzondereBijstand(c: Context): MogelijkeUitslag {
+  const { l, invoer } = c;
   const t = c.toets("leiden.bb.inkomensgrens");
-  if (t.kans === "nee" || (t.boven && !c.jongAlleen)) return undefined;
+  // Beleidsregels bijzondere bijstand 2022, art. 1 onder d: voor een alleenstaande ouder 90% van de gezinsnorm.
+  const ouder = !c.paar && c.metKinderen && !c.jong && !c.metAow && invoer.wonen !== "instelling";
+  const boven = ouder && !invoer.bijstand
+    ? c.personen.reduce((s, p) => s.plus(nettoInkomen(l, p)), NUL).gt(
+        l.bedrag("pw.norm.gehuwden").times(D(1).minus(l.breuk("pw.vakantietoeslag"))).times(l.breuk("leiden.bb.rekennorm_alleenstaande_ouder")).times(l.breuk("leiden.bb.inkomensgrens")),
+      )
+    : t.boven;
+  if ((!ouder && t.kans === "nee") || (boven && !c.jongAlleen)) return undefined;
   return {
     id: "bijzondere_bijstand",
     naam: "Bijzondere bijstand",
@@ -225,7 +233,7 @@ export function bijzondereBijstand(c: Context): MogelijkeUitslag {
     waarom:
       "Heeft u kosten die echt nodig zijn? En kunt u die niet betalen? Bijvoorbeeld kosten voor rechtshulp of voor een bewindvoerder. Dan kan de gemeente misschien helpen. Vraag het aan voordat u de kosten maakt.",
     aanvragen: { tekst: "Meer informatie en aanvragen", url: URL.bijzondereBijstand },
-    bronnen: [CITATEN.bijzondereBijstand, ...bron(c.l, "leiden.bb.inkomensgrens")],
+    bronnen: [CITATEN.bijzondereBijstand, ...bron(l, "leiden.bb.inkomensgrens"), ...(ouder ? bron(l, "leiden.bb.rekennorm_alleenstaande_ouder") : [])],
   };
 }
 
@@ -311,11 +319,18 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
       : vanaf2027
         ? zonderVakantiegeld(l.bedrag("pw.norm.alleenstaande"))
         : zonderVakantiegeld(l.bedrag("pw.norm.gehuwden").times(l.breuk("pw.niet_rechthebbende.deel")));
-  const normbedrag = l.bedrag(invoer.wonen === "inwonend" ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend");
-  const inkomen = nettoInkomen(l, ander)
-    .plus(nettoInkomen(l, student))
-    .minus(D(student.inkomen.studiefinanciering ?? 0))
-    .plus(normbedrag);
+  const thuis = invoer.wonen === "inwonend" || invoer.wonen === "kostgeld";
+  const normbedrag = l.bedrag(thuis ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend");
+  const eigen = nettoInkomen(l, ander);
+  const vanStudent = nettoInkomen(l, student).minus(D(student.inkomen.studiefinanciering ?? 0)).plus(normbedrag);
+  // Art. 32 lid 3 Pw: het inkomen van de student telt alleen voor zover het inkomen van het stel samen, met de bijstand
+  // die er zonder dat inkomen zou zijn, meer is dan de bijstandsnorm voor gehuwden.
+  const teHoog = (g: Bedrag) => {
+    if (eigen.gte(g)) return true;
+    const gehuwden = zonderVakantiegeld(l.bedrag("pw.norm.gehuwden"));
+    const telt = g.plus(vanStudent).minus(gehuwden);
+    return telt.gt(0) && eigen.plus(telt).gte(g);
+  };
   const bronnen = [
     CITATEN.pw13studie,
     CITATEN.pw15,
@@ -325,13 +340,13 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
     ...bron(l, c.vermogensgrensBijstand),
   ];
   const begin = `${wie} studiefinanciering. Dan heeft ${zelf} zelf geen recht op bijstand. ${deAnderKan} wel bijstand krijgen, maar minder dan een stel.`;
-  const telt = `De studiefinanciering telt mee als inkomen, met het hoogste bedrag dat ${zelf} kan krijgen.`;
-  if (grens && inkomen.gte(grens))
+  const telt = `De studiefinanciering telt mee als inkomen, met het hoogste bedrag dat ${zelf} kan krijgen. Dat geldt voor het deel waarmee u samen boven de bijstand voor een stel komt.`;
+  if (grens && teHoog(grens))
     return {
       ...basis,
       bronnen,
       kans: "nee",
-      waarom: `${begin} De grens is ongeveer ${heel(grens)} netto per maand. ${telt} Dan is uw inkomen samen hoger dan die grens.`,
+      waarom: `${begin} De grens is ongeveer ${heel(grens)} netto per maand. ${telt} Dan is uw inkomen te hoog voor bijstand.`,
     };
   const v = vermogenToets(l, invoer, c.vermogensgrensBijstand);
   if (v.kans === "nee") return { ...basis, bronnen, kans: "nee", waarom: `${begin} Uw geld en bezit zijn meer dan ${heel(v.grens)}. Dan moet u eerst dat geld gebruiken.` };

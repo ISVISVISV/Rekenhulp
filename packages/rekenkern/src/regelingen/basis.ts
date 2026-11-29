@@ -150,6 +150,10 @@ export function toetsingsinkomen(l: Lezer, invoer: CheckInvoer, personen: CheckP
     const deel = normPerPersoon("pw.norm.aow.gehuwden", "pw.norm.aow.alleenstaande");
     return personen.reduce((t, p) => t.plus(p.aow ? brutoUitNettoMetAow(l, deel, !paar, !!p.geborenVoor1946) : brutoUitNetto(l, deel)), NUL);
   }
+  if (invoer.bijstand && invoer.wonen === "instelling" && !paar) {
+    // In een instelling geldt de norm van art. 23 Pw.
+    return brutoUitNetto(l, l.bedrag("pw.norm.inrichting.alleenstaande").times(12));
+  }
   if (invoer.bijstand) {
     // Zoals Leidenwerkt: de bijstand (met vakantietoeslag) als uitkering, bij een paar half om half.
     const deel = normPerPersoon("pw.norm.gehuwden", "pw.norm.alleenstaande");

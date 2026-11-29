@@ -1,6 +1,6 @@
 # Audit van Leidengeldwijzer
 
-`npm run audit:leidengeldwijzer` rekent de verzonnen personen uit [personen.ts](personen.ts) en [extern/](extern/) door met de echte overzichtspagina van Leidengeldwijzer. en controleert de uitkomst, zonder internet.
+`npm run audit:leidengeldwijzer` rekent de verzonnen personen uit [personen.ts](personen.ts) en [extern/](extern/) door met de echte overzichtspagina van Leidengeldwijzer en controleert de uitkomst, zonder internet.
 
 Het werkt net als de audit van Leidenwerkt ([../README.md](../README.md)). De gedeelde onderdelen staan in [scripts/audit-kern.ts](../../scripts/audit-kern.ts).
 

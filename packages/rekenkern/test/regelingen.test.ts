@@ -649,10 +649,18 @@ describe("bijstand en studiefinanciering (praktijk Leiden, 26 november 2026)", (
     expect(u.kans).toBe("misschien");
     expect(u.waarom).toContain("Uw partner krijgt studiefinanciering");
   });
-  it("stel, partner met studiefinanciering en wat loon: waarschijnlijk niet, met de grens van art. 24", () => {
-    const u = bijstandUit(invoer({ aanvrager: { leeftijd: 30, inkomen: { loon: 100 } }, partner: { leeftijd: 22, inkomen: { studiefinanciering: 300 } } }));
+  it("stel, eigen loon boven de grens van art. 24: waarschijnlijk niet", () => {
+    const u = bijstandUit(invoer({ aanvrager: { leeftijd: 30, inkomen: { loon: 1000 } }, partner: { leeftijd: 22, inkomen: { studiefinanciering: 300 } } }));
     expect(u.kans).toBe("nee");
     expect(u.waarom).toContain("De grens is ongeveer €\u00a0963");
+  });
+  it("art. 32 lid 3: de studiefinanciering telt alleen boven de norm voor gehuwden", () => {
+    // € 963 (art. 24) + € 929 (normbedrag mbo) is minder dan de gehuwdennorm: de studiefinanciering telt niet.
+    const u = bijstandUit(invoer({ aanvrager: { leeftijd: 30, inkomen: { loon: 100 } }, partner: { leeftijd: 22, inkomen: { studiefinanciering: 300 } } }));
+    expect(u.kans).toBe("misschien");
+    // Met loon van de student telt het deel boven de gehuwdennorm wel: € 963 + € 929 + € 900 − € 1.926 = € 866, plus € 100 eigen loon.
+    const v = bijstandUit(invoer({ aanvrager: { leeftijd: 30, inkomen: { loon: 100 } }, partner: { leeftijd: 22, inkomen: { studiefinanciering: 300, loon: 900 } } }));
+    expect(v.kans).toBe("nee");
   });
   it("allebei studiefinanciering: waarschijnlijk niet", () => {
     const u = bijstandUit(invoer({ aanvrager: { leeftijd: 30, inkomen: { studiefinanciering: 300 } }, partner: { leeftijd: 28, inkomen: { studiefinanciering: 300 } } }));

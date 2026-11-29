@@ -73,7 +73,7 @@ async function main() {
   }
 
   /** Het inkomen van het huishouden per maand, zoals de gemeente het telt (zonder bijstand). Partneralimentatie na aftrek van het tarief van de eerste schijf (art. 31 lid 3 Pw). */
-  const schijf1 = Number(new Lezer(standaardRegels, REKENDATUM).schijven("ib.box1.schijven")[0].percentage);
+  const schijf1 = Number(new Lezer(standaardRegels, rekendatum).schijven("ib.box1.schijven")[0].percentage);
   const huishoudinkomen = (i: CheckInvoer) =>
     i.bijstand
       ? undefined

@@ -100,12 +100,12 @@ exports[`snapshots 2026 > alleenstaande ouder, kind 4 met opvang 1`] = `
     "zorgtoeslag": "129.00",
   },
   "nietMeegenomen": [],
-  "verschil": "360.55",
+  "verschil": "374.51",
   "werk": {
     "bb_opvang": "36.00",
     "bijstand": "70.14",
     "huurtoeslag": "422.00",
-    "iack": "71.55",
+    "iack": "85.51",
     "kgb": "499.00",
     "kinderbijslag": "99.47",
     "kot": "844.00",
@@ -126,11 +126,11 @@ exports[`snapshots 2026 > alleenstaande ouder, maand 7-36 1`] = `
     "zorgtoeslag": "129.00",
   },
   "nietMeegenomen": [],
-  "verschil": "263.47",
+  "verschil": "288.52",
   "werk": {
     "bijstand": "125.92",
     "huurtoeslag": "396.00",
-    "iack": "83.30",
+    "iack": "108.35",
     "kgb": "499.00",
     "kinderbijslag": "120.78",
     "loon": "1473.71",
@@ -811,7 +811,7 @@ exports[`snapshots van de uitleg > alleenstaande ouder werkt al met opvang, neem
       ],
       "iack": [
         "Combinatiekorting volgens de tabel, per maand: 14.67",
-        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 248.03",
+        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 392.46",
         "Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt): 14.67",
       ],
       "kgb": [
@@ -998,8 +998,8 @@ exports[`snapshots van de uitleg > alleenstaande ouder, kind 4 met opvang 1`] = 
       ],
       "iack": [
         "Combinatiekorting volgens de tabel, per maand: 133.38",
-        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 71.55",
-        "Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt): 71.55",
+        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 85.51",
+        "Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt): 85.51",
       ],
       "kgb": [
         "Bruto loon per jaar, met vakantiegeld: 20217.60",
@@ -1114,8 +1114,8 @@ exports[`snapshots van de uitleg > alleenstaande ouder, maand 7-36 1`] = `
       ],
       "iack": [
         "Combinatiekorting volgens de tabel, per maand: 113.59",
-        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 83.30",
-        "Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt): 83.30",
+        "Belasting over loon en bijstand samen, na heffingskortingen, per maand: 108.35",
+        "Deel dat u terugkrijgt per maand (niet meer dan de belasting die u betaalt): 108.35",
       ],
       "kgb": [
         "Bruto loon per jaar, met vakantiegeld: 18144.00",

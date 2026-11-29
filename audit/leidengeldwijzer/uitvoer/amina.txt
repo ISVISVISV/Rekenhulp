@@ -13,13 +13,9 @@ Geld en bezit: betaalrekening € 0, spaarrekening € 0, voertuigen geen, beleg
 
 Overzicht van 21 november 2026. Leidengeldwijzer versie 0.4.0.
 
-Dit kunt u waarschijnlijk krijgen (11)
+Dit kunt u waarschijnlijk krijgen (9)
 GEMEENTE LEIDEN
 Sleutelpas
-Laptop voor school
-1 laptop per 5 jaar
-Zwemles
-Diploma A: alles betaald. Diploma B of C: € 250.
 Sport en cultuur voor volwassenen
 tot € 250 per jaar
 Zorgverzekering van de gemeente
@@ -38,9 +34,9 @@ ongeveer € 396 per maand
 Dit kunt u misschien krijgen (1)
 GEMEENTE LEIDEN
 Kwijtschelding van gemeentelijke belastingen
-Dit kunt u waarschijnlijk niet krijgen (2)
+Dit kunt u waarschijnlijk niet krijgen (4)
 
-Kindtegoed, Individuele inkomenstoeslag.
+Kindtegoed, Laptop voor school, Zwemles, Individuele inkomenstoeslag.
 
 Als u het nodig heeft
 
@@ -112,18 +108,6 @@ Met de Sleutelpas krijgt u korting op sport, cultuur en uitjes.
 Waarom waarschijnlijk wel?
 Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.753 netto per maand. Vakantiegeld telt niet mee.
 
-Laptop voor school
-1 laptop per 5 jaar
-Op de Sleutelpas staat een bon voor een laptop. Kinderen van 4 tot en met 11 jaar krijgen samen 1 laptop. Kinderen van 12 tot en met 17 jaar krijgen elk een laptop.
-Waarom waarschijnlijk wel?
-Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.753 netto per maand. Vakantiegeld telt niet mee.
-
-Zwemles
-Diploma A: alles betaald. Diploma B of C: € 250.
-Dit is voor kinderen vanaf 5 jaar. U vraagt het aan bij het Jeugdfonds Sport & Cultuur.
-Waarom waarschijnlijk wel?
-Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.888 netto per maand. Vakantiegeld telt niet mee.
-
 Sport en cultuur voor volwassenen
 tot € 250 per jaar
 Het Volwassenenfonds Sport & Cultuur betaalt een sport of activiteit voor u. U vraagt het aan via een tussenpersoon.
@@ -179,6 +163,18 @@ Kindtegoed
 U krijgt geld op de Sleutelpas. Daarmee betaalt u schoolspullen, sport en cultuur voor uw kinderen.
 Waarom waarschijnlijk niet?
 Het Kindtegoed is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
+
+Laptop voor school
+1 laptop per 5 jaar
+Op de Sleutelpas staat een bon voor een laptop. Kinderen van 4 tot en met 11 jaar krijgen samen 1 laptop. Kinderen van 12 tot en met 17 jaar krijgen elk een laptop.
+Waarom waarschijnlijk niet?
+De laptop is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
+
+Zwemles
+Diploma A: alles betaald. Diploma B of C: € 250.
+Dit is voor kinderen vanaf 5 jaar. U vraagt het aan bij het Jeugdfonds Sport & Cultuur.
+Waarom waarschijnlijk niet?
+Zwemles is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
 
 Individuele inkomenstoeslag
 € 577, één keer per 12 maanden

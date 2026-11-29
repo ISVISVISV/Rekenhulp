@@ -11,7 +11,7 @@ type Toeval = ReturnType<typeof toeval>;
 const datum = (leeftijd: number, t: Toeval) =>
   `${String(t.tussen(1, 28)).padStart(2, "0")}-${String(t.tussen(1, 12)).padStart(2, "0")}-${Number(REKENDATUM.slice(0, 4)) - leeftijd - 1}`;
 
-const SOORTEN: Bedragsoort[] = ["loon", "uwv", "aow", "bedrijf", "studiefinanciering", "partneralimentatie", "kinderalimentatie", "ander"];
+const SOORTEN: Bedragsoort[] = ["loon", "uwv", "aow", "pensioen", "bedrijf", "studiefinanciering", "partneralimentatie", "kinderalimentatie", "ander"];
 
 function inkomen(t: Toeval): InkomenVelden {
   if (t.kans(0.15)) return { soorten: ["geen"], bedragen: {}, uitkering: "" };
