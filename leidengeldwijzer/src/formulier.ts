@@ -217,7 +217,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
     if (metPartner(f)) datum("partnerGeboren", f.partnerGeboren, 18, 120, "Uw partner moet 18 jaar of ouder zijn.");
     if (!f.heeftKinderen) fouten.heeftKinderen = kies;
     kinderen(f).forEach((k, i) => {
-      datum(`kind${i}`, k, 0, 30, "Vul de geboortedatum van uw kind in.", true);
+      datum(`kind${i}`, k, 0, 120, "Vul de geboortedatum van uw kind in.", true);
       const info = infoVan(f, i);
       if (vraagOpvang(k)) {
         if (!info.opvang) fouten[`opvang${i}`] = kies;
