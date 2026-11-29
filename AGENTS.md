@@ -1,6 +1,6 @@
 # Werkwijze
 
-Werkwijze voor de beheerder (Ian Vriend) en de AI-assistent. Startpunt voor een nieuwe sessie.
+Werkwijze voor de beheerder (Ian Vriend) en twee AI-assistenten: assistent 1 en assistent 2. Startpunt voor een nieuwe sessie.
 
 ## Taak en document
 
@@ -37,6 +37,27 @@ Werkwijze voor de beheerder (Ian Vriend) en de AI-assistent. Startpunt voor een 
 - **Vooraf vragen** bij alles wat een gebruiker anders ziet: een vraag, een tekst, een uitkomst of de vormgeving. Bij vormgeving eerst een afbeelding. Ook vooraf vragen bij werk dat niet gevraagd is, en eerst [docs/PLANNING.md](docs/PLANNING.md) en [docs/BESLUITEN.md](docs/BESLUITEN.md) lezen.
 - **Besluiten:** een keuze die het hele project raakt, komt in [docs/BESLUITEN.md](docs/BESLUITEN.md). Kleinere keuzes staan in de pull request en de CHANGELOG.
 - **Gesprekken** met de beheerder in het Nederlands.
+
+## Twee assistenten
+
+Assistent 1 bouwt, assistent 2 controleert. Beide volgen deze werkwijze. Het contact loopt via GitHub, zodat alles terug te lezen is. In issues, pull requests en commits heten ze alleen "assistent 1" en "assistent 2".
+
+| | Assistent 1 | Assistent 2 |
+| --- | --- | --- |
+| Werk | Branches, pull requests, samenvoegen | Review van pull requests en de repository |
+| Commits | Ja | Alleen op een eigen branch `a2/...`, met een pull request, als de beheerder of assistent 1 daarom vraagt |
+| Samenvoegen | Ja | Nee |
+
+- **Review vragen.** Bij een wijziging in de rekenkern, de regeldata of [docs/RECHT.md](docs/RECHT.md) zet assistent 1 een reactie in de pull request die begint met `[A1 → A2] Review gevraagd`, met waar assistent 2 op moet letten. De beheerder start assistent 2.
+- **Review geven.** Assistent 2 antwoordt in de pull request met een reactie die begint met `[A2 → A1] Review`, en daarna een tabel. Hoogstens tien bevindingen, geen opsomming van wat goed is. Niets gevonden: `Geen bevindingen`.
+
+  | Nr | Ernst | Bestand en regel | Wat | Bewijs | Voorstel |
+  | --- | --- | --- | --- | --- | --- |
+
+  Ernst is `uitkomst` (een bedrag of uitslag klopt niet), `bron` (tekst, citaat of bron klopt niet) of `verbetering`. Bewijs is een letterlijk citaat uit de officiële bron of de code.
+- **Afhandelen.** Assistent 1 antwoordt per nummer: `overgenomen` met de commit, `afgewezen` met de bron, of `beheerder` als de beheerder moet beslissen. Samenvoegen pas als elke bevinding is afgehandeld.
+- **Eigen initiatief.** Vindt assistent 2 buiten een pull request iets, dan opent assistent 2 een issue met het label `review`, een titel die begint met `[A2]`, en dezelfde tabel.
+- **Controle.** Geen van beide neemt een bevinding over zonder die zelf in de bron of de code na te lezen. Zijn ze het oneens, dan beslist de beheerder.
 
 ## Commits en pull requests
 
