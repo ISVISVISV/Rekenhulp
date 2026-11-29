@@ -10,7 +10,7 @@ Deze pagina is voor wie wil nagaan of de rekenhulp te vertrouwen is, zonder eers
 
 **Privacy:** alles draait in de browser. Er is geen server, er zijn geen cookies en er gaat geen verzoek naar buiten. Dat is te controleren in het netwerktabblad van de browser; een browsertest bewaakt het.
 
-## 1. Steekproef in de app (vijf minuten)
+## 1. Steekproef in de app
 
 Elk bedrag in de uitkomst is terug te volgen tot de letterlijke tekst van de bron.
 
@@ -71,7 +71,7 @@ Bron: [Dienst Toeslagen, Berekening zorgtoeslag 2026](https://download.belasting
 
 Dit is het patroon dat de app zichtbaar wil maken: onder de bijstandsnorm levert werken alleen in de maanden met vrijlating iets extra op.
 
-## 3. De technische controle (een half uur)
+## 3. De technische controle
 
 ```sh
 git clone https://github.com/ISVISVISV/Rekenhulp.git
@@ -94,7 +94,7 @@ Wat de tests bewijzen:
 | `e2e/leidenwerkt.spec.ts` | De app doet wat de rekenkern uitrekent, voldoet aan WCAG 2.2 AA en doet geen verzoeken naar buiten |
 | `e2e/leidengeldwijzer.spec.ts` | Hetzelfde voor Leidengeldwijzer. Ook: bij inzoomen tot 200% wordt de tekst 2 keer zo groot, op een groot scherm, een laptop en een telefoon (WCAG 1.4.4) |
 
-**Deugen de tests zelf?** Op 11 november 2026 is een mutatietest gedaan: 1.031 keer is één ding veranderd in de rekenkern of in een bedrag van 2026 (een vergelijking, een plus of min, een grens, een bedrag) en is gekeken of een test faalde. In 900 gevallen faalde een test, waaronder alle 426 veranderde bedragen op 22 na; veranderde bedragen vangt vooral de bronnencontrole (`bronnen.test.ts`), die eist dat elk bedrag letterlijk in het citaat uit de bron staat. Van de 131 overige veranderde in 85 gevallen niets aan de uitkomst (gelijkwaardige code, of een grens die een euro opschuift), in 42 gevallen alleen een tekst of rekenstap buiten de vastgelegde huishoudens, en in 4 gevallen een bedrag. Voor één daarvan, de leeftijdsgrens van 27 jaar bij een medische urenbeperking, is daarna een test toegevoegd. De andere 3 gaan over invoer die de app niet toelaat: een loon van precies € 0, opvang van 0 uur en een vergoeding van precies € 0. Eerdere metingen: 441 van 1.010 (eerste meting) en 871 van 1.020 (10 november).
+**Deugen de tests zelf?** Mutatietest van 11 november 2026: 1.031 kleine wijzigingen in de rekenkern en de bedragen van 2026. 900 werden door een test gevangen; veranderde bedragen vooral door `bronnen.test.ts` (elk bedrag letterlijk in het citaat). Van de rest veranderde 85 keer niets aan de uitkomst. Vier wijzigingen veranderden een bedrag zonder dat een test faalde; één ervan heeft nu een test, de andere drie gaan over invoer die de app niet toelaat.
 
 Wat de tests **niet** bewijzen: dat een regel goed is begrepen als er geen officiële vergelijkingswaarde voor bestaat. Daarvoor is de bronvermelding per parameter bedoeld, en de lijst met open vragen.
 

@@ -1,6 +1,6 @@
 # Werkwijze
 
-Dit project heeft twee makers: de beheerder, Ian Vriend, en een AI-assistent die in zijn opdracht werkt. Er zijn geen andere bijdragers. Dit bestand is de werkwijze voor beide, en het startpunt voor een nieuwe sessie van de assistent.
+Werkwijze voor de beheerder (Ian Vriend) en de AI-assistent. Startpunt voor een nieuwe sessie.
 
 ## Taak en document
 
@@ -30,7 +30,7 @@ Dit project heeft twee makers: de beheerder, Ian Vriend, en een AI-assistent die
 - Alles in de browser. Geen externe verzoeken vanuit de app (geen analytics, CDN's of externe fonts).
 - Elke wijziging in de rekenkern heeft tests.
 - Teksten in de apps in A2-Nederlands: korte zinnen, "u", geen bijzinnen, geen puntkomma. Toegankelijk volgens WCAG 2.2 AA, in licht en donker.
-- Documentatie neutraal en kort, als naslag: geen vragen aan de lezer, geen uitleg vooraf, niets dubbel. Bij een wijziging eerst bestaande tekst aanpassen of schrappen.
+- Documentatie neutraal en kort, als naslag: geen vragen aan de lezer, geen uitleg vooraf, niets dubbel, geen schatting van hoe lang iets duurt. Bij een wijziging eerst bestaande tekst aanpassen of schrappen.
 
 ## Afstemming
 
