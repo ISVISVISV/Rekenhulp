@@ -4,7 +4,7 @@
 import { CITATEN, type Citaat } from "../citaten.ts";
 import { D, NUL, type Bedrag } from "../geld.ts";
 import type { Lezer } from "../regels.ts";
-import { VOLWASSEN, bron, heeft, heel, sociaalMinimum, totaalVan } from "./basis.ts";
+import { VOLWASSEN, bron, heeft, heel, nettoInkomen, sociaalMinimum } from "./basis.ts";
 import type { CheckInvoer, CheckPersoon, Kans } from "./types.ts";
 
 /** Grens van een Leidse regeling tegen het inkomen. kd: de grens is de kostendelersnorm. */
@@ -48,7 +48,7 @@ export function maakContext(l: Lezer, invoer: CheckInvoer) {
     return sociaalMinimum(l, paar, invoer.wonen, kostendelers, metAow);
   };
   // Met bijstand telt de norm als inkomen: de bijstand vult aan tot de norm (praktijk van de gemeente, 13 november 2026).
-  const inkomen = invoer.bijstand ? undefined : personen.reduce((s, p) => s.plus(D(totaalVan(p))), NUL);
+  const inkomen = invoer.bijstand ? undefined : personen.reduce((s, p) => s.plus(nettoInkomen(l, p)), NUL);
 
   /** Grens van een Leidse regeling: deel van het sociaal minimum. Zonder id: het sociaal minimum zelf (100%). */
   const toets = (pctId?: string): Toets => {
