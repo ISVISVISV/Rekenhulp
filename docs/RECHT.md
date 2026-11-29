@@ -516,6 +516,7 @@ De bedragen van 2027 (bijstandsnormen, belasting, toeslagen) staan niet hier maa
 | V4 | Kinderopvangtoeslag 2027 | Tabel en maximum uurprijzen zijn gepubliceerd in **Stb. 2026, 308** (besluit van 3 oktober 2026); nog verwerken. Ook de **Wet van 1 juli 2026** tot wijziging van de Wet kinderopvang (Stb. 2026, 184; inwerkingtreding Stb. 2026, 253) nalezen op gevolgen voor de berekening | officielebekendmakingen.nl |
 | V5 | Kostendelersnorm 2027 | Art. 19a en 22a in de versie per 1 januari 2027 nalezen (nu `onbevestigd`, overgenomen van 2026) | wetten.overheid.nl/BWBR0015703/2027-01-01 |
 | V6 | Verrekening per 2027 | Uniform verrekenen, verrekening vakantiegeld, bufferbudget (art. 34b, max. € 1.000 per jaar); de app rekent dit niet | Regeling Participatiewet, IOAW en IOAZ (versie 2027) |
+| V15 | Dag van de AOW-leeftijd als die dag niet in de maand bestaat | Wie op 30 november 1961 is geboren, bereikt de AOW-leeftijd 67 jaar en 3 maanden later: "30 februari 2029". `heeftAowLeeftijd` (Leidengeldwijzer) rekent dan vanaf 1 maart. Geen officiële bron gevonden die zegt of het de laatste dag van februari is | AOW, Algemene termijnenwet of beleid van de SVB |
 | V14 | Jongeren onder 27 vlak voor 2027 | De uitkomst toont voor wie jonger is dan 27 alleen 2026 (geen vrijlating). Vanaf 1 januari 2027 mag die persoon wel een deel houden (art. 34a). Zodra de normen voor 2027 officieel zijn (V1), nagaan of de uitkomst ook een bedrag vanaf januari 2027 kan tonen. Geen bedrag tonen zolang de normen onbekend zijn | Staatscourant, begin december 2026 |
 
 ### Opgelost
