@@ -175,7 +175,9 @@ export const vraagHuur = (f: Formulier) => f.woont === "huur";
 /** Hoeveel andere mensen er wonen, en hoeveel van hen 27 jaar of ouder zijn. Voor de bijstand en de huurtoeslag. */
 /** Bij iemand anders in huis wonen er altijd andere mensen. Dan vraagt Leidengeldwijzer meteen hoeveel, zoals Leidenwerkt. */
 export const bijIemandAnders = (f: Formulier) => f.woont === "kostgeld" || f.woont === "inwonend";
-const metAnderen = (f: Formulier) => bijIemandAnders(f) || f.andereBewoners === "ja";
+/** Zonder vaste woonplek of in een instelling is er geen woning met anderen (art. 19a lid 1 Pw: "in dezelfde woning"), zoals in Leidenwerkt. */
+export const vraagBewoners = (f: Formulier) => !bijIemandAnders(f) && f.woont !== "dakloos" && f.woont !== "instelling";
+const metAnderen = (f: Formulier) => bijIemandAnders(f) || (vraagBewoners(f) && f.andereBewoners === "ja");
 export const vraagAantal = (f: Formulier) => metAnderen(f) && f.woont !== "instelling";
 export const vraagAnderen = (f: Formulier) => vraagHuur(f) && metAnderen(f);
 /** Voor de huurtoeslag: het inkomen van een kind van 18 jaar of ouder. */
@@ -224,6 +226,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
         if (naarOpvang(info)) {
           if (!info.soort) fouten[`soort${i}`] = kies;
           bedrag(`kind${i}uren`, info.uren, 60, "Vul het aantal uur per week in, bijvoorbeeld 16.");
+          if (getal(info.uren ?? "") === 0) fouten[`kind${i}uren`] = "Vul het aantal uur per week in, bijvoorbeeld 16.";
           if (info.prijs.trim()) bedrag(`kind${i}prijs`, info.prijs, 50, "Vul de prijs per uur in, bijvoorbeeld 10,50.");
         }
       }
@@ -236,7 +239,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
       if (n === undefined) fouten.kaleHuur = "Vul dit in.";
       else if (Number.isNaN(n) || n < 1 || n > 3000) fouten.kaleHuur = "Vul de kale huur per maand in, bijvoorbeeld 750.";
     }
-    if (!bijIemandAnders(f) && !f.andereBewoners) fouten.andereBewoners = kies;
+    if (vraagBewoners(f) && !f.andereBewoners) fouten.andereBewoners = kies;
     if (vraagAantal(f)) {
       const n = getal(f.andereAantal);
       if (n === undefined) fouten.andereAantal = "Vul dit in.";
@@ -367,7 +370,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
   const woon = woonOpties(paar).find(([w]) => w === f.woont);
   if (woon) huishouden.push(["Woning", kleineLetter(woon[1])]);
   if (vraagHuur(f)) huishouden.push(["Kale huur", `${euroTekst(f.kaleHuur)} per maand`]);
-  huishouden.push([
+  if (metAnderen(f) || vraagBewoners(f)) huishouden.push([
     "Andere bewoners",
     !metAnderen(f)
       ? "nee"

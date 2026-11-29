@@ -20,5 +20,11 @@ export default defineConfig({
       url: "http://localhost:4174",
       reuseExistingServer: true,
     },
+    // De startpagina: e2e/start.spec.ts.
+    {
+      command: "npm run preview -w start -- --port 4175 --strictPort",
+      url: "http://localhost:4175",
+      reuseExistingServer: true,
+    },
   ],
 });

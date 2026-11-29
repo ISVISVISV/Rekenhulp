@@ -74,7 +74,7 @@ export function App() {
   return (
     <>
       {/* De eerste pagina en de uitkomst hebben een groot rood vlak met de kop. Bij de vragen is het vlak laag. */}
-      <Kopvlak tool="Leidenwerkt" groot={stap === 0 || stap === 4}>
+      <Kopvlak tool="Leidenwerkt" groot={stap === 0 || stap === 4} start={__LOS__ ? "https://isvisvisv.github.io/Rekenhulp/" : "../"}>
         {stap === 0 && (
           <>
             <h1>Wat houdt u over als u gaat werken?</h1>
