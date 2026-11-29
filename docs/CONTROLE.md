@@ -109,27 +109,19 @@ Waar je moet kijken:
 
 ## 4. Hoe het gecontroleerd is, en waar dat ophoudt
 
-- **Bronnen.** Elke parameter is overgenomen uit een officiële bron (wetten.overheid.nl, lokaleregelgeving.overheid.nl, rijksoverheid.nl, belastingdienst.nl, svb.nl, leiden.nl). Parameters met de status `onbevestigd` zijn in de app zichtbaar gemarkeerd.
-- **Officiële rekenhulpen.** De toeslagen zijn vergeleken met de proefberekening van Dienst Toeslagen, met verzonnen gegevens. De bedragen kwamen tot op de euro overeen. Dertien van die proefberekeningen (november 2026: stellen, medebewoners, een kind van 20 met inkomen, kinderopvang) staan als toets in `packages/rekenkern/test/proefberekening.test.ts`.
-- **Leidengeldwijzer en de proefberekening.** Op 23 november 2026 zijn acht personen uit de audit van Leidengeldwijzer ingevuld in de proefberekening van Dienst Toeslagen: met AOW, een stel met AOW, een stel met één AOW-gerechtigde, een WW-uitkering, alleenstaande ouders, een huisgenoot en een kind van 20 met inkomen, en kinderopvang. Alle 21 bedragen kwamen tot op de euro overeen. Ze staan als `verwacht` in `audit/leidengeldwijzer/personen.ts`; de audit controleert ze bij elke wijziging. Beperking: als inkomen is het toetsingsinkomen ingevuld dat Leidengeldwijzer zelf schat uit het netto inkomen. Dit toetst dus de berekening van de toeslagen, niet die schatting. De schatting zelf is vergeleken met de loonheffingstabellen (`packages/rekenkern/test/loonheffingstabellen.test.ts`).
-- **Tweede narekening.** In november 2026 zijn 22 verzonnen casussen opnieuw nagerekend zonder vooraf de code te lezen. De bijstand kwam in alle casussen overeen; de toeslagen in de zes casussen die bij Dienst Toeslagen zijn nagelopen ook. Beperking: bij die narekening konden de wetteksten zelf niet worden geopend en is deels op niet-officiële overzichten geleund. Het is een bevestiging van de formules, geen tweede controle van elk bedrag.
-- **Inhoudelijk nagelopen.** In november 2026 zijn beide rekenhulpen nagelopen door de beheerder, samen met collega's.
-- **Nog niet gedaan.** De app is niet getest met mensen uit de doelgroep.
+- **Bronnen:** elke parameter uit een officiële bron. Status `onbevestigd` is in de app gemarkeerd.
+- **Proefberekening van Dienst Toeslagen:** dertien berekeningen als toets in `packages/rekenkern/test/proefberekening.test.ts`, en de bedragen als `verwacht` in beide audits. Beperking: ingevuld met het toetsingsinkomen dat de rekenhulp zelf schat. Die schatting is apart getoetst aan de loonheffingstabellen (`loonheffingstabellen.test.ts`).
+- **Tweede narekening** (november 2026): 22 casussen opnieuw nagerekend zonder de code te lezen. Bijstand en toeslagen kwamen overeen. Beperking: deels op niet-officiële overzichten.
+- **Inhoudelijk nagelopen** in november 2026 door de beheerder en collega's.
+- **Niet gedaan:** een test met mensen uit de doelgroep.
 
 ## 5. Wat niet zeker is
 
-De volledige lijst staat in [RECHT.md](RECHT.md), deel 4. De punten die een uitkomst kunnen raken:
-
-- **Overgangsrecht 2027.** Of iemand na de oude vrijlating nog de nieuwe bijverdienregeling krijgt, beslist de gemeente. Dat is bevestigd door klantmanagers in Leiden, maar staat nog niet in een officieel document (G1).
-- **Reiskostenvergoeding van de werkgever.** De app telt die niet mee als inkomen voor de bijstand: het is een doelverstrekking. Bevestigd door klantmanagers in Leiden; een officiële bron met deze tekst moet nog worden toegevoegd.
-- **2027.** De bedragen voor 2027 zijn nog niet gepubliceerd. Voor een datum in 2027 rekent de app met de laatste bekende regels en zegt dat erbij.
-- **Praktijk in Leiden.** Een paar keuzes volgen de praktijk en niet een beleidsregel, bijvoorbeeld dat bewoners van een woonvorm met begeleiding niets voor het verblijf betalen. Ze staan bij de betreffende regel in RECHT.md.
-
-Een fout melden: een issue in de repository, met de invoer, de uitkomst van de app en de bron waaruit blijkt wat het moet zijn.
+Open vragen: [RECHT.md](RECHT.md), deel 4. Keuzes die de praktijk van Leiden volgen in plaats van een beleidsregel, staan bij de betreffende regel in RECHT.md.
 
 ## 6. Gebruikerstest met personages
 
-De rekentests controleren of de berekening klopt met de regels. Ze zien niet wat een gebruiker niet begrijpt. Daarvoor is deze test: een tester doorloopt de rekenhulp als een aantal verzonnen personen en noteert alles wat verwarrend, dubbel of tegenstrijdig is. De eerste twee rondes (november 2026) vonden onder meer een rekenfout in het jaarbedrag, een link die terugstuurde naar het begin, ontbrekende antwoordopties en bedragen die niet terug te vinden waren.
+Een tester doorloopt de rekenhulp als verzonnen personen en noteert wat verwarrend, dubbel of tegenstrijdig is. Dat zien de rekentests niet.
 
 ### Wanneer
 
@@ -179,52 +171,29 @@ Werk de lijst "Wat je niet meldt" bij als er een nieuwe bewuste keuze bij komt; 
 
 ### Gebruikte personen
 
-| Ronde | Personen |
-| --- | --- |
-| 1 (november 2026) | Fatma (alleenstaande moeder, huurt, kind 6); Jeroen (24, woont bij moeder); Anna (kamer, meer uren); Mohamed (getrouwd, drie kinderen, koopwoning); Pieter (geen vaste woonplek, medische urenbeperking); Lisa (woonvorm met begeleiding) |
-| 2 (november 2026) | Samira (kostgeld bij ouders); Kees (58, kamer, meer uren); Dewi (alleenstaande moeder, twee kinderen naar de opvang); Tom en Ilse (stel, partner met bijbaan); Ahmed (huisgenoten, netto per 4 weken); Marloes (23, studio, medische urenbeperking) |
-| 3 (november 2026) | Noor (21, baby naar gastouder); Henk en Joke (stel, 64 en 60); Sanne (gescheiden, alimentatie, kind 10); Bilal (horeca, all-in uurloon, kamer); Kees en Samira opnieuw |
-| 4 (november 2026) | Fleur (UWV-uitkering naast bijstand); Ricardo (alleenstaande vader, kinderen 17 en 19); Mila en Daan (stel, partner werkt al, kind naar kinderdagverblijf); Joost (nachtopvang, netto loon); Henk en Joke en Noor opnieuw |
-| 5 (november 2026) | Thijs (26, bij ouders); Esra (drie kinderen, verschillende opvang); Pim (ander werk in plaats van het huidige); Yara (medische urenbeperking, kamer); Gerard en Ans (werk erbij); Sem (huisgenoten, voltijd) |
-| 6 (november 2026) | Twee andere soorten tests, zie hieronder: omwegen (tien scenario's); toeslagen tegen de proefberekening (Ria en Kemal, Lotte en Ruben, Wendy, Hatice, Marco, Iris) |
-| 7 (november 2026) | Na het inkorten: Dewi, Tom en Ilse, Noor (opnieuw), Yara (opnieuw, andere gegevens), Karim (36, voltijd). Daarna vreemde invoer en alleen het toetsenbord |
-| 8 (november 2026) | Op versie 0.4.0: Tom en Ilse, Noor, Yara en Karim opnieuw. Nieuw: Johan (58, werkt al, meer uren), Marieke (woonvorm met begeleiding), Fatou en Ibrahim (kinderen van 3 en 19, studiefinanciering), Lars (25, kostgeld bij zijn vader), Priya (partneralimentatie) |
-| 9 (november 2026) | Eerste indruk en personen: Tom en Ilse (partner werkt kort), Priya, Hatice (kinderalimentatie, zoon met onbekend inkomen), Lars (weekloon), Sanne (bij een vriendin in huis), Dewi (werk erbij, opvang), Fatou en Ibrahim |
-| 10 (november 2026) | Omwegen bij de nieuwe vragen (negen scenario's en twee eigen); toeslagen tegen de proefberekening (Priya, Hatice, Tom en Ilse); alleen het toetsenbord in stap 1 |
-| 11 (november 2026) | De afdruk (Tom en Ilse, Sanne, Johan); de zin bij de urenschuif bij zeven soorten loon; stap 1 in de nieuwe volgorde (Ahmed en Leila, Joke, Sanne) |
-
-Nog niet gebruikt, als idee: iemand die in 2027 rekent.
+Elf rondes in november 2026. De personen staan in `audit/personen.ts` en `audit/leidengeldwijzer/personen.ts`; de volledige lijst per ronde in de geschiedenis van dit bestand (tot 29 november 2026).
 
 ### Andere soorten tests
 
-**Automatische audit.** `npm run audit` doet zonder AI wat testers eerder met de hand deden: omwegen vergelijken, bedragen in zinnen naast de tabel leggen, de afdruk op overlap controleren, de urenschuif op verspringen door afronding, en teksten op ";" en bedragen zonder punt. Personen met bedragen uit een officiële bron (zoals de proefberekening van Dienst Toeslagen) staan erin met `verwacht`, of als bestand in audit/extern. De audit draait bij elke wijziging op GitHub. Zie [audit/README.md](../audit/README.md). Een tester is daarna vooral nodig voor begrijpelijkheid en voor nieuwe functies, en kan de tekstbestanden in audit/uitvoer lezen in plaats van door de site te klikken.
+De audit (`npm run audit`, [audit/README.md](../audit/README.md)) doet automatisch wat testers eerder met de hand deden: omwegen vergelijken, bedragen in zinnen naast de tabel leggen, de afdruk en de urenschuif controleren. Met de hand blijven nuttig na grote wijzigingen:
 
-Naast de test met personages zijn twee andere tests nuttig gebleken (ronde 6):
-
-- **Omwegen.** De tester vult elk scenario twee keer in: één keer meteen goed, en één keer met een omweg (eerst iets anders invullen, dan wijzigen via "Gegevens aanpassen", "Vorige stap", de terugknop van de browser of "Opnieuw beginnen"). Elk verschil in de uitkomst is een fout. Zo vond ronde 6 dat de urenschuif terugsprong en dat oude bedragen bleven staan in een veld met een andere betekenis.
-- **Toeslagen tegen de proefberekening.** De tester neemt het geschatte jaarinkomen over uit "Hoe is dit berekend?" en vult het met dezelfde situatie in bij de proefberekening van Dienst Toeslagen. Zet de uitkomsten daarna als toets in `packages/rekenkern/test/proefberekening.test.ts` (de formules), of met het hele formulier als `verwacht` in de audit (zie audit/README.md). Dat laatste toetst ook de schatting van het inkomen.
-
-Doe ook deze tests na grote wijzigingen in de vragen of in de berekening van de toeslagen. Laat de tester ook hier geen voorstellen doen, alleen beschrijven wat er gebeurt.
+- **Omwegen:** elk scenario twee keer invullen, één keer meteen goed en één keer via "Gegevens aanpassen", "Vorige stap", de terugknop of "Opnieuw beginnen". Elk verschil is een fout.
+- **Toeslagen tegen de proefberekening:** het geschatte jaarinkomen uit "Hoe is dit berekend?" invullen bij Dienst Toeslagen, en de uitkomst vastleggen als `verwacht` in de audit.
 
 ## 7. Risico's
 
-Stand: 10 november 2026.
-
-| # | Risico | Kans | Impact | Maatregel |
-| --- | --- | --- | --- | --- |
-| R1 | **Verouderde regels.** Normbedragen veranderen twee keer per jaar; de app geeft dan verkeerde uitkomsten zonder dat iemand het merkt. | Hoog | Hoog | Elke parameter heeft een geldigheidsperiode; de app toont een duidelijke waarschuwing als er voor de gekozen datum geen geldige waarden zijn. `ONDERHOUD.md` met stappenplan. Wekelijkse bewaking van wetten, publicaties en Leidse regelingen (GitHub Action), issue 45 dagen vóór het einde van regeldata, halfjaarlijkse lijst van open parameters. |
-| R2 | **Wetswijziging 2027.** De Participatiewet in balans verandert vrijlating en verrekening; details deels nog onbekend. | Zeker | Hoog | Twee regimes in de engine; 2027-onderdelen blijven `onbevestigd` tot wettekst gecontroleerd is. |
-| R3 | **Onbetrouwbare bronnen.** Online rekensites spreken elkaar tegen; overnemen leidt tot fouten. | Hoog | Hoog | Alleen officiële bronnen; de build weigert andere domeinen; statusveld per waarde; toetsing aan rekenvoorbeelden van Dienst Toeslagen. |
-| R13 | **Vandalisme of onopgemerkte fout in een bijdrage.** | Middel | Hoog | Pull requests met CI en audit; een voorstel van een ander controleert de beheerder; een tweede beoordelaar is er nog niet (zie ONDERHOUD.md); overzicht van gewijzigde parameters en effect op proefpersonen; controle op sprongen > 10%. |
-| R4 | **Huurtoeslag te complex** om correct na te bouwen na de wijziging per 2026. | Middel | Hoog | Gebouwd naar de brochure "Berekening huurtoeslag 2026" en getoetst aan de rekenvoorbeelden en proefberekeningen van Dienst Toeslagen. Wat niet te berekenen is (bijvoorbeeld een kamer) toont de app als "niet berekend". |
-| R5 | **Schijnnauwkeurigheid.** Gebruiker leest een indicatie als zekerheid. | Middel | Hoog | Afronden op hele euro's, aannames zichtbaar, bandbreedte bij gevoelige aannames, vaste uitleg dat gemeente en Toeslagen beslissen. |
-| R6 | **Leidse regelingen onvolledig** omdat ze deels alleen op de gemeentesite staan. | Hoog | Middel | Leidse plug-ins zijn optioneel; wat ontbreekt meldt de app. Validatie met een praktijkdeskundige. |
-| R7 | **Gemeentelijke beleidsvrijheid** (bijvoorbeeld wel of geen vrijlating, verlenging na 12 maanden) maakt uitkomst onzeker. | Hoog | Middel | De app toont de uitkomst per periode, met en na de vrijlating, en zegt erbij dat de gemeente beslist. |
-| R8 | **Netto loon wijkt af** van de loonstrook door loonheffingstabellen, pensioen en cao-regelingen. | Hoog | Laag | Uitleg in de app; gebruiker kan eigen netto loon invullen als dat bekend is. |
-| R9 | **Toegankelijkheid** onvoldoende voor mensen met beperkte digitale vaardigheden. | Middel | Hoog | A2-taal, axe-tests in CI, test met iemand uit de doelgroep. |
-| R10 | **Privacy**: per ongeluk een externe bron (font, CDN, analytics) die verkeer genereert. | Laag | Middel | Playwright-test die faalt bij elk netwerkverzoek na het laden. |
-| R11 | **Naamverwarring** met een gemeentelijk programma. | Laag | Laag | Zoektocht naar "Leidenwerkt" / "Leiden Werkt"leverde op 4-11-2026 geen bestaand gebruik op. |
-| R12 | **Eén onderhouder.** Als die stopt, veroudert de app. | Middel | Hoog | Documentatie voor opvolgers, open licentie (EUPL-1.2), duidelijke bijdrageregels; app toont de datum van de laatst gecontroleerde regels. |
+| Risico | Maatregel |
+| --- | --- |
+| **Verouderde bedragen** (wijzigingen per 1 januari en 1 juli) | Geldigheid per parameter, terugvallen op de laatste volledige datum met een melding, wekelijkse bewaking, [JAARWISSEL.md](JAARWISSEL.md) |
+| **Wetswijziging 2027** (Participatiewet in balans, Awir) | Regimes met een ingangsdatum in de rekenkern; onderdelen `onbevestigd` tot de wettekst is gelezen |
+| **Onbetrouwbare bronnen** | Alleen officiële domeinen (de bouw weigert andere), letterlijke citaten, bewaking van links en citaten |
+| **Huurtoeslag en andere complexe regels** | Gebouwd naar de brochures van Dienst Toeslagen, getoetst aan rekenvoorbeelden en proefberekeningen; wat niet te berekenen is: "niet berekend" |
+| **Schijnnauwkeurigheid** | Hele euro's, aannames zichtbaar, "waarschijnlijk" en "misschien", en de vaste zin dat de gemeente en Dienst Toeslagen beslissen |
+| **Beleidsvrijheid van de gemeente** | Uitkomst per periode, met de zin dat de gemeente beslist |
+| **Netto loon wijkt af van de loonstrook** | Eigen netto loon invullen kan; uitleg in de app |
+| **Toegankelijkheid** | A2, axe-tests in licht en donker; nog geen test met de doelgroep |
+| **Privacy** | Browsertest die faalt bij elk netwerkverzoek na het laden |
+| **Eén beheerder** | Documentatie voor opvolging, open licentie, de datum van de regels in de app |
 
 ## 8. Snapshots: waarom een vastgelegde uitkomst is gewijzigd
 

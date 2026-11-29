@@ -51,7 +51,7 @@ Werkwijze: [AGENTS.md](AGENTS.md).
 
 | Document | Voor wie | Inhoud |
 | --- | --- | --- |
-| [CONTROLE.md](docs/CONTROLE.md) | Wie de rekenhulp wil beoordelen | Steekproef, een met de hand nagerekend voorbeeld, wat wel en niet is gecontroleerd, de gebruikerstest, de risico's en de verklaring van gewijzigde snapshots |
+| [CONTROLE.md](docs/CONTROLE.md) | Wie de rekenhulp wil beoordelen | Steekproef, een met de hand nagerekend voorbeeld, wat wel en niet is gecontroleerd, de gebruikerstest en de risico's |
 | [RECHT.md](docs/RECHT.md) | Inhoudelijke lezers | Elke rekenregel en voorwaarde met grondslag, bron en status, en de open vragen |
 | [PROEFPERSONEN.md](docs/PROEFPERSONEN.md) | Inhoudelijke lezers | Verzonnen huishoudens met de vergelijking met officiële waarden (gegenereerd) |
 | [ARCHITECTUUR.md](docs/ARCHITECTUUR.md) | Ontwikkelaars | Opbouw van regeldata, rekenkern en apps |
