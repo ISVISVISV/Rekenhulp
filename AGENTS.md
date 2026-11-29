@@ -48,14 +48,14 @@ Assistent 1 bouwt, assistent 2 controleert. Beide volgen deze werkwijze. Het con
 | Commits | Ja | Alleen op een eigen branch `a2/...`, met een pull request, als de beheerder of assistent 1 daarom vraagt |
 | Samenvoegen | Ja | Nee |
 
-- **Review vragen.** Bij een wijziging in de rekenkern, de regeldata of [docs/RECHT.md](docs/RECHT.md) zet assistent 1 een reactie in de pull request die begint met `[A1 → A2] Review gevraagd`, met waar assistent 2 op moet letten. De beheerder start assistent 2.
-- **Review geven.** Assistent 2 antwoordt in de pull request met een reactie die begint met `[A2 → A1] Review`, en daarna een tabel. Hoogstens tien bevindingen, geen opsomming van wat goed is. Niets gevonden: `Geen bevindingen`.
+- **Review vragen.** Bij een wijziging in de rekenkern, de regeldata of [docs/RECHT.md](docs/RECHT.md) zet assistent 1 een reactie in de pull request die begint met `[A1 → A2] Review gevraagd`, met waar assistent 2 op moet letten en, bij `regels/` of RECHT.md, de gebruikte bron-URL's. De beheerder start assistent 2.
+- **Review geven.** Assistent 2 antwoordt in de pull request met een reactie die begint met `[A2 → A1] Review (commit <korte sha>)`, en daarna een tabel. Hoogstens tien bevindingen, de zwaarste eerst; zijn er meer, dan meldt de laatste regel hoeveel. Geen opsomming van wat goed is. Niets gevonden: `Geen bevindingen`. Een bron die niet te openen is, meldt assistent 2 als bevinding met ernst `bron`, zonder het punt goed te keuren.
 
   | Nr | Ernst | Bestand en regel | Wat | Bewijs | Voorstel |
   | --- | --- | --- | --- | --- | --- |
 
   Ernst is `uitkomst` (een bedrag of uitslag klopt niet), `bron` (tekst, citaat of bron klopt niet) of `verbetering`. Bewijs is een letterlijk citaat uit de officiële bron of de code.
-- **Afhandelen.** Assistent 1 antwoordt per nummer: `overgenomen` met de commit, `afgewezen` met de bron, of `beheerder` als de beheerder moet beslissen. Samenvoegen pas als elke bevinding is afgehandeld.
+- **Afhandelen.** Assistent 1 antwoordt per nummer: `overgenomen` met de commit, `afgewezen` met de bron, of `beheerder` als de beheerder moet beslissen. Samenvoegen pas als elke bevinding is afgehandeld. Bij een overgenomen of afgewezen bevinding met ernst `uitkomst` of `bron` vraagt assistent 1 eerst een hercontrole van alleen die punten; bij `verbetering` niet.
 - **Eigen initiatief.** Vindt assistent 2 buiten een pull request iets, dan opent assistent 2 een issue met het label `review`, een titel die begint met `[A2]`, en dezelfde tabel.
 - **Controle.** Geen van beide neemt een bevinding over zonder die zelf in de bron of de code na te lezen. Zijn ze het oneens, dan beslist de beheerder.
 
