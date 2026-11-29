@@ -35,11 +35,11 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
 | Loonheffing en kortingen | geverifieerd | – |
-| Zorgtoeslag | geverifieerd | – |
+| Zorgtoeslag | geverifieerd | 3 geverifieerd, 4 ontbrekend |
 | Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
-| Kindgebonden budget | geverifieerd | – |
+| Kindgebonden budget | geverifieerd | 2 geverifieerd, 7 ontbrekend |
 | Kinderbijslag | geverifieerd | – |
-| Kinderopvangtoeslag | geverifieerd | – |
+| Kinderopvangtoeslag | geverifieerd | geverifieerd |
 | Leidse regelingen | geverifieerd | – |
 
 <!-- statustabel:eind -->
@@ -513,10 +513,10 @@ De bedragen van 2027 (bijstandsnormen, belasting, toeslagen) staan niet hier maa
 
 | # | Onderwerp | Wat ontbreekt | Waar te vinden |
 | --- | --- | --- | --- |
-| V4 | Kinderopvangtoeslag 2027 | Tabel en maximum uurprijzen zijn gepubliceerd in **Stb. 2026, 308** (besluit van 3 oktober 2026); nog verwerken. Ook de **Wet van 1 juli 2026** tot wijziging van de Wet kinderopvang (Stb. 2026, 184; inwerkingtreding Stb. 2026, 253) nalezen op gevolgen voor de berekening | officielebekendmakingen.nl |
+| V4 | Kinderopvangtoeslag 2027, wie het kan krijgen | De tabel en de maximum uurprijzen 2027 staan in de regeldata (Stb. 2026, 308 en 391). De Wet verbetering kinderopvangtoeslag (Stb. 2026, 184) voegt doelgroepen toe, zoals promovendi (nota van toelichting bij Stb. 2026, 391). Nagaan of Leidengeldwijzer daar iets mee moet | officielebekendmakingen.nl |
 | V5 | Kostendelersnorm 2027 | Art. 19a en 22a in de versie per 1 januari 2027 nalezen (nu `onbevestigd`, overgenomen van 2026) | wetten.overheid.nl/BWBR0015703/2027-01-01 |
 | V6 | Verrekening per 2027 | Uniform verrekenen, verrekening vakantiegeld, bufferbudget (art. 34b, max. € 1.000 per jaar); de app rekent dit niet | Regeling Participatiewet, IOAW en IOAZ (versie 2027) |
-| V15 | Dag van de AOW-leeftijd als die dag niet in de maand bestaat | Wie op 30 november 1961 is geboren, bereikt de AOW-leeftijd 67 jaar en 3 maanden later: "30 februari 2029". `heeftAowLeeftijd` (Leidengeldwijzer) rekent dan vanaf 1 maart. Geen officiële bron gevonden die zegt of het de laatste dag van februari is | AOW, Algemene termijnenwet of beleid van de SVB |
+| V15 | Dag van de AOW-leeftijd als die dag niet in de maand bestaat | Wie op 30 november 1961 is geboren, bereikt de AOW-leeftijd 67 jaar en 3 maanden later: "30 februari 2029". `heeftAowLeeftijd` (Leidengeldwijzer) neemt dan de laatste dag van de maand (28 februari). Geen officiële bron gevonden | AOW, Algemene termijnenwet of beleid van de SVB |
 | V14 | Jongeren onder 27 vlak voor 2027 | De uitkomst toont voor wie jonger is dan 27 alleen 2026 (geen vrijlating). Vanaf 1 januari 2027 mag die persoon wel een deel houden (art. 34a). Zodra de normen voor 2027 officieel zijn (V1), nagaan of de uitkomst ook een bedrag vanaf januari 2027 kan tonen. Geen bedrag tonen zolang de normen onbekend zijn | Staatscourant, begin december 2026 |
 
 ### Opgelost

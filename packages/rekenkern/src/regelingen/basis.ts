@@ -78,8 +78,10 @@ export function heeftAowLeeftijd(regels: RegelSet, geboren: string, datum: strin
   const totaal = m - 1 + maanden;
   const jaar = j + Math.floor(totaal / 12);
   const maand = (totaal % 12) + 1;
+  // Bestaat die dag niet in die maand (30 februari), dan de laatste dag van de maand. Geen bron gevonden (RECHT.md, V15).
+  const dag = Math.min(d, new Date(Date.UTC(jaar, maand, 0)).getUTCDate());
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${jaar}-${p(maand)}-${p(d)}` <= datum;
+  return `${jaar}-${p(maand)}-${p(dag)}` <= datum;
 }
 
 /** Leeftijd vanaf wanneer de gewone normen gelden. Voor 18, 19 en 20 jaar rekent Leidengeldwijzer nog niet. */

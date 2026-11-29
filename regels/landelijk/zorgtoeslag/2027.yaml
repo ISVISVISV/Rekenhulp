@@ -1,0 +1,59 @@
+gebied: Zorgtoeslag 2027
+geldig_van: 2027-01-01
+geldig_tot: 2027-12-31
+parameters:
+  - id: zt.standaardpremie
+    omschrijving: Standaardpremie zorgtoeslag per verzekerde per jaar
+    eenheid: euro_per_jaar
+    waarde: { soort: bedrag, bedrag: "2286" }
+    status: geverifieerd
+    bron:
+      titel: Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027 (Stcrt. 2026, 41699)
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-41699.html
+      geraadpleegd_op: 2026-11-29
+    citaat:
+      kop: "Regeling vaststelling standaardpremie en bestuursrechtelijke premies 2027, art. 1"
+      tekst: "De standaardpremie, bedoeld in de Wet op de zorgtoeslag, bedraagt voor het berekeningsjaar 2027 € 2.286,–."
+      versie: "Staatscourant 2026, 41699"
+  - id: zt.drempelinkomen
+    omschrijving: Drempelinkomen zorgtoeslag
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: zt.normpercentage.zonder_partner
+    omschrijving: Normpercentage van het drempelinkomen, zonder toeslagpartner
+    eenheid: breuk
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: zt.normpercentage.met_partner
+    omschrijving: Normpercentage van het drempelinkomen, met toeslagpartner
+    eenheid: breuk
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: zt.afbouwpercentage
+    omschrijving: Percentage van het toetsingsinkomen boven het drempelinkomen
+    eenheid: breuk
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: zt.vermogen.zonder_partner
+    omschrijving: Zorgtoeslag 2027, hoogste vermogen op 1 januari 2027 zonder toeslagpartner
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "119122" }
+    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    status: geverifieerd
+    bron: &ztvermogen
+      titel: Dienst Toeslagen, Vanaf 2027 lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget (15 oktober 2026)
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027
+      geraadpleegd_op: 2026-11-29
+    citaat: &cztvermogen
+      kop: "Dienst Toeslagen, lagere vermogensgrenzen vanaf 2027"
+      tekst: "Voor 2027 gelden er lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget. Hebt u spaargeld, beleggingen of ander vermogen? Dan mag u met uw toeslagpartner maximaal € 158.748 aan vermogen hebben. Hebt u geen toeslagpartner? Dan mag u maximaal € 119.122 aan vermogen hebben."
+      versie: "15 oktober 2026"
+  - id: zt.vermogen.met_partner
+    omschrijving: Zorgtoeslag 2027, hoogste vermogen op 1 januari 2027 met toeslagpartner, samen
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "158748" }
+    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    status: geverifieerd
+    bron: *ztvermogen
+    citaat: *cztvermogen

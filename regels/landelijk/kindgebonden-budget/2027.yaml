@@ -1,0 +1,61 @@
+gebied: Kindgebonden budget 2027
+geldig_van: 2027-01-01
+geldig_tot: 2027-12-31
+parameters:
+  - id: kgb.per_kind
+    omschrijving: Maximaal kindgebonden budget per kind per jaar
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.verhoging_12
+    omschrijving: Verhoging per kind van 12 tot en met 15 jaar
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.verhoging_16
+    omschrijving: Verhoging per kind van 16 of 17 jaar
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.alleenstaande_ouderkop
+    omschrijving: Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind)
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.drempel.alleenstaand
+    omschrijving: Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.drempel.partners
+    omschrijving: Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner
+    eenheid: euro_per_jaar
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.afbouwpercentage
+    omschrijving: Afbouw als percentage van het toetsingsinkomen boven de drempel
+    eenheid: breuk
+    status: ontbrekend
+    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+  - id: kgb.vermogen.zonder_partner
+    omschrijving: Kindgebonden budget 2027, hoogste vermogen zonder toeslagpartner
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "119122" }
+    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    status: geverifieerd
+    bron: &kgbvermogen
+      titel: Dienst Toeslagen, Vanaf 2027 lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget (15 oktober 2026)
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027
+      geraadpleegd_op: 2026-11-29
+    citaat: &ckgbvermogen
+      kop: "Dienst Toeslagen, lagere vermogensgrenzen vanaf 2027"
+      tekst: "Voor 2027 gelden er lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget. Hebt u spaargeld, beleggingen of ander vermogen? Dan mag u met uw toeslagpartner maximaal € 158.748 aan vermogen hebben. Hebt u geen toeslagpartner? Dan mag u maximaal € 119.122 aan vermogen hebben."
+      versie: "15 oktober 2026"
+  - id: kgb.vermogen.met_partner
+    omschrijving: Kindgebonden budget 2027, hoogste vermogen met toeslagpartner, samen
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "158748" }
+    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    status: geverifieerd
+    bron: *kgbvermogen
+    citaat: *ckgbvermogen
