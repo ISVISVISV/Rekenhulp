@@ -1,6 +1,6 @@
 # Verzonnen persoon en situatie. Zie testgevallen/README.md.
 naam: Ilse
-beschrijving: Ilse, 29, alleenstaand, woont in een kamer zonder huurtoeslag. Ze overweegt een baan van 32 uur voor € 1.780 bruto per maand; haar
+beschrijving: Ilse, 29, alleenstaand, woont in een kamer zonder huurtoeslag. Ze overweegt een baan van 32 uur voor € 1.850 bruto per maand; haar
   netto inkomen komt net boven de grens van de gratis Sleutelpas (130% van het sociaal minimum).
 rekendatum: '2026-09-01'
 invoer:
@@ -11,7 +11,7 @@ invoer:
   wonen:
     soort: anders
   nieuwWerk:
-    brutoMaandloon: 1780
+    brutoMaandloon: 1850
     urenPerWeek: 32
   vrijlatingFase: geen
 verwacht:

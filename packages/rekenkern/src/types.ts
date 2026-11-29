@@ -231,6 +231,8 @@ export interface Resultaat {
   /** Toeslagen die met werk lager worden: wat u terug moet betalen als u niets doorgeeft. */
   terugbetaalrisico: TerugbetaalRisico[];
   signalen: Signaal[];
+  /** Netto inkomen met werk per maand zonder vakantiegeld, waarmee de meldingen over de Leidse regelingen rekenen. 0 met bijstand. */
+  inkomenLeidseGrenzen: string;
   aannames: string[];
 }
 

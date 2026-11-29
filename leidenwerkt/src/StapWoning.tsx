@@ -1,12 +1,12 @@
 /** Stap 2 van Leidenwerkt: uw woning. Huur of koop, de woonlasten en wie er bij u woont. */
 import { CITATEN, Lezer, euro, standaardRegels } from "@rekenhulp/rekenkern";
 import { Bron, Keuze, Veld } from "@rekenhulp/ui";
-import { leeftijdOp, vandaag, vraagBewoners, vraagInkomenAnderen, vraagInkomenKind, bijIemandAnders, vraagWoonlasten, vraagJongeHuisgenoten } from "./formulier.ts";
+import { leeftijdOp, rekendatum, vandaag, vraagBewoners, vraagInkomenAnderen, vraagInkomenKind, bijIemandAnders, vraagWoonlasten, vraagJongeHuisgenoten } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
 /** Bijstand bij verblijf in een instelling (art. 23 Pw) voor vandaag, als tekst. */
 const instellingsnorm = () => {
-  const l = new Lezer(standaardRegels, vandaag());
+  const l = new Lezer(standaardRegels, rekendatum().datum);
   try {
     const a = l.bedrag("pw.norm.inrichting.alleenstaande").plus(l.bedrag("pw.norm.inrichting.verhoging_alleenstaande"));
     const g = l.bedrag("pw.norm.inrichting.gehuwden").plus(l.bedrag("pw.norm.inrichting.verhoging_gehuwden"));
@@ -19,7 +19,7 @@ const instellingsnorm = () => {
 /** Gewone bijstandsnorm voor een alleenstaande voor vandaag, als tekst. */
 const gewoneNorm = () => {
   try {
-    return euro(new Lezer(standaardRegels, vandaag()).bedrag("pw.norm.alleenstaande"), true);
+    return euro(new Lezer(standaardRegels, rekendatum().datum).bedrag("pw.norm.alleenstaande"), true);
   } catch {
     return "";
   }
@@ -28,7 +28,7 @@ const gewoneNorm = () => {
 /** Woonkosten waaronder Leiden de bijstand verlaagt (10% van de gehuwdennorm), als tekst. */
 const lageHuurGrens = () => {
   try {
-    const l = new Lezer(standaardRegels, vandaag());
+    const l = new Lezer(standaardRegels, rekendatum().datum);
     return euro(l.bedrag("pw.norm.gehuwden").times(l.breuk("leiden.woonkosten.korting_geen_woonkosten")));
   } catch {
     return "";

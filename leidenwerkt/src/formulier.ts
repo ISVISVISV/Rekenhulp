@@ -1,4 +1,4 @@
-import { Lezer, standaardRegels, euro, type Invoer, type Kind, type Leefvorm, type Opvangsoort } from "@rekenhulp/rekenkern";
+import { Lezer, OntbrekendeParameter, regimeOp, standaardRegels, euro, type Invoer, type Kind, type Leefvorm, type Opvangsoort } from "@rekenhulp/rekenkern";
 
 /** Hoogste uurprijs waarover kinderopvangtoeslag wordt gegeven, voor de rekendatum. */
 export function maxUurprijs(l: Lezer, soort: Opvangsoort): number {
@@ -153,6 +153,20 @@ export function vandaag(): string {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** De datum van de regels: vandaag, of de laatste dag waarop alle bedragen bekend zijn (zie RegelSet.rekendatum). */
+export const rekendatum = () => standaardRegels.rekendatum(vandaag());
+
+/** Hoeveel maanden de eerste vrijlating duurt op de rekendatum: 6 tot en met 2026 (art. 31 lid 2 onder n), 12 vanaf 2027 (art. 34a). */
+export function vrijlatingMaanden(): number {
+  const { datum } = rekendatum();
+  try {
+    return new Lezer(standaardRegels, datum).aantal(regimeOp(datum).id === "pw34a" ? "pw.bijverdien.duur" : "pw.vrijlating_n.duur").toNumber();
+  } catch (e) {
+    if (!(e instanceof OntbrekendeParameter)) throw e;
+    return 6;
+  }
 }
 
 /** Het inkomen van de anderen in huis is nodig voor de huurtoeslag: huisgenoten, of kinderen van 18 of ouder. */
@@ -352,7 +366,7 @@ export function heeftOpvang(f: Formulier): boolean {
   return f.kinderen.some((k) => k.opvang);
 }
 
-/** Wie al 6 maanden of langer werkt, heeft de eerste vrijlating gehad: de app rekent dan met de periode daarna. */
+/** Wie al langer werkt dan de eerste vrijlating duurt (6 of 12 maanden), heeft de eerste vrijlating gehad: de app rekent dan met de periode daarna. */
 export function vasteFase(f: Formulier): "later" | undefined {
   return f.werktNu && f.werktAl === "lang" ? "later" : undefined;
 }
@@ -491,7 +505,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   ];
   if (paar) {
     huishouden.push(["Partner geboren", datumTekst(f.partnerGeboren)]);
-    huishouden.push(["Partner werkt", f.partnerWerkt ? `ja, ${euroTekst(f.partnerBruto)} bruto per maand. Werkt ${f.partnerWerktAl === "lang" ? "al 6 maanden of langer" : "korter dan 6 maanden"} naast de bijstand.` : "nee"]);
+    huishouden.push(["Partner werkt", f.partnerWerkt ? `ja, ${euroTekst(f.partnerBruto)} bruto per maand. Werkt ${f.partnerWerktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.` : "nee"]);
   }
   f.kinderen.forEach((k, i) => {
     const soort = k.soort ? OPVANG[k.soort] : "soort onbekend";
@@ -544,7 +558,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   const geschoven = schuifUren !== undefined && ingevuldeUren !== undefined && schuifUren !== ingevuldeUren ? ` U heeft de urenschuif verschoven naar ${schuifUren} uur.` : "";
   const werk: [string, string][] = [];
   if (f.werktNu) {
-    werk.push(["Werkt nu", `${f.nuUren} uur per week, ${loon(f.nuPer, f.nuLoon, f.nuAllIn)}. Werkt ${f.werktAl === "lang" ? "al 6 maanden of langer" : "korter dan 6 maanden"} naast de bijstand.`]);
+    werk.push(["Werkt nu", `${f.nuUren} uur per week, ${loon(f.nuPer, f.nuLoon, f.nuAllIn)}. Werkt ${f.werktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.`]);
     if (heeftOpvang(f)) werk.push(["Opvang nu al", f.opvangNu === "ja" ? "ja" : "nee"]);
   } else werk.push(["Werkt nu", "nee"]);
   if (f.werktNu && f.verandering === "meer") werk.push(["Straks", `${f.meerUren} uur per week bij het huidige werk.${geschoven}`]);

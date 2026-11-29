@@ -1,12 +1,12 @@
 /** Stap 1 van Leidenwerkt: uw huishouden. U, uw partner, het inkomen naast werk, de kinderen en de opvang. */
 import { CITATEN, Lezer, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
 import { Bron, Datum, Keuze, Veld } from "@rekenhulp/ui";
-import { leeftijdOp, maxUurprijs, nieuwKind, vandaag, type Formulier } from "./formulier.ts";
+import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vrijlatingMaanden, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
 /** Hoogste uurprijs voor de toeslag, als tekst ("11,23"), of leeg als die voor vandaag niet bekend is. */
 const maxPrijsTekst = (soort: Opvangsoort) => {
-  const p = maxUurprijs(new Lezer(standaardRegels, vandaag()), soort);
+  const p = maxUurprijs(new Lezer(standaardRegels, rekendatum().datum), soort);
   return p > 0 ? p.toFixed(2).replace(".", ",") : "";
 };
 
@@ -88,13 +88,13 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
             <Keuze
               naam="partnerWerktAl"
               legend="Hoe lang werkt uw partner al naast de bijstand?"
-              hint="Dit is nodig om uit te rekenen of uw partner een deel van het loon mag houden. Dat heet de vrijlating. Die geldt alleen in de eerste 6 maanden."
+              hint={`Dit is nodig om uit te rekenen of uw partner een deel van het loon mag houden. Dat heet de vrijlating. Die geldt alleen in de eerste ${vrijlatingMaanden()} maanden.`}
               waarde={f.partnerWerktAl}
               onChange={(v) => zet("partnerWerktAl", v)}
               fout={fouten.partnerWerktAl}
               opties={[
-                ["kort", "Korter dan 6 maanden"],
-                ["lang", "6 maanden of langer"],
+                ["kort", `Korter dan ${vrijlatingMaanden()} maanden`],
+                ["lang", `${vrijlatingMaanden()} maanden of langer`],
               ]}
             />
           )}

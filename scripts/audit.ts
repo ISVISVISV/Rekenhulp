@@ -243,7 +243,7 @@ async function main() {
     for (const s of w.signalen) {
       const grens = /De grens is ongeveer €\s([\d.]+)/.exec(s.tekst);
       const inkomen =
-        /is ongeveer €\s([\d.]+) per maand, met vakantiegeld/.exec(s.tekst);
+        /is ongeveer €\s([\d.]+) per maand, zonder vakantiegeld/.exec(s.tekst);
       if (!grens || !inkomen) continue;
       const [g, i] = [grens[1], inkomen[1]].map((x) =>
         Number(x.replace(/\./g, "")),
