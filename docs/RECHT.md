@@ -9,7 +9,7 @@ De regels achter de rekenhulp: wat er wordt berekend, op grond van welke wet of 
 
 ## Deel 1. Leidenwerkt: rekenregels
 
-Stand: 8 november 2026. De waarden staan in `regels/`. Dit deel beschrijft de rekenwijze, de grondslag en de bronnen. De statustabel hieronder wordt gegenereerd uit de YAML-bestanden (`npm run docs`), zodat er één bron van waarheid is.
+Rekenwijze, grondslag en bronnen. De waarden staan in `regels/`; de statustabel hieronder wordt gegenereerd (`npm run docs`).
 
 ### Statussen
 
@@ -252,19 +252,15 @@ Toeslagen zijn een voorschot op het verwachte jaarinkomen. Wie gaat werken en zi
 
 ### 12. Onafhankelijke toetsing
 
-- `packages/rekenkern/test/officieel.test.ts`: de rekenvoorbeelden van Dienst Toeslagen voor huurtoeslag, zorgtoeslag, kindgebonden budget en kinderopvangtoeslag 2026.
-- `testgevallen/` en [PROEFPERSONEN.md](PROEFPERSONEN.md): fictieve huishoudens met officiële vergelijkingswaarden waar die er zijn, waaronder drie ingevulde proefberekeningen van Dienst Toeslagen (8 november 2026: Fatima en Youssef, Bram, Sanne 24 uur). Alle negen bedragen kwamen tot op de euro overeen.
-- `packages/rekenkern/test/eigenschappen.test.ts`: de vorm van de wet (geen sprongen, dalend waar het moet).
+Rekenvoorbeelden van Dienst Toeslagen (`officieel.test.ts`), proefpersonen met officiële vergelijkingswaarden ([PROEFPERSONEN.md](PROEFPERSONEN.md)) en eigenschapstests (`eigenschappen.test.ts`). Overzicht en beperkingen: [CONTROLE.md](CONTROLE.md), hoofdstuk 4.
 
 ## Deel 2. Leidengeldwijzer: voorwaarden per regeling
 
-Welke regelingen iemand in Leiden kan krijgen. Alleen officiële bronnen. Stand: 23 november 2026.
-
-**Let op.** De citaten hieronder zijn kort overgenomen van de bronpagina's. Voordat een voorwaarde in een regelbestand komt, wordt de volledige letterlijke tekst nagelezen op de bron, zoals bij Leidenwerkt.
+Voorwaarden per regeling, uit officiële bronnen. De citaten hieronder zijn ingekort; de volledige letterlijke tekst staat in `regels/` of `packages/rekenkern/src/citaten.ts`.
 
 Tekens in de kolom Status: ✓ uit de bron, ? nog uitzoeken, ! vraag voor de praktijk.
 
-**Twee rekenregels (26 november 2026, na een review):**
+**Twee rekenregels:**
 
 - **Alleenstaande ouder** is wie zorgt voor een kind jonger dan 18. Art. 4 lid 1 Pw: "b. alleenstaande ouder: de ongehuwde die de volledige zorg heeft voor een of meer tot zijn last komende kinderen" en "e. ten laste komend kind: het kind jonger dan 18 jaar". Met alleen kinderen van 18 of ouder gelden de vermogensgrens en de inkomenstoeslag voor een alleenstaande. Dat geldt in beide rekenhulpen.
 - **Toetsingsinkomen met bijstand en kostendelers:** Leidengeldwijzer rekent de bijstand voor de toeslagen terug naar bruto met de kostendelersnorm (art. 22a Pw), net als Leidenwerkt. Eerst gebruikte Leidengeldwijzer de volle norm. Dan was het inkomen te hoog en de huurtoeslag te laag.
@@ -377,15 +373,13 @@ De gemeente noemt op [Hulp bij laag inkomen](https://gemeente.leiden.nl/inwoners
 | Partner | Met een partner moet ook de partner werken, of in een van die situaties zijn (art. 1.6 lid 3) | ✓ | idem |
 | Na stoppen met werk | Nog drie kalendermaanden dezelfde aanspraak (art. 1.6 lid 5) | ✓ | idem |
 
-Gevolg voor de app: de vraag naar opvang hoort bij werk, studie, traject naar werk en inburgering. Leidenwerkt rekent alleen met werk. De nieuwe app kan de andere situaties noemen als reden om kinderopvangtoeslag te bekijken.
-
-Leidengeldwijzer (24 november 2026): werkt of studeert iemand niet (geen loon, geen eigen bedrijf, geen studiefinanciering), dan staat de kinderopvangtoeslag bij "waarschijnlijk niet". De tekst noemt wie het is: u, uw partner of allebei. En de uitzonderingen: inburgering of een traject naar werk (art. 1.6 lid 1 en 3), en met een partner ook zorg uit de Wet langdurige zorg (art. 1.6 lid 8). Daar vraagt Leidengeldwijzer niet naar. Besluit 35. Met bijstand vraagt Leidengeldwijzer daarom of u naast de bijstand werkt, maar alleen als een kind naar de opvang gaat (26 november 2026). Bij een stel: of u allebei werkt.
+Leidenwerkt rekent alleen met werk. Leidengeldwijzer: werkt of studeert iemand niet (geen loon, geen eigen bedrijf, geen studiefinanciering), dan staat de kinderopvangtoeslag bij "waarschijnlijk niet". De tekst noemt wie het is: u, uw partner of allebei. En de uitzonderingen: inburgering of een traject naar werk (art. 1.6 lid 1 en 3), en met een partner ook zorg uit de Wet langdurige zorg (art. 1.6 lid 8). Daar vraagt Leidengeldwijzer niet naar. Met bijstand vraagt Leidengeldwijzer of u naast de bijstand werkt, alleen als een kind naar de opvang gaat. Bij een stel: of u allebei werkt.
 
 #### Zwemabonnement voor de zomer
 
 Kan nu niet worden aangevraagd (13 april tot en met 31 juli). De grens van 120% van de bijstandsnorm staat al in de regels van Leidenwerkt (Beleidsregels bijzondere bijstand 2022, art. 12). [Gemeente Leiden, zwemabonnement](https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen/zwemabonnement-voor-de-zomer/)
 
-#### Toegevoegd op 22 november 2026
+#### Kinderbijslag, kwijtschelding, bijzondere bijstand en hulp
 
 | Regeling | Wat Leidengeldwijzer doet | Bron |
 | --- | --- | --- |
@@ -395,7 +389,7 @@ Kan nu niet worden aangevraagd (13 april tot en met 31 juli). De grens van 120% 
 | Bijzondere bijstand | "Misschien" tot 150% van de bijstandsnorm. Maatwerk | [Geldzaken](https://geldzaken.leiden.nl/regeling/bijzondere-bijstand-als-het-echt-nodig-is/) |
 | Goed om te weten | Goede Buur Spreekuur, Stadsbank, Voedselbank. Voor iedereen | [Geldzaken](https://geldzaken.leiden.nl/) |
 
-#### Mensen met de AOW-leeftijd (toegevoegd op 22 november 2026)
+#### Mensen met de AOW-leeftijd
 
 | Onderwerp | Wat Leidengeldwijzer doet | Uit de bron | Bron |
 | --- | --- | --- | --- |
@@ -411,7 +405,7 @@ Kan nu niet worden aangevraagd (13 april tot en met 31 juli). De grens van 120% 
 | Wie "alleenstaand" is voor de AOW | Leidengeldwijzer kijkt alleen naar een partner. Woont iemand samen met een andere volwassene (geen kind of ouder), dan krijgt die soms de AOW voor samenwonenden. Dat vraagt Leidengeldwijzer niet. Besluit 22 in docs/BESLUITEN.md zegt waarom | Bewuste keuze | |
 | Vermogen AIO | Leidengeldwijzer gebruikt de grens van art. 34 Pw (€ 8.000 / € 16.000). De pagina van de SVB noemt "€ 6.505" en "€ 13.010". Dat zijn de grenzen van 2022 ("Alleenstaande € 6.505,--", "Gehuwden € 13.010,--" per 1 juli 2022, normen gemeente Nijkerk). De pagina is dus verouderd | ✓ | [SVB, Inkomsten en vermogen](https://www.svb.nl/nl/aio/hoeveel-aio-aanvulling-krijgt-u/uw-inkomsten-en-vermogen) |
 
-#### Toeslag van UWV (Toeslagenwet, toegevoegd op 23 november 2026)
+#### Toeslag van UWV (Toeslagenwet)
 
 | Onderwerp | Wat Leidengeldwijzer doet | Uit de bron | Bron |
 | --- | --- | --- | --- |
@@ -420,7 +414,7 @@ Kan nu niet worden aangevraagd (13 april tot en met 31 juli). De grens van 120% 
 | Partner na 1971 | Nee, behalve met een kind jonger dan 12 | "U bent getrouwd of woont samen met een partner die is geboren na 31 december 1971. En er wonen geen kinderen bij u die jonger zijn dan 12 jaar." | [UWV, Wanneer recht op toeslag](https://www.uwv.nl/nl/toeslag/wanneer-recht-op-toeslag) |
 | Niet gevraagd | Jonger dan 21 en bij de ouders wonen, vrijwillig verzekerd, Ziektewet via de werkgever, minder loon bij ziekte. Leidengeldwijzer vraagt dit niet. Besluit 24 in docs/BESLUITEN.md zegt waarom | Bewuste keuze | |
 
-#### Wat u nodig heeft voor de aanvraag (toegevoegd op 23 november 2026)
+#### Wat u nodig heeft voor de aanvraag
 
 Per regeling een korte lijst, alleen uit de bron van de organisatie die de regeling geeft (geraadpleegd op 23 november 2026). De citaten staan in `packages/rekenkern/src/citaten.ts` (`meenemen…`), de teksten in `packages/rekenkern/src/regelingen/meenemen.ts`. Zie ook besluit 33.
 
@@ -438,13 +432,13 @@ Per regeling een korte lijst, alleen uit de bron van de organisatie die de regel
 
 Geen lijst bij de AIO-aanvulling, de toeslag van UWV, de Gemeentepolis, het Volwassenenfonds, zwemles, bijzondere bijstand en kinderbijslag: de bronnen noemen geen papieren.
 
-#### Als u het nodig heeft (24 november 2026)
+#### Als u het nodig heeft
 
 - **Bijzondere bijstand:** tot 150% van de bijstandsnorm (gemeente.leiden.nl, geldzaken.leiden.nl). Voorbeelden uit de bron: "kosten voor bewindvoering, rechtshulp, kinderopvang, verhuizing of woninginrichting". Geen bedragen in de tekst. Besluit 36.
 - **Voedselbank Leiden:** het geld dat overblijft na de vaste lasten mag niet hoger zijn dan € 210 plus € 125 per persoon in het huishouden (voedselbankleiden.nl, Waaraan moet je voldoen?). Bezit telt niet. Leidengeldwijzer telt u, uw partner en uw kinderen. Andere bewoners: dat bepaalt de Voedselbank. Parameters `leiden.voedselbank.*`.
 - **Stadsbank:** voor iedereen in Leiden, zonder voorwaarden.
 
-#### Bijstand en studiefinanciering (26 november 2026)
+#### Bijstand en studiefinanciering
 
 Antwoorden van de gemeente Leiden (Ian, na overleg met collega's). Er is geen werkinstructie of beleidsregel: Leiden volgt de wet.
 
@@ -461,21 +455,17 @@ Antwoorden van de gemeente Leiden (Ian, na overleg met collega's). Er is geen we
 - **Vanaf 1 januari 2027** krijgt die partner de norm voor een alleenstaande (art. 24 lid a, versie 2027). Een ouder met een kind krijgt een verhoging (art. 24a). Leidengeldwijzer gebruikt de norm voor een alleenstaande, en zegt bij kinderen jonger dan 18 "misschien".
 - **Een partner van 27 jaar of ouder met studiefinanciering** telt Leidengeldwijzer ook als niet-rechthebbend, net als de aanvrager zelf (art. 15 Pw).
 
-#### Nog uitzoeken
-
-- **Huurtoeslag:** vermogensgrens 2027. Op 21 november 2026 nog niet gevonden. Het bericht van Dienst Toeslagen over 2027 noemt alleen zorgtoeslag en kindgebonden budget. Opnieuw kijken in december, samen met de andere bedragen van 2027.
-
 ### Vragen voor de praktijk
 
 1. **Studietoeslag:** gelden de bedragen van 2024 nog? Zelf nagezocht: het wettelijke minimum is sinds 1 juli 2026 hoger (€ 390,07 voor 21 jaar en ouder). De pagina van de gemeente noemt nog € 352,80. Vraag: past de gemeente de pagina aan?
-2. **Sleutelpas met een schuldregeling (art. 2.3):** de tekst is "a. inkomen tot 130% …, en; b. toegelaten tot de Wsnp. c. schuldregeling (MSNP)". Leidengeldwijzer leest a, b en c als drie losse mogelijkheden. Wie een schuldregeling bij de Stadsbank Leiden heeft of in de Wsnp zit, krijgt de Sleutelpas dan ook met een inkomen boven 130%. Leidengeldwijzer vraagt sinds 22 november niet meer naar een schuldregeling. Bij een inkomen boven de grens staat nu: "Heeft u een schuldregeling? Dan kunt u de Sleutelpas misschien toch krijgen." Vraag: klopt deze lezing in de praktijk? Zo niet, dan past Leidengeldwijzer de uitkomst aan.
+2. **Sleutelpas met een schuldregeling (art. 2.3):** de tekst is "a. inkomen tot 130% …, en; b. toegelaten tot de Wsnp. c. schuldregeling (MSNP)". Leidengeldwijzer leest a, b en c als drie losse mogelijkheden. Wie een schuldregeling bij de Stadsbank Leiden heeft of in de Wsnp zit, krijgt de Sleutelpas dan ook met een inkomen boven 130%. Leidengeldwijzer vraagt niet naar een schuldregeling. Bij een inkomen boven de grens staat nu: "Heeft u een schuldregeling? Dan kunt u de Sleutelpas misschien toch krijgen." Vraag: klopt deze lezing in de praktijk? Zo niet, dan past Leidengeldwijzer de uitkomst aan.
 3. **Jongeren van 18, 19 en 20 jaar:** de gemeente noemt alleen bij 120% een bedrag voor een alleenstaande van 18 tot 21 jaar (€ 399,48, de jongerennorm van art. 20 Pw). Leidengeldwijzer gebruikt dezelfde norm ook voor de Sleutelpas (130%) en de OV-pas (100%). Vraag: rekent de gemeente zo? En welke norm geldt voor jongeren zonder steun van hun ouders (de pagina van de Gemeentepolis noemt € 1.057,08)?
 4. **Kindtegoed bij co-ouderschap:** de regel zegt "voor wie kinderbijslag wordt ontvangen" (art. 1.1 d). Er staat niet door wie. Bij co-ouderschap krijgt vaak één ouder de kinderbijslag. Leidengeldwijzer vraagt: "Krijgt u kinderbijslag?" Wie Nee kiest, ziet bij het Kindtegoed "waarschijnlijk niet". Vraag: kan de ouder zonder kinderbijslag het Kindtegoed krijgen, als het kind ook bij die ouder woont?
-5. **Kostendelersnorm bij de grenzen van 120%, 130% en 140%:** de bijstand en de inkomenstoeslag gaan uit van de "toepasselijke bijstandsnorm". Daar hoort de kostendelersnorm bij (art. 22a Pw). Leidengeldwijzer gebruikt die sinds 22 november. De tabellen van de gemeente voor de Sleutelpas, het Volwassenenfonds, de Gemeentepolis en de OV-pas noemen alleen alleenstaanden en stellen. Leidengeldwijzer gebruikt daar dus de norm van het huishouden. Vraag: rekent de gemeente bij deze regelingen met de kostendelersnorm, als er meer volwassenen in huis wonen?
+5. **Kostendelersnorm bij de grenzen van 120%, 130% en 140%:** de bijstand en de inkomenstoeslag gaan uit van de "toepasselijke bijstandsnorm". Daar hoort de kostendelersnorm bij (art. 22a Pw). Leidengeldwijzer gebruikt die. De tabellen van de gemeente voor de Sleutelpas, het Volwassenenfonds, de Gemeentepolis en de OV-pas noemen alleen alleenstaanden en stellen. Leidengeldwijzer gebruikt daar dus de norm van het huishouden. Vraag: rekent de gemeente bij deze regelingen met de kostendelersnorm, als er meer volwassenen in huis wonen?
 
 ## Deel 3. Leidengeldwijzer: welke vragen, en waarom
 
-### Wat Leidengeldwijzer niet vraagt, en waarom (22 november 2026)
+### Wat Leidengeldwijzer niet vraagt, en waarom
 
 Uitgangspunt: zo weinig vragen als kan, maar een concrete uitslag gaat voor. "Misschien" is in beginsel geen wenselijke uitslag. Een vraag blijft dus als ze de uitslag van een regeling concreet maakt. Een vraag valt weg als ze alleen een tip of het moment van aanvragen bepaalt.
 
@@ -491,21 +481,21 @@ Deze vragen stelt Leidengeldwijzer bewust niet:
 
 Deze vragen blijven wel, omdat ze de uitslag concreet maken: kinderbijslag (Kindtegoed), 5 jaar of langer een laag inkomen (inkomenstoeslag), ziekte of handicap naast de studie (studietoeslag) en welke uitkering (Wajong en de studietoeslag, alleen gevraagd bij studiefinanciering met een uitkering van UWV).
 
-### Huisgenoten en kinderopvang (22 november 2026)
+### Huisgenoten en kinderopvang
 
 - **Woont er nog iemand anders bij u? Ja**, in een huurwoning: Leidengeldwijzer vraagt hoeveel mensen dat zijn en hun bruto inkomen per jaar samen, met "Ik weet dit inkomen niet". Zo rekent Leidengeldwijzer de huurtoeslag uit (art. 7 Wet op de huurtoeslag). Hun geld en bezit vraagt Leidengeldwijzer niet. Het overzicht zegt dat.
 - **Kinderen van 18 jaar of ouder**, in een huurwoning: hun bruto inkomen per jaar, met "Ik weet dit inkomen niet". Jonger dan 23 op 1 januari: de vrijstelling van de huurtoeslag. Zelfde vragen als Leidenwerkt.
 - **Kinderen jonger dan 13**: gaat dit kind naar de opvang? Zo ja: soort, uren per week en prijs per uur (leeg: de hoogste prijs waarover u toeslag krijgt). Zelfde vragen als Leidenwerkt. Werken of studeren alle ouders? Dan rekent Leidengeldwijzer de kinderopvangtoeslag uit. Anders: misschien (bijvoorbeeld met inburgering of een traject naar werk).
 - **Heeft u al 5 jaar of langer een laag inkomen?** De uitleg noemt nu het bedrag van de bijstand voor het huishouden (sociaal minimum zonder vakantiegeld), niet "de bijstand". "Minimuminkomen" is bewust niet gebruikt: veel mensen denken dan aan het minimumloon, en dat is hoger.
 
-### Bijstand en schulden (22 november 2026)
+### Bijstand en schulden
 
 - **Bijstand**: "waarschijnlijk wel" als het inkomen onder de bijstand ligt, het geld en bezit onder de grens, en Leidengeldwijzer de norm kent: een huurwoning of een kamer, 21 jaar of ouder, geen eigen bedrijf. Bij een koopwoning (de overwaarde telt mee), bij iemand in huis, zonder vaste woonplek of met een eigen bedrijf: "misschien".
 - **Schulden ingevuld**: de kaart "Hulp bij schulden" staat dan bij wat u waarschijnlijk kunt krijgen, in het blok van de gemeente. De Stadsbank helpt inwoners van Leiden met schulden. De zin "Er zijn geen voorwaarden" staat er bewust niet: in de praktijk zijn er wel voorwaarden.
 
 ## Deel 4. Open vragen
 
-Stand: 13 november 2026. Per vraag staat wat ontbreekt en waar het te vinden is.
+Per vraag: wat ontbreekt en waar het te vinden is.
 
 ### Wacht op officiële bevestiging
 
