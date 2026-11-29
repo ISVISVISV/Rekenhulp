@@ -944,7 +944,8 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
       uit.push({
         soort: boven1 ? "waarschuwing" : "info",
         kop: "Sleutelpas",
-        tekst: regelingZin("de gratis Sleutelpas", boven1, g1),
+        // Art. 2.3 b en c: met een schuldregeling (MSNP) of in de Wsnp misschien toch, zoals in Leidengeldwijzer.
+        tekst: `${regelingZin("de gratis Sleutelpas", boven1, g1)}${boven1 ? " Heeft u een schuldregeling? Dan kunt u de Sleutelpas misschien toch krijgen." : ""}`,
         bron: bronVan(l, "leiden.sleutelpas.inkomensgrens"),
       });
     if (kinderen.length > 0) {
