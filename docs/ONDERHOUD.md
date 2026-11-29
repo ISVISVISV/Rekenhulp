@@ -4,9 +4,9 @@
 
 Niemand pusht rechtstreeks naar `main`. Elke wijziging gaat via een pull request. De CI draait de tests en de audit, en plaatst een overzicht van de gewijzigde parameters en het effect op de proefpersonen.
 
-Er is één beheerder: Ian Vriend. Een voorstel van iemand anders controleert hij voordat het online komt (zie [CONTRIBUTING.md](../CONTRIBUTING.md) voor wat er gecontroleerd wordt). Zijn eigen wijzigingen voegt hij samen als de CI slaagt. Een tweede beoordelaar is er nog niet. Daarom leunt de controle op de tests, de audit en de vergelijking met officiële bronnen (zie [CONTROLE.md](CONTROLE.md)).
+Er is één beheerder, Ian Vriend, die werkt met een AI-assistent (werkwijze: [AGENTS.md](../AGENTS.md)). Een tweede beoordelaar is er niet. De controle leunt op de tests, de audit en de vergelijking met officiële bronnen ([CONTROLE.md](CONTROLE.md)).
 
-`main` is beschermd met een regel op GitHub (ruleset "main beschermen"): samenvoegen kan alleen via een pull request waarvan de CI-check `test` slaagt. Rechtstreeks pushen, force-pushen en verwijderen van `main` zijn geblokkeerd. `.github/CODEOWNERS` noemt de beheerder als eigenaar van de regeldata, de rekenkern, de proefpersonen, de scripts en de CI. Komt er een tweede beheerder? Zet dan in de regel het aantal verplichte goedkeuringen op 1.
+`main` is beschermd met een regel op GitHub (ruleset "main beschermen"): samenvoegen kan alleen via een pull request waarvan de CI-check `test` slaagt. Rechtstreeks pushen, force-pushen en verwijderen van `main` zijn geblokkeerd. `.github/CODEOWNERS` noemt de beheerder als eigenaar van de regeldata, de rekenkern, de proefpersonen, de scripts en de CI. Bij een tweede beheerder: het aantal verplichte goedkeuringen in de regel op 1.
 
 ## 2. Bedragen bijwerken
 
