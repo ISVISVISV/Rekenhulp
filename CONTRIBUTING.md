@@ -63,4 +63,4 @@ De beheerder maakt de release op GitHub zelf. Wie de versie voorbereidt:
 
 ## Het nieuwe jaar
 
-De bedragen van een nieuw jaar invoeren? Volg [docs/JAARWISSEL.md](docs/JAARWISSEL.md).
+Bedragen van een nieuw jaar: [docs/JAARWISSEL.md](docs/JAARWISSEL.md).
