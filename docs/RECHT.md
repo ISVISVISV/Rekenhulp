@@ -31,12 +31,12 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Bijstandsnorm | geverifieerd | ontbrekend |
 | Kostendelersnorm | geverifieerd | onbevestigd |
 | Inkomstenvrijlating (art. 31) | geverifieerd | – |
-| Premie (art. 31 lid 2 j) | geverifieerd | – |
+| Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
 | Loonheffing en kortingen | geverifieerd | – |
 | Zorgtoeslag | geverifieerd | – |
-| Huurtoeslag | geverifieerd | 13 geverifieerd, 3 ontbrekend |
+| Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
 | Kindgebonden budget | geverifieerd | – |
 | Kinderbijslag | geverifieerd | – |
 | Kinderopvangtoeslag | geverifieerd | – |
