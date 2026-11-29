@@ -120,8 +120,10 @@ export function alleenverdieners(c: Context): MogelijkeUitslag {
   const { l, invoer } = c;
   if (!c.paar) return undefined;
   // "Uw grootste inkomen bestaat uit een uitkering van het UWV": het grootste bedrag van het huishouden.
-  const stromen = c.personen.flatMap((p) => Object.entries(p.inkomen).map(([soort, bedrag]) => ({ soort, bedrag: bedrag ?? 0 })));
-  const grootste = stromen.reduce((a, b) => (b.bedrag > a.bedrag ? b : a), { soort: "", bedrag: 0 });
+  // Per soort opgeteld over beide partners: twee lonen samen kunnen groter zijn dan één uitkering.
+  const perSoort = new Map<string, number>();
+  for (const p of c.personen) for (const [soort, bedrag] of Object.entries(p.inkomen)) perSoort.set(soort, (perSoort.get(soort) ?? 0) + (bedrag ?? 0));
+  const grootste = [...perSoort].reduce((a, [soort, bedrag]) => (bedrag > a.bedrag ? { soort, bedrag } : a), { soort: "", bedrag: 0 });
   const uwv = !invoer.bijstand && grootste.soort === "uwv";
   const basis = {
     id: "alleenverdieners",
@@ -148,8 +150,8 @@ export function alleenverdieners(c: Context): MogelijkeUitslag {
   return {
     ...basis,
     bronnen,
-    kans: t.kans === "misschien" || v.kans === "misschien" ? "misschien" : "ja",
-    waarom: `${t.grens ? `Uw inkomen samen is lager dan de bijstand voor stellen.${c.grensZin(t)}` : c.waaromInkomen(t)} ${v.zin} De gemeente kijkt ook: zou u met alleen bijstand meer overhouden?`,
+    kans: t.kans === "misschien" || v.kans === "misschien" || c.bedrijf ? "misschien" : "ja",
+    waarom: `${t.grens ? `Uw inkomen samen is lager dan de bijstand voor stellen.${c.grensZin(t)}` : c.waaromInkomen(t)} ${v.zin} De gemeente kijkt ook: zou u met alleen bijstand meer overhouden?${c.bedrijf ? " U heeft een eigen bedrijf. Dan kijkt de gemeente naar de winst in uw belastingaangifte." : ""}`,
   };
 }
 
@@ -336,7 +338,7 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
     CITATEN.pw15,
     ...(vanaf2027 ? [CITATEN.pw24vanaf2027] : bron(l, "pw.niet_rechthebbende.deel")),
     CITATEN.pw33studie,
-    ...bron(l, "wsf.normbedrag.mbo.uitwonend"),
+    ...bron(l, thuis ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend"),
     ...bron(l, c.vermogensgrensBijstand),
   ];
   const begin = `${wie} studiefinanciering. Dan heeft ${zelf} zelf geen recht op bijstand. ${deAnderKan} wel bijstand krijgen, maar minder dan een stel.`;

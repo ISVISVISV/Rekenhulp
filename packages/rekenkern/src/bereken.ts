@@ -937,7 +937,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
     }
     const delen = [...opbouw].map(([b, n]) => `${n} × ${b}`);
     const opbouwTekst = kinderen.length > 1 ? ` (${delen.slice(0, -1).join(", ")}${delen.length > 1 ? " en " : ""}${delen[delen.length - 1]})` : "";
-    // Twee meldingen, elk met één grens: de Sleutelpas tot 130%, het Kindtegoed tot 140%.
+    // Twee meldingen: de Sleutelpas en het Kindtegoed. Het Kindtegoed staat op de gratis Sleutelpas (art. 2.1), dus niet in een instelling.
     const g1 = norm.times(grens);
     const boven1 = inkomenWerk.gt(g1);
     if (invoer.wonen.soort !== "instelling")
@@ -948,13 +948,13 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
         tekst: `${regelingZin("de gratis Sleutelpas", boven1, g1)}${boven1 ? " Heeft u een schuldregeling? Dan kunt u de Sleutelpas misschien toch krijgen." : ""}`,
         bron: bronVan(l, "leiden.sleutelpas.inkomensgrens"),
       });
-    if (kinderen.length > 0) {
+    if (kinderen.length > 0 && invoer.wonen.soort !== "instelling") {
       const g2 = norm.times(l.breuk("leiden.kindtegoed.inkomensgrens"));
       const boven2 = inkomenWerk.gt(g2);
       uit.push({
         soort: boven2 ? "waarschuwing" : "info",
         kop: "Kindtegoed",
-        tekst: regelingZin(`het Kindtegoed van ${euro(kindtegoed, true)} per jaar${opbouwTekst} voor schoolspullen, sport en cultuur`, boven2, g2),
+        tekst: `${regelingZin(`het Kindtegoed van ${euro(kindtegoed, true)} per jaar${opbouwTekst} voor schoolspullen, sport en cultuur`, boven2, g2)}${boven2 ? " Heeft u een schuldregeling? Dan kunt u het Kindtegoed misschien toch krijgen." : ""}`,
         bron: bronVan(l, "leiden.kindtegoed.inkomensgrens"),
       });
     }

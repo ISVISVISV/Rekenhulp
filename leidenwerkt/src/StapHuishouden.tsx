@@ -206,7 +206,7 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
                   ]}
                 />
               )}
-              {k.opvang && (
+              {k.opvang && (leeftijdOp(k.geboren, vandaag()) ?? 99) < 13 && (
                 <div className="opvang">
                   <Keuze
                     naam={`soort${i}`}

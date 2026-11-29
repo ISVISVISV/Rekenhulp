@@ -22,3 +22,24 @@ parameters:
     status: geverifieerd
     bron: *vermogen
     citaat: *cvermogen
+  - id: toeslagen.schulden.drempel.zonder_partner
+    omschrijving: Van de schulden telt voor het vermogen alleen het deel boven deze drempel, zonder fiscale partner (box 3)
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "3800" }
+    status: geverifieerd
+    bron: &drempel
+      titel: Belastingdienst, Drempel (schulden in box 3)
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/vermogen/wat_zijn_uw_bezittingen_en_schulden/uw_schulden/drempel
+      geraadpleegd_op: 2026-11-29
+    notitie: Toeslagen tellen het vermogen zoals bij de belastingaangifte (zie toeslagen.vermogen.inkomen.zonder_partner).
+    citaat: &cdrempel
+      kop: "Belastingdienst, drempel voor schulden"
+      tekst: "Van het totaal van uw schulden is alleen het deel dat hoger is dan de drempel aftrekbaar. […] Als u het hele jaar een fiscale partner hebt, is de drempel het dubbele bedrag. Tabel: drempel voor schulden Jaar Drempel zonder fiscale partner Drempel met fiscale partner 2026 € 3.800 € 7.600"
+      versie: "geraadpleegd op 29 november 2026"
+  - id: toeslagen.schulden.drempel.met_partner
+    omschrijving: Van de schulden telt voor het vermogen alleen het deel boven deze drempel, met fiscale partner (box 3)
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "7600" }
+    status: geverifieerd
+    bron: *drempel
+    citaat: *cdrempel

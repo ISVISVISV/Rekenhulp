@@ -19,7 +19,7 @@ export function maakToeslagContext(c: Context): ToeslagContext {
   const { l, invoer, paar } = c;
   // Boven deze grens telt inkomen uit vermogen mee in het toetsingsinkomen. Dat rekent Leidengeldwijzer niet uit.
   const vermogenTeHoog = probeer(() =>
-    telbaarVermogen(l, invoer.vermogen, "toeslagen").gt(l.bedrag(paar ? "toeslagen.vermogen.inkomen.met_partner" : "toeslagen.vermogen.inkomen.zonder_partner")),
+    telbaarVermogen(l, invoer.vermogen, "toeslagen", paar).gt(l.bedrag(paar ? "toeslagen.vermogen.inkomen.met_partner" : "toeslagen.vermogen.inkomen.zonder_partner")),
   );
   const ti = vermogenTeHoog === false ? probeer(() => toetsingsinkomen(l, invoer, c.personen, c.kostendelers)) : undefined;
   const geenBedrag = vermogenTeHoog
@@ -46,6 +46,9 @@ export function kgb(c: Context, z: ToeslagContext): MogelijkeUitslag {
   if (!invoer.kinderen.some((k) => k.leeftijd < 18)) return undefined;
   const v = vermogenToets(l, invoer, paar ? "kgb.vermogen.met_partner" : "kgb.vermogen.zonder_partner");
   const basis = { id: "kgb", naam: "Kindgebonden budget", groep: "toeslagen" as const, wat: "Dit is extra geld voor ouders met kinderen jonger dan 18 jaar.", aanvragen: z.proef, bronnen: bron(l, "kgb.vermogen.zonder_partner") };
+  // Art. 2 lid 1 Wkb: alleen voor een kind voor wie u kinderbijslag krijgt.
+  if (invoer.kinderbijslag === false)
+    return { ...basis, kans: "nee", waarom: "Kindgebonden budget is alleen voor kinderen voor wie u kinderbijslag krijgt.", bronnen: [...basis.bronnen, CITATEN.wkbKinderbijslag] };
   if (v.kans === "nee") return { ...basis, kans: "nee", waarom: `Uw geld en bezit waren meer dan ${heel(v.grens)}.` };
   if (!z.ti) return { ...basis, kans: "misschien", waarom: z.geenBedrag };
   const kinderen: Kind[] = invoer.kinderen.map((k) => ({ leeftijd: k.leeftijd }));

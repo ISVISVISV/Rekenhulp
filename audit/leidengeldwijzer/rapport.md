@@ -7,7 +7,7 @@ Gemaakt met `npm run audit:leidengeldwijzer` met rekendatum 2026-11-21. 23 perso
 | Formulier keurt de persoon goed | 23 | 0 |
 | Elke uitslag staat op de pagina | 370 | 0 |
 | Reden en bron bij elke regeling | 347 | 0 |
-| Links naar officiële sites | 279 | 0 |
+| Links naar officiële sites | 278 | 0 |
 | Grens past bij de groep | 105 | 0 |
 | Grens past bij het inkomen | 105 | 0 |
 | Geen ; in teksten | 23 | 0 |
