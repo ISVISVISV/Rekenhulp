@@ -21,31 +21,31 @@ parameters:
     eenheid: euro_per_jaar
     waarde: { soort: bedrag, bedrag: "150" }
     status: geverifieerd
-    bron: *sleutelpas
-    citaat:
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 2.2 en 4.1"
-      tekst: "Artikel 2.2 Hoogte van het Kindtegoed Leeftijd Hoogte Kindtegoed 0 t/m 3 jaar €150,- 4 t/m 11 jaar €350,- 12 t/m 17 jaar €550,- […] Artikel 4.1 Doelgroep a. Inwoners met een inkomen tussen de 130% en 140% van het WSM én met kinderen hebben recht op het Kindtegoed, maar niet op de gratis Sleutelpas"
-      versie: "geraadpleegd op 11 november 2026"
+    bron: &sleutelpas2027
+      titel: Beleidsregels Kindtegoed en minimaregelingen Sleutelpas gemeente Leiden (CVDR770178, geldend vanaf 1 januari 2027)
+      url: https://lokaleregelgeving.overheid.nl/CVDR770178
+      geraadpleegd_op: 2026-11-29
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen.
+    citaat: &ckindtegoed2027
+      kop: "Leiden, Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, art. 2.1 en 2.2"
+      tekst: "Het Kindtegoed is een breed inzetbaar tegoed dat het college toekent aan een inwoner met een inkomen tot 130% van het WSM, die op grond van de Beleidsregels Sleutelpas gemeente Leiden 2026 de beschikking heeft gekregen over een gratis Sleutelpas. […] Leeftijd kind Hoogte Kindtegoed 0 t/m 3 jaar €150,- 4 t/m 11 jaar €400,- 12 t/m 17 jaar €550,-"
+      versie: "geldend vanaf 1 januari 2027"
   - id: leiden.kindtegoed.4_11
     omschrijving: Kindtegoed per kind per jaar, 4 tot en met 11 jaar (art. 2.2)
     eenheid: euro_per_jaar
-    waarde: { soort: bedrag, bedrag: "350" }
+    waarde: { soort: bedrag, bedrag: "400" }
     status: geverifieerd
-    bron: *sleutelpas
-    citaat:
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 2.2 en 4.1"
-      tekst: "Artikel 2.2 Hoogte van het Kindtegoed Leeftijd Hoogte Kindtegoed 0 t/m 3 jaar €150,- 4 t/m 11 jaar €350,- 12 t/m 17 jaar €550,- […] Artikel 4.1 Doelgroep a. Inwoners met een inkomen tussen de 130% en 140% van het WSM én met kinderen hebben recht op het Kindtegoed, maar niet op de gratis Sleutelpas"
-      versie: "geraadpleegd op 11 november 2026"
+    bron: *sleutelpas2027
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen.
+    citaat: *ckindtegoed2027
   - id: leiden.kindtegoed.12_17
     omschrijving: Kindtegoed per kind per jaar, 12 tot en met 17 jaar (art. 2.2)
     eenheid: euro_per_jaar
     waarde: { soort: bedrag, bedrag: "550" }
     status: geverifieerd
-    bron: *sleutelpas
-    citaat:
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 2.2 en 4.1"
-      tekst: "Artikel 2.2 Hoogte van het Kindtegoed Leeftijd Hoogte Kindtegoed 0 t/m 3 jaar €150,- 4 t/m 11 jaar €350,- 12 t/m 17 jaar €550,- […] Artikel 4.1 Doelgroep a. Inwoners met een inkomen tussen de 130% en 140% van het WSM én met kinderen hebben recht op het Kindtegoed, maar niet op de gratis Sleutelpas"
-      versie: "geraadpleegd op 11 november 2026"
+    bron: *sleutelpas2027
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen.
+    citaat: *ckindtegoed2027
   - id: leiden.iit.referteperiode
     omschrijving: Individuele inkomenstoeslag — aantal jaren met een inkomen op bijstandsniveau
     eenheid: jaren
@@ -117,18 +117,13 @@ parameters:
       tekst: "De gemeente maakt gebruik van de bevoegdheid om gegevens die bij haar berusten in verband met eerdere bijstandsverlening als bedoeld in artikel 43a, eerste lid, van de Wet, opnieuw te gebruiken, wanneer: a. de nieuwe aanvraag is ingediend binnen twaalf maanden na het eindigen van de algemene bijstand; en b. de eerdere bijstandsverlening is beëindigd vanwege: I. het aanvaarden van werk; II. een uitsluitingsgrond als bedoeld in artikel 13, eerste lid onder a van de Wet; of III. het volgen van een studie of opleiding."
       versie: "geldend vanaf 1 januari 2026"
   - id: leiden.kindtegoed.inkomensgrens
-    omschrijving: Kindtegoed (zonder gratis Sleutelpas) voor huishoudens met kinderen tot dit deel van het WSM (hoofdstuk 4)
+    omschrijving: Kindtegoed tot dit deel van het WSM, met een gratis Sleutelpas (art. 2.1 lid 1)
     eenheid: breuk
-    waarde: { soort: percentage, breuk: "1.40" }
+    waarde: { soort: percentage, breuk: "1.30" }
     status: geverifieerd
-    bron:
-      titel: Beleidsregels Kindtegoed en armoederegelingen Sleutelpas gemeente Leiden 2026 (CVDR747564)
-      url: https://lokaleregelgeving.overheid.nl/CVDR747564
-      geraadpleegd_op: 2026-11-08
-    citaat:
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 2.2 en 4.1"
-      tekst: "Artikel 2.2 Hoogte van het Kindtegoed Leeftijd Hoogte Kindtegoed 0 t/m 3 jaar €150,- 4 t/m 11 jaar €350,- 12 t/m 17 jaar €550,- […] Artikel 4.1 Doelgroep a. Inwoners met een inkomen tussen de 130% en 140% van het WSM én met kinderen hebben recht op het Kindtegoed, maar niet op de gratis Sleutelpas"
-      versie: "geraadpleegd op 11 november 2026"
+    bron: *sleutelpas2027
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen. In 2026 was de grens 140%.
+    citaat: *ckindtegoed2027
   - id: leiden.woonkosten.korting_geen_woonkosten
     omschrijving: Verlaging van de bijstandsnorm als u zelf geen woonkosten betaalt, bijvoorbeeld zonder vaste woonplek of als iemand anders de huur betaalt (art. 3.1 lid 2 a, deel van de gehuwdennorm)
     eenheid: breuk
@@ -296,43 +291,28 @@ parameters:
       kop: "Gemeente Leiden, Tegemoetkoming voor alleenverdieners"
       tekst: "In 2026 is de tegemoetkoming € 1.100,00. […] U woont in Leiden. Uw grootste inkomen bestaat uit een uitkering van het UWV, bijvoorbeeld een Wajong-uitkering. Of een private uitkering. […] U hebt minder geld om van te leven dan wanneer u alleen een bijstandsuitkering zou hebben. Bijvoorbeeld omdat u minder zorgtoeslag of huurtoeslag krijgt. Uw netto inkomen is lager dan 100% van het sociaal minimum. […] U hebt de tegemoetkoming nog niet ontvangen in het jaar waarover u het aanvraagt. Uw vermogen is niet hoger dan mag voor de zorgtoeslag. […] U en uw partner zijn voor de belasting en toeslagen elkaars partner (fiscale partner)."
       versie: "geraadpleegd op 21 november 2026"
-  - id: leiden.zwemles.inkomensgrens
-    omschrijving: Zwemlesregeling (Jeugdfonds Sport en Cultuur) tot dit deel van het WSM (art. 3.3)
-    eenheid: breuk
-    waarde: { soort: percentage, breuk: "1.40" }
-    status: geverifieerd
-    bron: &kindtegoed2026
-      titel: Beleidsregels Kindtegoed en armoederegelingen Sleutelpas Gemeente Leiden 2026 (Gemeenteblad 2025, 508798)
-      url: https://zoek.officielebekendmakingen.nl/gmb-2025-508798.html
-      geraadpleegd_op: 2026-11-21
-    citaat: &czwemles
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 3.3"
-      tekst: "Voor kinderen vanaf 5 jaar oud kan een aanvraag worden ingediend voor de volledige vergoeding van zwemdiploma A. […] Voor Zwemdiploma B of C geldt een vaste vergoeding van €250. Aanvragen voor zwemdiploma B en C mogen in hetzelfde kalenderjaar worden gedaan. […] De zwemlesregeling geldt voor kinderen uit huishoudens met een inkomen tot 140% van het WSM."
-      versie: "geldend vanaf 1 januari 2026"
-  - id: leiden.zwemles.minimumleeftijd
-    omschrijving: Zwemlesregeling, vanaf deze leeftijd van het kind (art. 3.3)
-    eenheid: jaren
-    waarde: { soort: aantal, aantal: "5" }
-    status: geverifieerd
-    bron: *kindtegoed2026
-    citaat: *czwemles
-  - id: leiden.zwemles.diploma_bc
-    omschrijving: Zwemlesregeling, vaste vergoeding voor zwemdiploma B of C (art. 3.3)
-    eenheid: euro_per_jaar
-    waarde: { soort: bedrag, bedrag: "250" }
-    status: geverifieerd
-    bron: *kindtegoed2026
-    citaat: *czwemles
   - id: leiden.laptop.termijn
-    omschrijving: Laptopvoucher op de Sleutelpas, één per deze termijn (art. 3.2)
+    omschrijving: Laptop op de Sleutelpas, één per deze termijn (art. 3.2)
     eenheid: jaren
-    waarde: { soort: aantal, aantal: "5" }
+    waarde: { soort: aantal, aantal: "4" }
     status: geverifieerd
-    bron: *kindtegoed2026
+    bron: *sleutelpas2027
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen.
     citaat:
-      kop: "Leiden, Beleidsregels Kindtegoed en armoederegelingen Sleutelpas 2026, art. 3.1 en 3.2"
-      tekst: "3.1 Doelgroep a. De armoederegelingen op de Sleutelpas zijn bedoeld voor inwoners of huishoudens met een inkomen tot 130% van het WSM. 3.2 Laptopvoucher a. Voor kinderen in de leeftijdscategorie 4 t/m 11 (basisschoolleeftijd) staat een voucher voor 1 laptop per huishouden per 5 jaar op de Sleutelpas b. Voor kinderen in de leeftijdscategorie 12 t/m 17 (middelbare schoolleeftijd) staat een voucher voor 1 laptop per kind per 5 jaar op de Sleutelpas"
-      versie: "geldend vanaf 1 januari 2026"
+      kop: "Leiden, Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, art. 3.2"
+      tekst: "a. Voor kinderen in de leeftijdscategorie 4 t/m 11 is 1 laptop per huishouden per 4 jaar beschikbaar b. Voor kinderen in de leeftijdscategorie 12 t/m 17 is 1 laptop per kind per 4 jaar beschikbaar"
+      versie: "geldend vanaf 1 januari 2027"
+  - id: leiden.witgoed.bedrag
+    omschrijving: Koelkast- en wasmachineregeling 2027, tegoed op de Sleutelpas per huishouden (art. 3.4)
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "500" }
+    status: geverifieerd
+    bron: *sleutelpas2027
+    notitie: Regels van 2027, nu al gebruikt (besluit van de beheerder, 29 november 2026). In 2026 kan niemand de Sleutelpas aanvragen.
+    citaat:
+      kop: "Leiden, Beleidsregels Kindtegoed en minimaregelingen Sleutelpas, art. 3.4"
+      tekst: "1. Het college kan een koelkast- of wasmachinetegoed toekennen aan een inwoner van 18 jaar of ouder als bedoeld in artikel 3.1. 2. Per huishouden wordt maximaal één koelkast- of wasmachinetegoed verstrekt voor een koelkast of wasmachine. 3. Het koelkast- of wasmachinetegoed heeft een waarde van € 500,- en kan uitsluitend bij een witgoedleverancier worden gebruikt voor de aanschaf van één door of namens het college geselecteerde koelkast of wasmachine. […] 6. Het college stelt maximaal 400 koelkast- of wasmachinetegoeden beschikbaar […] a. Eerste ronde: vanaf 1 februari 2027, totdat 400 tegoeden zijn toegekend."
+      versie: "geldend vanaf 1 januari 2027"
   - id: leiden.vermogen.voertuig_vrij
     omschrijving: Bijstand, waarde van één auto of motor die niet meetelt als vermogen (art. 2.1 lid 1 tot en met 3)
     eenheid: euro

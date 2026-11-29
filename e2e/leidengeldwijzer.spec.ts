@@ -71,9 +71,9 @@ test("alleenstaande ouder met loon doorloopt de check en ziet een overzicht", as
   // Eerst de Sleutelpas en wat erop staat, dan Dienst Toeslagen.
   const ids = await ja.locator(".regeling").evaluateAll((e) => e.map((x) => x.getAttribute("data-id")));
   expect(ids.slice(0, 3)).toEqual(["sleutelpas", "kindtegoed", "laptop"]);
-  expect(ids.indexOf("zwemles")).toBeLessThan(ids.indexOf("huurtoeslag"));
-  for (const id of ["zwemles", "huurtoeslag", "zorgtoeslag", "kgb", "kot"]) expect(ids).toContain(id);
-  await expect(ja.getByRole("button", { name: /^Kindtegoed/ })).toContainText("€ 350 per jaar");
+  expect(ids.indexOf("witgoed")).toBeLessThan(ids.indexOf("huurtoeslag"));
+  for (const id of ["witgoed", "huurtoeslag", "zorgtoeslag", "kgb", "kot"]) expect(ids).toContain(id);
+  await expect(ja.getByRole("button", { name: /^Kindtegoed/ })).toContainText("€ 400 per jaar");
   // Wat waarschijnlijk niet kan, staat dichtgeklapt.
   await expect(page.locator("details.groep.nee")).not.toHaveAttribute("open", "");
   await geenToegankelijkheidsfouten(page);

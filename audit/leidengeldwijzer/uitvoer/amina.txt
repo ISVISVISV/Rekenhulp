@@ -13,9 +13,11 @@ Geld en bezit: betaalrekening € 0, spaarrekening € 0, voertuigen geen, beleg
 
 Overzicht van 21 november 2026. Leidengeldwijzer versie 0.4.0.
 
-Dit kunt u waarschijnlijk krijgen (9)
+Dit kunt u waarschijnlijk krijgen (10)
 GEMEENTE LEIDEN
 Sleutelpas
+Koelkast of wasmachine
+€ 500, één keer per huishouden
 Sport en cultuur voor volwassenen
 tot € 250 per jaar
 Zorgverzekering van de gemeente
@@ -34,9 +36,9 @@ ongeveer € 396 per maand
 Dit kunt u misschien krijgen (1)
 GEMEENTE LEIDEN
 Kwijtschelding van gemeentelijke belastingen
-Dit kunt u waarschijnlijk niet krijgen (4)
+Dit kunt u waarschijnlijk niet krijgen (3)
 
-Kindtegoed, Laptop voor school, Zwemles, Individuele inkomenstoeslag.
+Kindtegoed, Laptop voor school, Individuele inkomenstoeslag.
 
 Als u het nodig heeft
 
@@ -108,6 +110,12 @@ Met de Sleutelpas krijgt u korting op sport, cultuur en uitjes.
 Waarom waarschijnlijk wel?
 Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.753 netto per maand. Vakantiegeld telt niet mee.
 
+Koelkast of wasmachine
+€ 500, één keer per huishouden
+Op de Sleutelpas komt geld voor een nieuwe, zuinige koelkast of wasmachine. U levert het oude apparaat in. Er zijn 400 tegoeden. Aanvragen kan vanaf 1 februari 2027. Op is op.
+Waarom waarschijnlijk wel?
+Dit is voor iedereen met een gratis Sleutelpas. Uw inkomen is niet hoger dan de grens. De grens voor uw huishouden is ongeveer € 1.753 netto per maand. Vakantiegeld telt niet mee.
+
 Sport en cultuur voor volwassenen
 tot € 250 per jaar
 Het Volwassenenfonds Sport & Cultuur betaalt een sport of activiteit voor u. U vraagt het aan via een tussenpersoon.
@@ -159,22 +167,16 @@ Waarom misschien?
 Uw inkomen is niet hoger dan de bijstand. De grens voor uw huishouden is ongeveer € 1.348 netto per maand. Vakantiegeld telt niet mee. BSGR rekent zelf uit of u kwijtschelding krijgt. Uw geld en bezit en het inkomen van uw huisgenoten tellen ook mee.
 
 Kindtegoed
-€ 500 per jaar
-U krijgt geld op de Sleutelpas. Daarmee betaalt u schoolspullen, sport en cultuur voor uw kinderen.
+€ 550 per jaar
+U krijgt geld op de Sleutelpas. Daarmee betaalt u schoolspullen, sport en cultuur voor uw kinderen. Ook zwemles voor diploma B en C. Is het Kindtegoed niet genoeg? Dan kunt u bij Incluzio of het Jeugdfonds Sport & Cultuur extra tegoed aanvragen.
 Waarom waarschijnlijk niet?
 Het Kindtegoed is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
 
 Laptop voor school
-1 laptop per 5 jaar
+1 laptop per 4 jaar
 Op de Sleutelpas staat een bon voor een laptop. Kinderen van 4 tot en met 11 jaar krijgen samen 1 laptop. Kinderen van 12 tot en met 17 jaar krijgen elk een laptop.
 Waarom waarschijnlijk niet?
 De laptop is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
-
-Zwemles
-Diploma A: alles betaald. Diploma B of C: € 250.
-Dit is voor kinderen vanaf 5 jaar. U vraagt het aan bij het Jeugdfonds Sport & Cultuur.
-Waarom waarschijnlijk niet?
-Zwemles is alleen voor kinderen voor wie u kinderbijslag of een pleegkindvergoeding krijgt.
 
 Individuele inkomenstoeslag
 € 577, één keer per 12 maanden

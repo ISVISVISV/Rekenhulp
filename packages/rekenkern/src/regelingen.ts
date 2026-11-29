@@ -15,7 +15,7 @@ import { maakContext, type Context } from "./regelingen/context.ts";
 import { metMeenemen } from "./regelingen/meenemen.ts";
 import { bijstand, bijzondereBijstand, alleenverdieners, gemeentepolis, iit, kwijtschelding, ovpas, smi, studietoeslag } from "./regelingen/gemeente.ts";
 import { goedeBuur, stadsbank, voedselbank } from "./regelingen/hulp.ts";
-import { kindtegoed, laptop, sleutelpas, volwassenenfonds, zwemles } from "./regelingen/sleutelpas.ts";
+import { kindtegoed, laptop, sleutelpas, volwassenenfonds, witgoed } from "./regelingen/sleutelpas.ts";
 import { aio, kinderbijslag } from "./regelingen/svb.ts";
 import { huurtoeslag, kgb, kot, maakToeslagContext, zorgtoeslag } from "./regelingen/toeslagen.ts";
 import { tw } from "./regelingen/uwv.ts";
@@ -26,7 +26,7 @@ export type * from "./regelingen/types.ts";
 
 /*
  * Elke regeling staat in een bestand van de organisatie die haar geeft. Daar staan ook de voorwaarden en de teksten.
- * - regelingen/sleutelpas.ts: de Sleutelpas, het Kindtegoed, de laptop, zwemles en het Volwassenenfonds.
+ * - regelingen/sleutelpas.ts: de Sleutelpas, het Kindtegoed, de laptop, de koelkast- en wasmachineregeling en het Volwassenenfonds.
  * - regelingen/gemeente.ts: de andere regelingen van de gemeente Leiden, en de bijstand.
  * - regelingen/hulp.ts: hulp als u het nodig heeft. Bijzondere bijstand staat ook in die groep, maar in gemeente.ts.
  * - regelingen/svb.ts: de AIO-aanvulling en de kinderbijslag.
@@ -41,7 +41,7 @@ const REGELINGEN: ((c: Context) => MogelijkeUitslag)[] = [
   sleutelpas,
   kindtegoed,
   laptop,
-  zwemles,
+  witgoed,
   volwassenenfonds,
   gemeentepolis,
   ovpas,
