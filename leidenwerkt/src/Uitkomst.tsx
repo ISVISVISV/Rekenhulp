@@ -1,25 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Lezer, woonkorting, bereken, verschilEersteJaar, citaatVoorParameter, euro, vrijlatingUitleg, regimeOp, standaardRegels, D, type Fase, type Opvangsoort, type Post, type Resultaat } from "@rekenhulp/rekenkern";
 import { Bron, NieuwTabblad } from "@rekenhulp/ui";
-import { LOON_PER, OPVANG, euroTekst, getal, ingevuld, ingevuldLoon, maxUurprijs, naarInvoer, schuifStart, vasteFase, vandaag, vraagInkomenAnderen, vraagInkomenKind, type Formulier } from "./formulier.ts";
-
-/** Zoekt de meest recente datum (vanaf vandaag terug) waarvoor de bijstand berekend kan worden. */
-function bruikbareDatum(f: Formulier): { datum: string; teruggevallen: boolean } {
-  const start = vandaag();
-  const d = new Date(`${start}T12:00:00`);
-  for (let i = 0; i < 120; i++) {
-    const eind = new Date(d.getFullYear(), d.getMonth() - i + 1, 0);
-    const datum = i === 0 ? start : `${eind.getFullYear()}-${String(eind.getMonth() + 1).padStart(2, "0")}-${String(eind.getDate()).padStart(2, "0")}`;
-    // Een fout (bijvoorbeeld een ontbrekend bedrag dat de berekening stopt) betekent: deze datum is niet bruikbaar.
-    try {
-      const r = bereken(naarInvoer(f, { fase: "geen", datum }));
-      if (!r.nietMeegenomen.some((n) => n.id === "bijstand" || n.id === "loon")) return { datum, teruggevallen: i > 0 };
-    } catch {
-      continue;
-    }
-  }
-  return { datum: start, teruggevallen: false };
-}
+import { LOON_PER, OPVANG, euroTekst, getal, ingevuld, ingevuldLoon, maxUurprijs, naarInvoer, schuifStart, rekendatum, vasteFase, vandaag, vraagInkomenAnderen, vrijlatingMaanden, vraagInkomenKind, type Formulier } from "./formulier.ts";
 
 const ONDERDELEN: [string, string][] = [
   ["pw.", "de bijstand"],
@@ -68,7 +50,8 @@ export function Uitkomst({
   };
   const urenTekst = (u: number) => `${u} uur ${extra ? "extra werk " : ""}per week`;
   const [gekozenFase, setFase] = useState<"start" | "later" | "geen">(beginFase);
-  const { datum, teruggevallen } = useMemo(() => bruikbareDatum(f), [f]);
+  // Zelfde datum als in de vragen en in Leidengeldwijzer: vandaag, of de laatste dag waarop alle bedragen bekend zijn.
+  const { datum, teruggevallen } = useMemo(() => rekendatum(), []);
 
   const uitleg = useMemo(() => vrijlatingUitleg(naarInvoer(f, { uren, fase: "start", datum })), [f, uren, datum]);
   // Periodes met precies dezelfde uitkomst als de periode ervoor worden één periode.
@@ -78,7 +61,7 @@ export function Uitkomst({
   const periodes = useMemo(() => {
     const samen = samenvoegen(uitleg.periodes, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
     return alBezig
-      ? samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: "Tot 6 maanden nadat u naast de bijstand bent gaan werken" } : p))
+      ? samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p))
       : samen;
   }, [uitleg, f, uren, datum, alBezig]);
   // Wie al 6 maanden of langer werkt, zit in de periode na de eerste vrijlating: de uitleg volgt de berekening.
@@ -251,7 +234,7 @@ export function Uitkomst({
           <p>
             <strong>
               {vast
-                ? "U werkt al 6 maanden of langer naast de bijstand."
+                ? `U werkt al ${vrijlatingMaanden()} maanden of langer naast de bijstand.`
                 : meerPeriodes
                   ? gekozen.naam.includes("nadat u")
                     ? `${tm(gekozen.naam)}.`
@@ -323,7 +306,7 @@ export function Uitkomst({
                       {/* Met bijstand telt voor deze regelingen de norm, niet het vrijgelaten deel van het loon (zie de engine). */}
                       {nogBijstand(r)
                         ? `U krijgt nog bijstand.${heeftVrijlating(r) ? " Het deel van uw loon dat u mag houden, telt voor deze regeling niet mee." : ""}`
-                        : `${f.leefvorm === "paar" ? "Uw inkomen samen" : "Uw inkomen"}, zonder toeslagen, is ongeveer ${euro(inkomenVoorGrenzen(r).toFixed(2), true)} per maand, met vakantiegeld.`}
+                        : `${f.leefvorm === "paar" ? "Uw inkomen samen" : "Uw inkomen"}, zonder toeslagen, is ongeveer ${euro(r.inkomenLeidseGrenzen, true)} per maand, zonder vakantiegeld.`}
                     </p>
                   )}
                   {s.bron && (
@@ -772,11 +755,6 @@ const heeftVrijlating = (r: Resultaat) =>
   (r.werk.posten.find((p) => p.id === "bijstand")?.stappen ?? []).some((st) => /^Mag (u|uw partner) houden/.test(st.tekst) && Number(st.bedrag ?? 0) > 0);
 
 /** De meldingen met een inkomensgrens vergelijken die grens met dit bedrag: netto loon, bijstand en ander inkomen, zonder toeslagen. */
-function inkomenVoorGrenzen(r: Resultaat): number {
-  const bedragen = tabelBedragen(r, r.werk);
-  return ["loon", "loon_partner", "ander_inkomen", "bijstand"].reduce((som, id) => som + Number(bedragen.get(id) ?? 0), 0);
-}
-
 const bedragTekst = euroTekst;
 
 /** Korte uitleg onder de tabel bij bedragen die anders zijn dan wat de gebruiker invulde of verwacht. */

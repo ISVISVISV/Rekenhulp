@@ -130,14 +130,14 @@ exports[`proefpersonen > ilse-boven-sleutelpasgrens.yaml: Ilse 1`] = `
 {
   "met_werk": {
     "bijstand": "0.00",
-    "loon": "1864.66",
+    "loon": "1936.67",
     "zorgtoeslag": "129.00",
   },
   "nu": {
     "bijstand": "1419.46",
     "zorgtoeslag": "129.00",
   },
-  "verschil": "445.20",
+  "verschil": "517.21",
 }
 `;
 

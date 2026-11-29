@@ -13,7 +13,7 @@ Verzonnen mensen in verzonnen situaties. Per persoon staan de invoer, de uitkoms
 | [Daan](#daan) | 2026-09-01 | € 289,00 | 3 van 3 |
 | [Fatima en Youssef](#fatima-en-youssef) | 2026-09-01 | € 477,28 | 8 van 8 |
 | [Henk](#henk) | 2026-09-01 | € 275,83 | 2 van 2 |
-| [Ilse](#ilse-boven-sleutelpasgrens) | 2026-09-01 | € 445,20 | 2 van 2 |
+| [Ilse](#ilse-boven-sleutelpasgrens) | 2026-09-01 | € 517,21 | 2 van 2 |
 | [Ilse](#ilse-onder-sleutelpasgrens) | 2026-09-01 | € 414,33 | 2 van 2 |
 | [Jesse](#jesse) | 2026-09-01 | € 0,00 | 3 van 3 |
 | [Kevin](#kevin) | 2026-09-01 | € 289,00 | 3 van 3 |
@@ -315,22 +315,22 @@ Noteer per proefberekening de bedragen per maand voor zorgtoeslag, huurtoeslag, 
 <a id="ilse-boven-sleutelpasgrens"></a>
 ## Ilse (`ilse-boven-sleutelpasgrens.yaml`)
 
-Ilse, 29, alleenstaand, woont in een kamer zonder huurtoeslag. Ze overweegt een baan van 32 uur voor € 1.780 bruto per maand; haar netto inkomen komt net boven de grens van de gratis Sleutelpas (130% van het sociaal minimum).
+Ilse, 29, alleenstaand, woont in een kamer zonder huurtoeslag. Ze overweegt een baan van 32 uur voor € 1.850 bruto per maand; haar netto inkomen komt net boven de grens van de gratis Sleutelpas (130% van het sociaal minimum).
 
 **Invoer** (rekendatum 2026-09-01)
 
 - Leefvorm: alleenstaand, leeftijd 29
 - Geen huurtoeslag (geen huurwoning op eigen naam)
-- Werk straks: bruto € 1.780,00 per maand, 32 uur per week
+- Werk straks: bruto € 1.850,00 per maand, 32 uur per week
 - Vrijlatingsperiode: geen vrijlating
 
-**Uitkomst:** nu € 1.548,46, met werk € 1.993,66 per maand; verschil € 445,20.
+**Uitkomst:** nu € 1.548,46, met werk € 2.065,67 per maand; verschil € 517,21.
 
 | Onderdeel | Situatie | Rekenhulp | Officieel | Verschil | Bron |
 | --- | --- | ---: | ---: | ---: | --- |
 | Bijstand | nu | € 1.419,46 | € 1.419,46 | € 0,00 ✓ | [Rijksoverheid — Hoe wordt de hoogte van mijn bijstandsuitkering berekend? (normen per 1 juli 2026)](https://www.rijksoverheid.nl/themas/werk/arbeidsomstandigheden/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering), 2026-11-04. Volledige norm alleenstaande (ouder), 21 jaar tot AOW-leeftijd, zonder inkomen |
 | Zorgtoeslag | nu | € 129,00 | € 129,00 | € 0,00 ✓ | [Belastingdienst — Hoeveel zorgtoeslag krijg ik? (tabel 2026)](https://www.belastingdienst.nl/wps/wcm/connect/nl/zorgtoeslag/content/hoeveel-zorgtoeslag), 2026-11-08. Tabel: toetsingsinkomen tot € 29.500 geeft het maximum |
-| Netto loon | met werk | € 1.864,66 | onbekend | – | – |
+| Netto loon | met werk | € 1.936,67 | onbekend | – | – |
 | Bijstand | met werk | € 0,00 | onbekend | – | – |
 | Zorgtoeslag | met werk | € 129,00 | onbekend | – | – |
 
@@ -343,11 +343,11 @@ Ilse, 29, alleenstaand, woont in een kamer zonder huurtoeslag. Ze overweegt een 
 - Medebewoners (geen partner): geen
 - Huurtoeslag: niet aanvragen
 - Vermogen: onder de grens
-- Inkomen 2026 (toetsingsinkomen) zonder werk: € 21.663,00; met werk: € 23.069,00 (doe twee proefberekeningen)
+- Inkomen 2026 (toetsingsinkomen) zonder werk: € 21.663,00; met werk: € 23.976,00 (doe twee proefberekeningen)
 
 Noteer per proefberekening de bedragen per maand voor zorgtoeslag, huurtoeslag, kindgebonden budget en kinderopvangtoeslag, en zet ze met bron en datum in `testgevallen/ilse-boven-sleutelpasgrens.yaml`.
 
-**Netto loon**: zoek het bruto maandloon (€ 1.780,00) op in de witte maandtabel loonheffing 2026 van de Belastingdienst, met loonheffingskorting. De rekenhulp verdeelt het vakantiegeld over 12 maanden; tel daarom 8% vakantiegeld op of vergelijk met een loonstrook.
+**Netto loon**: zoek het bruto maandloon (€ 1.850,00) op in de witte maandtabel loonheffing 2026 van de Belastingdienst, met loonheffingskorting. De rekenhulp verdeelt het vakantiegeld over 12 maanden; tel daarom 8% vakantiegeld op of vergelijk met een loonstrook.
 
 </details>
 

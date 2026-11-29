@@ -253,13 +253,13 @@ describe("na de QA", () => {
     const grens = (r: Resultaat, kop: string) => r.signalen.find((s) => s.kop.startsWith(kop))?.tekst.match(/ongeveer €\s?([\d.]+)/)?.[1];
     const alleen = bereken(basis({ nieuwWerk: w, vrijlatingFase: "start" }));
     const metKostendelers = bereken(basis({ kostendelers: 2, nieuwWerk: w, vrijlatingFase: "start" }));
-    // 130% en 120% van € 1.419,46: € 1.845 en € 1.703. Met kostendelers precies dezelfde grens.
-    expect(grens(alleen, "Sleutelpas")).toBe("1.845");
-    expect(grens(metKostendelers, "Sleutelpas")).toBe("1.845");
-    expect(grens(metKostendelers, "Sport en cultuur")).toBe("1.703");
-    // Paar: 120% van € 2.027,79 = € 2.433 (de gemeente noemt € 2.311,68 zonder vakantiegeld: × 0,95).
+    // 130% en 120% van € 1.419,46 zonder vakantietoeslag (× 0,95): € 1.753 en € 1.618, de bedragen op gemeente.leiden.nl. Met kostendelers precies dezelfde grens.
+    expect(grens(alleen, "Sleutelpas")).toBe("1.753");
+    expect(grens(metKostendelers, "Sleutelpas")).toBe("1.753");
+    expect(grens(metKostendelers, "Sport en cultuur")).toBe("1.618");
+    // Paar: 120% van € 2.027,79 × 0,95 = € 2.312 (de gemeente noemt € 2.311,68).
     const paar = bereken(basis({ leefvorm: "paar", partner: { leeftijd: 35 }, kostendelers: 1, nieuwWerk: w, vrijlatingFase: "start" }));
-    expect(grens(paar, "Sport en cultuur")).toBe("2.433");
+    expect(grens(paar, "Sport en cultuur")).toBe("2.312");
   });
   it("de tabellen van de gemeente volgen uit de normen: 120% en 140% van het sociaal minimum zonder vakantiegeld", () => {
     const zonderVt = (bedrag: string, pct: number) => Math.round(Number(bedrag) * 0.95 * pct * 100) / 100;
@@ -277,9 +277,9 @@ describe("na de QA", () => {
     // Sleutelpas: niet bij verblijf in een instelling (Beleidsregels Sleutelpas 2026, art. 2.2 a).
     expect(alleen.signalen.find((s) => s.kop === "Sleutelpas")?.tekst).toBe("Woont u in een instelling? Dan kunt u de Sleutelpas niet krijgen.");
     // Gemeentepolis (V17): de gemeentepagina noemt voor een alleenstaande in een instelling € 512,36 zonder vakantiegeld,
-    // dus € 539 met vakantiegeld (120% × € 449,44), net als het Volwassenenfonds.
-    expect(alleen.signalen.find((s) => s.kop === "Zorgverzekering")?.tekst).toMatch(/€\s?539/);
-    expect(alleen.signalen.find((s) => s.kop === "Sport en cultuur")?.tekst).toMatch(/€\s?539/);
+    // dus € 512 zonder vakantiegeld (120% × € 449,44 × 0,95), net als het Volwassenenfonds.
+    expect(alleen.signalen.find((s) => s.kop === "Zorgverzekering")?.tekst).toMatch(/€\s?512/);
+    expect(alleen.signalen.find((s) => s.kop === "Sport en cultuur")?.tekst).toMatch(/€\s?512/);
     const paar = bereken(basis({ leefvorm: "paar", partner: { leeftijd: 35 }, wonen: { soort: "instelling" }, nieuwWerk: w, vrijlatingFase: "start" }));
     expect(paar.signalen.some((s) => ["Sport en cultuur", "Zorgverzekering"].includes(s.kop))).toBe(false);
     expect(paar.signalen.find((s) => s.kop === "Sleutelpas")?.tekst).toBe("Woont u in een instelling? Dan kunt u de Sleutelpas niet krijgen.");
@@ -310,8 +310,8 @@ describe("Leiden: collectieve zorgverzekering en kwijtschelding", () => {
     const dakloos = bereken(basis({ wonen: { soort: "geen_woonkosten", dakloos: true, betaaltWoonlasten: false }, nieuwWerk: { brutoMaandloon: 900, urenPerWeek: 16 }, vrijlatingFase: "start" }));
     expect(tekst(dakloos, "Gratis OV-pas")).toBeUndefined();
     expect(tekst(hoog, "Zorgverzekering")!.tekst).toContain("krijgt u de Gemeentepolis");
-    // 120% van € 1.419,46 (sociaal minimum, zelfde tabel als het Volwassenenfonds)
-    expect(tekst(hoog, "Zorgverzekering")!.tekst).toMatch(/€\s1\.703/);
+    // 120% van € 1.419,46 × 0,95 (sociaal minimum zonder vakantietoeslag, zelfde tabel als het Volwassenenfonds)
+    expect(tekst(hoog, "Zorgverzekering")!.tekst).toMatch(/€\s1\.618/);
   });
   it("de kleur van een melding volgt het recht: groen zolang het blijft, oranje als het vervalt, en acties staan bovenaan", () => {
     const laag = bereken(basis({ nieuwWerk: { brutoMaandloon: 900, urenPerWeek: 16 }, vrijlatingFase: "start" }));
@@ -341,18 +341,18 @@ describe("Leiden: meldingen over zorgverzekering, zwemmen en sport", () => {
     expect(melding(r, "Zwemabonnement")?.tekst).toContain("De Vliet");
   });
   it("Volwassenenfonds: tot 120% van de norm een tip, daarboven een waarschuwing", () => {
-    // Norm alleenstaande € 1.419,46; 120% = € 1.703,35.
+    // Norm alleenstaande € 1.419,46 × 0,95; 120% = € 1.618,18.
     const laag = melding(bereken(basis({ nieuwWerk: { brutoMaandloon: 900 } })), "Sport en cultuur");
     expect(laag?.soort).toBe("info");
     expect(laag?.tekst).toMatch(/250 per jaar/);
-    expect(laag?.tekst).toMatch(/1\.703/);
+    expect(laag?.tekst).toMatch(/1\.618/);
     const hoog = melding(bereken(basis({ nieuwWerk: { brutoMaandloon: 3000 } })), "Sport en cultuur");
     expect(hoog?.soort).toBe("waarschuwing");
   });
   it("Volwassenenfonds bij een instelling: de grens volgt de instellingsnorm, zoals de gemeente die noemt", () => {
-    // € 449,44 × 120% = € 539,33 met vakantietoeslag; de gemeente noemt € 512,36 zonder vakantiegeld (× 0,95).
+    // € 449,44 × 0,95 × 120% = € 512,36, het bedrag van de gemeente.
     const r = bereken(basis({ wonen: { soort: "instelling" }, nieuwWerk: { brutoMaandloon: 200 } }));
-    expect(melding(r, "Sport en cultuur")?.tekst).toMatch(/539/);
+    expect(melding(r, "Sport en cultuur")?.tekst).toMatch(/512/);
   });
 });
 

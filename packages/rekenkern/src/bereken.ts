@@ -714,6 +714,7 @@ export function bereken(gegeven: Invoer, regels: RegelSet = standaardRegels): Re
     regime: { id: regime.id, naam: regime.naam, grondslag: regime.grondslag },
     terugbetaalrisico: risico,
     signalen: signalen(invoer, regels, huidig, werk, risico),
+    inkomenLeidseGrenzen: centen(inkomenLeidseGrenzen(invoer, werk)),
     aannames: [
       "De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.",
       "'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.",
@@ -796,7 +797,6 @@ function terugbetaalrisico(huidig: Situatie, werk: Situatie): TerugbetaalRisico[
 }
 
 /** Posten die samen het netto inkomen van het huishouden vormen. */
-const INKOMEN = ["loon", "loon_partner", "ander_inkomen", "bijstand"];
 
 /**
  * Bijstandsnorm voor de Leidse bijzondere bijstand (Beleidsregels 2022, art. 1 onder d): zonder
@@ -829,6 +829,20 @@ function sociaalMinimum(l: Lezer, invoer: Invoer): Bedrag | undefined {
 function bronVan(l: Lezer, id: string): Citaat | undefined {
   const b = l.brontekst(id);
   return b ? naarCitaat(b.citaat, b.bron, b.geldigVan) : undefined;
+}
+
+/**
+ * Het inkomen met werk voor de Leidse regelingen, per maand zonder vakantiegeld. Met bijstand 0: dan telt de norm, en die
+ * ligt onder elke grens. Het loon is gedeeld door 1 plus het vakantiegeld (zoals bij de vergoeding voor de kinderopvang).
+ * Ander inkomen is het netto bedrag per maand dat de gebruiker invulde.
+ */
+function inkomenLeidseGrenzen(invoer: Invoer, werk: Situatie): Bedrag {
+  const bijstand = bedragVan(werk, "bijstand");
+  if (bijstand && bijstand.gt(0)) return NUL;
+  return (bedragVan(werk, "loon") ?? NUL)
+    .div(vgVan(invoer.nieuwWerk).plus(1))
+    .plus((bedragVan(werk, "loon_partner") ?? NUL).div(vgVan(invoer.partner?.werk).plus(1)))
+    .plus(bedragVan(werk, "ander_inkomen") ?? NUL);
 }
 
 function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situatie, risico: TerugbetaalRisico[]): Signaal[] {
@@ -892,22 +906,25 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
   // Elke regeling met een inkomensgrens gebruikt dezelfde zinnen: boven de grens zeker niet meer, eronder "kunt u nog krijgen".
   const regelingZin = (wat: string, boven: boolean, grens: Bedrag) =>
     boven
-      ? `Met dit inkomen krijgt u ${wat} niet meer. De grens is ongeveer ${euro(grens, true)} netto per maand, met vakantiegeld. Dat zit niet in de bedragen hierboven.`
-      : `Met dit inkomen kunt u ${wat} nog krijgen. De grens is ongeveer ${euro(grens, true)} netto per maand, met vakantiegeld.`;
+      ? `Met dit inkomen krijgt u ${wat} niet meer. De grens is ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee. Dat zit niet in de bedragen hierboven.`
+      : `Met dit inkomen kunt u ${wat} nog krijgen. De grens is ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee.`;
   // Welk inkomen telt voor de Leidse regelingen (Sleutelpas, Kindtegoed, Gemeentepolis, zwemabonnement,
   // Sport en cultuur)? Praktijk van de gemeente Leiden, bevestigd door klantmanagers (13 november 2026): de gemeente
   // toetst aan de norm van de klant. Zolang iemand bijstand krijgt, vult die aan tot de norm; ander inkomen gaat er
   // al van af en het vrijgelaten deel van het loon telt niet mee. Het inkomen dat telt is dan dus de norm, en die
   // ligt altijd onder de grens. Zonder bijstand telt het hele netto inkomen.
-  const metBijstand = !!bijstandWerk && bijstandWerk.gt(0);
-  const inkomenWerk = metBijstand ? NUL : INKOMEN.reduce((s, id) => s.plus(bedragVan(werk, id) ?? NUL), NUL);
+  // De tabellen van de gemeente noemen grenzen zonder vakantiegeld. Daarom staan grens en inkomen hier allebei zonder
+  // vakantiegeld (zie inkomenLeidseGrenzen).
+  const vt = l.breuk("pw.vakantietoeslag");
+  const minimum = (): Bedrag | undefined => sociaalMinimum(l, invoer)?.times(D(1).minus(vt));
+  const inkomenWerk = inkomenLeidseGrenzen(invoer, werk);
   probeer(() => {
     const grens = l.breuk("leiden.sleutelpas.inkomensgrens");
     // Beleidsregels Sleutelpas 2026, art. 2.2 a: wie in een instelling verblijft, kan de Sleutelpas niet krijgen.
     // Instelling is hier hetzelfde als in de rest van de rekenhulp: de instellingsnorm van art. 23 Pw.
     if (invoer.wonen.soort === "instelling")
       uit.push({ soort: "waarschuwing", kop: "Sleutelpas", tekst: "Woont u in een instelling? Dan kunt u de Sleutelpas niet krijgen.", bron: CITATEN.sleutelpasWie });
-    const norm = sociaalMinimum(l, invoer);
+    const norm = minimum();
     if (!norm) return;
     const kinderen = invoer.kinderen.filter((k) => k.leeftijd < 18);
     let kindtegoed = NUL;
@@ -944,7 +961,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
 
   // Leiden: Gemeentepolis, de collectieve zorgverzekering (tot 120% van het sociaal minimum, zelfde tabel als het Volwassenenfonds).
   probeer(() => {
-    const norm = sociaalMinimum(l, invoer);
+    const norm = minimum();
     if (!norm) return;
     const grens = norm.times(l.breuk("leiden.gemeentepolis.inkomensgrens"));
     const boven = inkomenWerk.gt(grens);
@@ -958,7 +975,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
 
   // Leiden: vergoeding zwemabonnement (tot 120% van de norm voor de bijzondere bijstand).
   probeer(() => {
-    const grens = normBijzondereBijstand(l, invoer).times(l.breuk("leiden.czm.inkomensgrens"));
+    const grens = normBijzondereBijstand(l, invoer).times(D(1).minus(vt)).times(l.breuk("leiden.czm.inkomensgrens"));
     const boven = inkomenWerk.gt(grens);
     uit.push({
       soort: boven ? "waarschuwing" : "info",
@@ -970,7 +987,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
 
   // Leiden: Volwassenenfonds Sport & Cultuur (tot 120% van het sociaal minimum).
   probeer(() => {
-    const norm = sociaalMinimum(l, invoer);
+    const norm = minimum();
     if (!norm) return;
     const grens = norm.times(l.breuk("leiden.volwassenenfonds.inkomensgrens"));
     const maximum = euro(l.bedrag("leiden.volwassenenfonds.maximum"), true);
@@ -989,7 +1006,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
       // De pas is er voor wie bijstand krijgt, of een inkomen heeft tot 100% van het sociaal minimum (bron: gemeente.leiden.nl).
       const tijden = " De pas geldt op werkdagen van 9.00 tot 16.00 uur en na 18.30 uur, en in het weekend de hele dag.";
       const houdtBijstand = !!bijstandWerk && bijstandWerk.gt(0);
-      const norm = sociaalMinimum(l, invoer);
+      const norm = minimum();
       const grens = norm ? norm.times(l.breuk("leiden.ovpas.inkomensgrens")) : undefined;
       const boven = !houdtBijstand && (!grens || inkomenWerk.gt(grens));
       uit.push({

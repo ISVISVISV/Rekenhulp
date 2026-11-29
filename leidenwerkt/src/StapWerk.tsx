@@ -1,11 +1,11 @@
 /** Stap 3 van Leidenwerkt: uw werk. Het werk dat u overweegt, en het werk dat u nu heeft. */
 import { Lezer, standaardRegels } from "@rekenhulp/rekenkern";
 import { Keuze, Veld } from "@rekenhulp/ui";
-import { heeftOpvang, vandaag, type Fouten, type Formulier } from "./formulier.ts";
+import { heeftOpvang, rekendatum, vrijlatingMaanden, type Fouten, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
 /** De overgangsvraag heeft pas zin als de bijstandsnormen voor vandaag bekend zijn. */
-const normenBekend = () => new Lezer(standaardRegels, vandaag()).bestaat("pw.norm.alleenstaande");
+const normenBekend = () => new Lezer(standaardRegels, rekendatum().datum).bestaat("pw.norm.alleenstaande");
 
 function LoonVelden({
   prefix,
@@ -158,13 +158,13 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
           <Keuze
             naam="werktAl"
             legend="Hoe lang werkt u al naast de bijstand?"
-            hint="In de eerste 6 maanden mag u een deel van uw loon extra houden. Daarna meestal niet meer. Zo weet de rekenhulp welke regel voor u geldt."
+            hint={`In de eerste ${vrijlatingMaanden()} maanden mag u een deel van uw loon extra houden. Daarna meestal niet meer. Zo weet de rekenhulp welke regel voor u geldt.`}
             waarde={f.werktAl}
             onChange={(v) => zet("werktAl", v)}
             fout={fouten.werktAl}
             opties={[
-              ["kort", "Korter dan 6 maanden"],
-              ["lang", "6 maanden of langer"],
+              ["kort", `Korter dan ${vrijlatingMaanden()} maanden`],
+              ["lang", `${vrijlatingMaanden()} maanden of langer`],
             ]}
           />
           {heeftOpvang(f) && (
@@ -197,7 +197,7 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
         ]}
       />
 
-      {f.werktNu && vandaag() >= "2027-01-01" && vandaag() < "2028-01-01" && normenBekend() && (
+      {f.werktNu && rekendatum().datum >= "2027-01-01" && rekendatum().datum < "2028-01-01" && normenBekend() && (
         <Keuze
           naam="overgang"
           legend="Mocht u in december 2026 al een deel van uw loon houden naast de bijstand?"

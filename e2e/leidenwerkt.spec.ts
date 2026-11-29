@@ -693,8 +693,8 @@ test("alimentatie: partneralimentatie na belasting, kinderalimentatie alleen met
   const tabel = page.getByRole("table", { name: /Zo is het bedrag opgebouwd/ });
   // € 300 − 35,75% belasting = € 192,75.
   await expect(tabel.getByRole("row", { name: /Partneralimentatie \(na belasting\)/ })).toContainText("€ 193");
-  // Sleutelpas en Kindtegoed zijn twee aparte meldingen; grenzen met vakantiegeld.
-  await expect(page.locator(".signalen")).toContainText("met vakantiegeld");
+  // Sleutelpas en Kindtegoed zijn twee aparte meldingen; grenzen zonder vakantiegeld, zoals in de tabellen van de gemeente.
+  await expect(page.locator(".signalen")).toContainText("Vakantiegeld telt niet mee");
 });
 
 test("partner werkt korter dan 6 maanden: ook voor het loon van de partner een vrijlating", async ({ page }) => {
