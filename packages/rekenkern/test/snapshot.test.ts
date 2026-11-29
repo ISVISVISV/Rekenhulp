@@ -1,6 +1,6 @@
 /**
  * Snapshots van de uitkomsten voor 2026. Verandert een snapshot, dan moet
- * de wijziging verklaard zijn in docs/CONTROLE.md, hoofdstuk 8 (met de reden).
+ * de wijziging verklaard zijn in de pull request, met de reden (docs/CONTROLE.md, hoofdstuk 8).
  * Bijwerken: npx vitest run -u, daarna het verschil nalopen.
  */
 import { describe, expect, it } from "vitest";

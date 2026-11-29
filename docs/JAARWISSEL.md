@@ -60,7 +60,7 @@ Lees bij elke nieuwe publicatie of er ook een voorwaarde, uitzondering of rekenv
 
 1. `npm test`. Een sprong van meer dan 10% heeft een `notitie` nodig, anders weigert de test het.
 2. `npm run docs`. Dit maakt PROEFPERSONEN.md en de statustabel in RECHT.md opnieuw.
-3. Veranderen snapshots? Verklaar elke wijziging in [CONTROLE.md](CONTROLE.md), hoofdstuk 8.
+3. Veranderen snapshots? Verklaar elke wijziging in de pull request ([CONTROLE.md](CONTROLE.md), hoofdstuk 8).
 4. `npm run audit` en `npm run audit:leidengeldwijzer`. De uitvoer van het oude jaar mag **niet** veranderen: die audits rekenen met een vaste datum in dat jaar. Verandert er toch iets, dan heeft u een bestand van het oude jaar geraakt.
 5. `npm run typecheck` en `npm run test:e2e`.
 
