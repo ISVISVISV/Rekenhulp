@@ -17,7 +17,7 @@ const l = () => new Lezer(standaardRegels, "2026-09-01");
 const inkomen = fc.integer({ min: 0, max: 80_000 });
 
 describe("zorgtoeslag", () => {
-  it("daalt nooit als het inkomen stijgt, en per euro meer inkomen met hoogstens 13,73 cent", () => {
+  it("stijgt nooit als het inkomen stijgt, en daalt per euro meer inkomen met hoogstens 13,73 cent", () => {
     fc.assert(
       fc.property(inkomen, fc.integer({ min: 1, max: 5000 }), fc.boolean(), (x, dx, partner) => {
         const a = zorgtoeslag(l(), D(x), partner);
@@ -35,7 +35,7 @@ describe("zorgtoeslag", () => {
 });
 
 describe("huurtoeslag", () => {
-  it("daalt nooit als het inkomen stijgt", () => {
+  it("stijgt nooit als het inkomen stijgt", () => {
     fc.assert(
       fc.property(inkomen, fc.integer({ min: 1, max: 5000 }), fc.integer({ min: 150, max: 1200 }), fc.integer({ min: 1, max: 5 }), (x, dx, huur, pers) => {
         return huurtoeslag(l(), D(huur), D(x + dx), pers).perMaand.lte(huurtoeslag(l(), D(huur), D(x), pers).perMaand);
@@ -43,7 +43,7 @@ describe("huurtoeslag", () => {
       { numRuns: 300 },
     );
   });
-  it("stijgt nooit minder als de huur stijgt, en niet boven de maximale huurgrens", () => {
+  it("daalt nooit als de huur stijgt, en stijgt hoogstens met de huurstijging", () => {
     fc.assert(
       fc.property(inkomen, fc.integer({ min: 150, max: 1200 }), fc.integer({ min: 1, max: 300 }), fc.integer({ min: 1, max: 5 }), (x, huur, dh, pers) => {
         const a = huurtoeslag(l(), D(huur), D(x), pers).perMaand;
@@ -64,7 +64,7 @@ describe("huurtoeslag", () => {
 });
 
 describe("kindgebonden budget en kinderopvangtoeslag", () => {
-  it("kindgebonden budget daalt nooit als het inkomen stijgt", () => {
+  it("kindgebonden budget stijgt nooit als het inkomen stijgt", () => {
     fc.assert(
       fc.property(inkomen, fc.integer({ min: 1, max: 5000 }), fc.boolean(), (x, dx, partner) => {
         const kinderen = [{ leeftijd: 5 }, { leeftijd: 13 }];
@@ -73,7 +73,7 @@ describe("kindgebonden budget en kinderopvangtoeslag", () => {
       { numRuns: 200 },
     );
   });
-  it("kinderopvangtoeslag daalt nooit als het inkomen stijgt", () => {
+  it("kinderopvangtoeslag stijgt nooit als het inkomen stijgt", () => {
     const kinderen = [{ leeftijd: 2, opvang: { soort: "dagopvang" as const, urenPerMaand: 100, uurprijs: 10 } }];
     fc.assert(
       fc.property(fc.integer({ min: 0, max: 300_000 }), fc.integer({ min: 1, max: 10_000 }), (x, dx) =>

@@ -22,7 +22,7 @@ import { parse } from "yaml";
 import { PERSONEN, REKENDATUM, formulier, kind, type Persoon, type Verwachting } from "../audit/personen.ts";
 import { willekeurigePersonen } from "../audit/willekeurig.ts";
 import type { Formulier } from "../leidenwerkt/src/formulier.ts";
-import { bereken, type Invoer } from "../packages/rekenkern/src/index.ts";
+import { Lezer, bereken, standaardRegels, type Invoer } from "../packages/rekenkern/src/index.ts";
 
 const wortel = join(dirname(fileURLToPath(import.meta.url)), "..");
 // `npm run audit -- --willekeurig 200 --zaad 7`: willekeurige personen in plaats van de vaste.
@@ -211,7 +211,7 @@ async function main() {
       const maand =
         Number(m[1].replace(/\./g, "")) *
         (m[2] === "week" ? 52 / 12 : m[2] === "4 weken" ? 13 / 12 : 1) *
-        1.08;
+        (1 + Number(new Lezer(standaardRegels, rekendatum).breuk("wml.vakantiebijslag")));
       controle(
         "Netto loon in de zin past bij de tabel",
         persoon,

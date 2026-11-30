@@ -784,7 +784,10 @@ details.uitleg summary {
 }
 
 @media print {
-  :root {
+  /* Ook vanuit de donkere modus: die zet de kleuren met een zwaardere selector (zie boven). */
+  :root,
+  :root[data-thema="donker"],
+  :root:not([data-thema="licht"]) {
     font-size: 9pt;
     color-scheme: light;
     --papier: #fff;
@@ -793,6 +796,11 @@ details.uitleg summary {
     --inkt: #000;
     --inkt-zacht: #3a3a3a;
     --lijn: #bbb;
+    --leiden-tekst: #a50f1a;
+    --positief: #1f6b45;
+    --positief-zacht: #e0eee5;
+    --let-op: #8a4b00;
+    --let-op-zacht: #f8ead2;
   }
 
   body {

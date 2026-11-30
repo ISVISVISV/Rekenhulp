@@ -68,7 +68,8 @@ wetten:
 publicaties:
   - naam: Bijstandsnormen en bedragen Participatiewet (per 1 januari en 1 juli)
     query: 'w.publicatienaam==Staatscourant and dt.title all "gewijzigde bedragen"'
-    raakt: [pw.]
+    # De halfjaarlijkse mededelingen gaan ook over AOW, kinderbijslag, Toeslagenwet en minimumloon.
+    raakt: [pw., aow., akw., tw., wml.]
   - naam: Regeling huurtoeslaggrenzen
     query: 'w.publicatienaam==Staatscourant and dt.title any "huurtoeslaggrenzen"'
     raakt: [ht.]
@@ -91,7 +92,7 @@ publicaties:
 lokaal:
   - gemeente: Leiden
     naam: Leidse regelingen (bijstand, inkomenstoeslag, Sleutelpas, kwijtschelding)
-    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie
+    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie studietoeslag armoede kinderopvang schuldhulpverlening vermogen
     raakt: [leiden.]
 
 # Waarschuwing ruim vóór het einde van een geldigheidsperiode zonder opvolger.
