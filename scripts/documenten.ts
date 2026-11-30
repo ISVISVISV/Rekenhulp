@@ -137,6 +137,7 @@ const ONDERWERPEN: [string, string][] = [
   ["pw.bijverdien", "Bijverdienregeling (art. 34a)"],
   ["pw.overgang", "Overgangsrecht 2027"],
   ["pw.vakantietoeslag", "Vakantietoeslag bijstand"],
+  ["pw.wga", "Aftrek WGA-premie bij verrekenen (2027)"],
   ["pw.niet_rechthebbende", "Niet-rechthebbende partner"],
   ["pw.vermogen", "Vermogen bijstand"],
   ["pw.studietoeslag", "Studietoeslag"],

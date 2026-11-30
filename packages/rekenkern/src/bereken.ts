@@ -402,13 +402,48 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         );
       }
       v1.aannames.forEach(aanname);
-      const bijstand = aanvulling(norm, inkomen, vrij);
+      // Vanaf 2027: uniform verrekenen (Regeling Participatiewet, IOAW en IOAZ, art. 7a tot en met 7e; Stcrt. 2025, 33979).
+      // - Art. 7b: een vaste aftrek voor de WGA-premie, gemiddeld percentage × 3 × 50% van het belastbare loon.
+      // - Art. 7e: het vakantiegeld over het loon gaat alleen af van de vakantietoeslag over de norm. Is het meer, dan wordt
+      //   het verschil niet verrekend (lid 7). In formule: bijstand = maanddeel + max(0, vakantietoeslag − vakantiegeld),
+      //   en alleen als er een maanddeel is. Is het vakantiegeld niet meer, dan is dat hetzelfde als norm − inkomen.
+      const uniform = regimeOp(l.datum).id === "pw34a" && !(eigen.isZero() && partner.isZero());
+      let teVerrekenen = inkomen;
+      let extra = NUL;
+      if (uniform) {
+        const wgaPct = l.breuk("pw.wga.gemiddeld_percentage").times(3).times("0.5");
+        const belastbaar = (kern.loon && !eigen.isZero() ? kern.loon.belastbaarJaar : NUL).plus(kern.loonPartner && !partner.isZero() ? kern.loonPartner.belastbaarJaar : NUL);
+        const wga = belastbaar.div(12).times(wgaPct);
+        if (wga.gt(0)) {
+          stap(`Vaste aftrek voor de WGA-premie: ${wgaPct.times(100).toString().replace(".", ",")}% van ${partner.isZero() ? "uw" : "het"} loon. Zo rekent de gemeente vanaf 2027`, wga.neg());
+          teVerrekenen = teVerrekenen.minus(wga);
+        }
+        // Het netto vakantiegeld in het gemiddelde netto loon, naar verhouding van het bruto vakantiegeld.
+        const vgDeel = (netto: Bedrag, w: Werk | undefined) => {
+          const metVg = brutoJaarloon(w);
+          return netto.isZero() || metVg.isZero() ? NUL : netto.times(metVg.minus(brutoJaarExcl(w))).div(metVg);
+        };
+        const vakantiegeld = vgDeel(eigen, werk).plus(vgDeel(partner, partnerWerk));
+        const vakantietoeslag = norm.times(l.breuk("pw.vakantietoeslag"));
+        const maanddeel = aanvulling(norm.minus(vakantietoeslag), teVerrekenen.minus(vakantiegeld), vrij);
+        if (maanddeel.gt(0) && vakantiegeld.gt(vakantietoeslag)) {
+          extra = vakantiegeld.minus(vakantietoeslag);
+          stap("Uw vakantiegeld is hoger dan het vakantiegeld in de bijstand. Het verschil gaat niet van uw bijstand af", extra);
+          aanname(
+            "De gemeente rekent het netto vakantiegeld uit met aparte tabellen. De rekenhulp neemt het deel van het netto loon dat bij het vakantiegeld hoort.",
+          );
+        }
+      }
+      // Met het verschil erbij: alleen als er een maanddeel overblijft. Dan is de bijstand norm − inkomen + verschil.
+      const verrekend = norm.minus(teVerrekenen.minus(vrij));
+      const bijstand = extra.gt(0) ? verrekend.plus(extra) : max(NUL, verrekend);
       if (!inkomen.isZero()) {
         const formule = vrij.isZero()
-          ? `${euro(norm)} − ${euro(inkomen)}`
-          : `${euro(norm)} − (${euro(inkomen)} − ${euro(vrij)})`;
+          ? `${euro(norm)} − ${euro(teVerrekenen)}`
+          : `${euro(norm)} − (${euro(teVerrekenen)} − ${euro(vrij)})`;
+        const plus = extra.gt(0) ? ` + ${euro(extra)}` : "";
         // De formule bevat de uitkomst al; geen apart bedrag ernaast.
-        stap(bijstand.isZero() ? `Bijstand: ${formule} is minder dan nul, dus geen bijstand` : `Bijstand: ${formule} = ${euro(bijstand)}`);
+        stap(bijstand.isZero() ? `Bijstand: ${formule} is minder dan nul, dus geen bijstand` : `Bijstand: ${formule}${plus} = ${euro(bijstand)}`);
       }
       kern.bijstandMaand = bijstand;
       aanname("De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.");

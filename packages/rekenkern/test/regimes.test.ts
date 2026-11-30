@@ -120,13 +120,33 @@ describe("overgangsrecht art. 78ff Pw", () => {
 });
 
 describe("hele berekening in 2027 met testnormen", () => {
-  it("bijstand = norm − (netto − 15%)", () => {
+  it("bijstand = norm − (netto − WGA-aftrek − 15%), plus het vakantiegeld boven de vakantietoeslag (art. 7b en 7e Regeling)", () => {
     const r = bereken(basis(), met2027);
     expect(r.regime.id).toBe("pw34a");
     const netto = D(r.werk.posten.find((p) => p.id === "loon")!.perMaand!);
     const bijstand = r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!;
-    const verwacht = D("1450.00").minus(netto.minus(netto.times("0.15")));
+    // WGA: 1,07% × 3 × 50% = 1,605% van het belastbare loon (€ 1.000 × 12 × 1,08 per jaar, per maand).
+    const wga = D(1000).times("1.08").times("0.01605");
+    // Netto vakantiegeld: 8/108 van het netto loon. Vakantietoeslag in de norm: 5% van € 1.450.
+    const vakantiegeld = netto.times(8).div(108);
+    const extra = vakantiegeld.minus(D(1450).times("0.05"));
+    expect(extra.gt(0)).toBe(true);
+    const verwacht = D("1450.00").minus(netto.minus(wga).minus(netto.times("0.15"))).plus(extra);
     expect(D(bijstand).minus(verwacht).abs().lte("0.01")).toBe(true);
+  });
+  it("2026: zonder WGA-aftrek en zonder de regel voor het vakantiegeld", () => {
+    const r = bereken(basis({ datum: "2026-11-10" }));
+    const tekst = r.werk.posten.find((p) => p.id === "bijstand")!.stappen.map((s) => s.tekst).join(" ");
+    expect(tekst).not.toContain("WGA");
+    expect(tekst).not.toContain("vakantiegeld is hoger");
+  });
+  it("vakantiegeld al in het uurloon (all-in): geen verschil te verrekenen", () => {
+    const r = bereken(basis({ nieuwWerk: { brutoMaandloon: 1000, vakantiegeld: 0 } }), met2027);
+    expect(r.werk.posten.find((p) => p.id === "bijstand")!.stappen.map((s) => s.tekst).join(" ")).not.toContain("vakantiegeld is hoger");
+  });
+  it("zonder bijstand over: het vakantiegeld geeft geen bijstand", () => {
+    const r = bereken(basis({ nieuwWerk: { brutoMaandloon: 2500 } }), met2027);
+    expect(r.werk.posten.find((p) => p.id === "bijstand")!.perMaand ?? "0.00").toMatch(/^(0\.00)?$/);
   });
   it("de partner krijgt ook 15% (art. 34a lid 1: per persoon), zolang het huishouden onder de norm blijft", () => {
     const stel = (werktKort: boolean) =>
