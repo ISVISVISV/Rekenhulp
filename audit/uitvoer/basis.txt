@@ -116,9 +116,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.370,83
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -154,8 +154,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -196,8 +196,8 @@ Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 450,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -352,9 +352,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.370,83
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -388,8 +388,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -430,8 +430,8 @@ Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 450,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -589,9 +589,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.103,35
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -627,8 +627,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -671,8 +671,8 @@ Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 425,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -827,9 +827,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.103,35
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -863,8 +863,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -905,8 +905,8 @@ Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 450,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -1063,9 +1063,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.638,32
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -1101,8 +1101,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -1143,8 +1143,8 @@ Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 450,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -1306,9 +1306,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 1.638,32
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -1338,8 +1338,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -1376,8 +1376,8 @@ Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 450,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -1531,9 +1531,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 2.146,37
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
@@ -1565,8 +1565,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 129,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -1605,8 +1605,8 @@ Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 370,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))

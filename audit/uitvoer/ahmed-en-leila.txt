@@ -126,9 +126,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 2.195,94
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Netto loon partner
 Nu
@@ -142,9 +142,9 @@ Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 453,60
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Bijstand
 Nu
 Norm voor gehuwden of samenwonenden
@@ -188,8 +188,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 206,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -238,8 +238,8 @@ Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 467,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -268,8 +268,8 @@ Kindgebonden budget per maand. Afgerond naar beneden op hele euro's, zoals Diens
 € 215,00
 Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
@@ -452,9 +452,9 @@ U betaalt per maand aan belasting en premies
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 2.195,94
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Netto loon partner
 Nu
@@ -468,9 +468,9 @@ Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 453,60
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Bijstand
 Nu
 Norm voor gehuwden of samenwonenden
@@ -508,8 +508,8 @@ Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar he
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 206,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -556,8 +556,8 @@ Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 467,00
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -586,8 +586,8 @@ Kindgebonden budget per maand. Afgerond naar beneden op hele euro's, zoals Diens
 € 215,00
 Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
-Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
-Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen)
+Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
+Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
