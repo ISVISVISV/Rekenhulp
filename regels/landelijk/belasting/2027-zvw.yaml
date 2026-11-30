@@ -1,0 +1,24 @@
+gebied: Bijdrage Zvw 2027
+geldig_van: 2027-01-01
+geldig_tot: 2027-12-31
+parameters:
+  - id: zvw.ingehouden_bijdrage
+    omschrijving: Inkomensafhankelijke bijdrage Zvw die de uitkeringsinstantie inhoudt, ook op AOW en pensioen
+    eenheid: breuk
+    waarde: { soort: percentage, breuk: "0.0502" }
+    status: geverifieerd
+    bron: &zvw
+      titel: Regeling van de Minister van VWS van 5 november 2026, Stcrt. 2026, 39593
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-39593.html
+      geraadpleegd_op: 2026-11-30
+    citaat: &zvwc
+      kop: "Stcrt. 2026, 39593, artikel I"
+      tekst: "In artikel 5.2 wordt ‘2026’ vervangen door ‘2027’ en wordt ‘€ 79.409’ vervangen door ‘€ 82.543’. […] In het tweede en vijfde lid wordt ‘4,85’ telkens vervangen door ‘5,02’."
+      versie: "in werking met ingang van 1 januari 2027"
+  - id: zvw.maximum_bijdrage_inkomen
+    omschrijving: Maximumbijdrage-inkomen Zvw per jaar
+    eenheid: euro_per_jaar
+    waarde: { soort: bedrag, bedrag: "82543" }
+    status: geverifieerd
+    bron: *zvw
+    citaat: *zvwc
