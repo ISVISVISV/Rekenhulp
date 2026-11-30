@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { ruweParameters, type RuweParameter } from "../packages/rekenkern/src/index.ts";
 import { CITATEN } from "../packages/rekenkern/src/citaten.ts";
+import { URL as LINKS } from "../packages/rekenkern/src/regelingen/basis.ts";
 import { controleerBronnen, linksInBroncode, type Bronvermelding } from "./bronnen.ts";
 
 export interface Melding {
@@ -45,6 +46,8 @@ export function alleBronnen(params: RuweParameter[], datum: string, broncode: Br
     if (p.citaat?.tekst && (p.citaat.url ?? p.bron?.url)) uit.push({ url: (p.citaat.url ?? p.bron!.url)!, waar: `regeldata ${p.id}`, tekst: p.citaat.tekst, kop: p.citaat.kop });
   }
   for (const [naam, c] of Object.entries(CITATEN)) uit.push({ url: c.url, waar: `citaten.ts ${naam}`, tekst: c.tekst, kop: c.titel });
+  // De links naar de gemeente staan samengesteld in basis.ts (`${LEIDEN}/...`); linksInBroncode slaat die over.
+  for (const [naam, url] of Object.entries(LINKS)) uit.push({ url, waar: `basis.ts URL.${naam}` });
   return [...uit, ...broncode];
 }
 
@@ -106,7 +109,7 @@ const CVDR = "https://zoekservice.overheid.nl/sru/Search?operation=searchRetriev
 const REPO = "https://repository.overheid.nl/sru?";
 
 async function haal(url: string): Promise<string> {
-  const r = await fetch(url, { headers: { "User-Agent": "Leidenwerkt-bewaking (github.com/ISVISVISV/Rekenhulp)" } });
+  const r = await fetch(url, { headers: { "User-Agent": "Leidenwerkt-bewaking (github.com/ISVISVISV/Rekenhulp)" }, signal: AbortSignal.timeout(30_000) });
   if (!r.ok) throw new Error(`${r.status} bij ${url}`);
   return r.text();
 }
@@ -180,10 +183,10 @@ export function aflopendeRegels(params: RuweParameter[], datum: string, dagen: n
   }));
 }
 
-/** Begin juni en begin december: alle parameters die ontbrekend of onbevestigd zijn. */
+/** In juni en december: alle parameters die ontbrekend of onbevestigd zijn. De sleutel per maand voorkomt dubbele issues. */
 export function halfjaarlijks(params: RuweParameter[], datum: string, maanden: number[]): Melding[] {
   const maand = Number(datum.slice(5, 7));
-  if (!maanden.includes(maand) || Number(datum.slice(8, 10)) > 7) return [];
+  if (!maanden.includes(maand)) return [];
   const open = params.filter((p) => p.status !== "geverifieerd" && (!p.geldig_tot || p.geldig_tot >= datum));
   return [
     {

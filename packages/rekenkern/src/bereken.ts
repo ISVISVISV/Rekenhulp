@@ -909,7 +909,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
     });
   }
 
-  // Leiden: Sleutelpas en Kindtegoed (tot 130% van het sociaal minimum; Kindtegoed tot 140%).
+  // Leiden: Sleutelpas en Kindtegoed (allebei tot 130% van het sociaal minimum).
   // Elke regeling met een inkomensgrens gebruikt dezelfde zinnen: boven de grens zeker niet meer, eronder "kunt u nog krijgen".
   const regelingZin = (wat: string, boven: boolean, grens: Bedrag) =>
     boven

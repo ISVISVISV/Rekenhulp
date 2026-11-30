@@ -20,7 +20,6 @@ Niet doen (besloten op 23 november 2026): een koppeling tussen Leidengeldwijzer 
 ## Regeldata
 
 - [ ] Bijstandsnormen, belasting en toeslagen 2027 invoeren zodra ze gepubliceerd zijn (de bewaking opent hiervoor issues, verwacht begin december 2026).
-- [ ] Kinderopvangtoeslag 2027 verwerken (Stb. 2026, 308). Wacht op de andere bedragen van 2027 (besluit van Ian, 23 november 2026).
 
 ## Rekenhulp
 

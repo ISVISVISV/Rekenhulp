@@ -18,7 +18,7 @@ parameters:
     status: ontbrekend
     notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
   - id: kgb.alleenstaande_ouderkop
-    omschrijving: Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind)
+    omschrijving: Extra bedrag voor een ouder zonder toeslagpartner
     eenheid: euro_per_jaar
     status: ontbrekend
     notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.

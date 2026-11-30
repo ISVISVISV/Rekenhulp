@@ -2,7 +2,7 @@
  * Gedeelde delen voor alle regelingen: bronnen, de normen, het vermogen en het bruto inkomen voor de toeslagen.
  */
 import { naarCitaat, type Citaat } from "../citaten.ts";
-import { D, NUL, euro, max, type Bedrag } from "../geld.ts";
+import { D, NUL, euro, max, min, type Bedrag } from "../geld.ts";
 import { Lezer, OntbrekendeParameter, type RegelSet } from "../regels.ts";
 import { brutoJaarMetAow, brutoMaandUitNetto, brutoUitNetto, brutoUitNettoMetAow } from "../modules/belasting.ts";
 import type { CheckInvoer, CheckPersoon, Inkomenssoort, Kans, Uitslag, Vermogen, Woonsoort } from "./types.ts";
@@ -122,8 +122,8 @@ export function telbaarVermogen(l: Lezer, v: Vermogen, voor: "bijstand" | "toesl
   }
   const basis = bezit.minus(v.schulden);
   const voertuigen = v.voertuigen.reduce((s, x) => s.plus(x), NUL);
-  const hoogste = v.voertuigen.reduce((m, x) => Math.max(m, x), 0);
-  const vrij = D(Math.min(hoogste, l.bedrag("leiden.vermogen.voertuig_vrij").toNumber()));
+  const hoogste = v.voertuigen.reduce((m, x) => max(m, D(x)), NUL);
+  const vrij = min(hoogste, l.bedrag("leiden.vermogen.voertuig_vrij"));
   return basis.plus(v.spullen).plus(voertuigen).minus(vrij);
 }
 

@@ -51,10 +51,10 @@ describe("controles zonder externe bron", () => {
     expect(m[0].tekst).not.toContain("`b`");
     expect(aflopendeRegels(params, "2026-10-01", 45)).toHaveLength(0);
   });
-  it("halfjaarlijkse lijst alleen in de eerste week van juni en december", () => {
+  it("halfjaarlijkse lijst de hele maand juni en december, één sleutel per maand", () => {
     const params = [p("x", "2026-01-01", null, "onbevestigd")];
     expect(halfjaarlijks(params, "2026-12-03", [6, 12])[0].sleutel).toBe("halfjaar:2026-12");
-    expect(halfjaarlijks(params, "2026-12-10", [6, 12])).toHaveLength(0);
+    expect(halfjaarlijks(params, "2026-12-24", [6, 12])[0].sleutel).toBe("halfjaar:2026-12");
     expect(halfjaarlijks(params, "2026-11-03", [6, 12])).toHaveLength(0);
   });
 });

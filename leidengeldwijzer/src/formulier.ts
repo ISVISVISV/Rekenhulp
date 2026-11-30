@@ -170,7 +170,13 @@ export const bedragSoorten = (v: InkomenVelden, aow = true): Bedragsoort[] =>
   v.soorten.filter((s): s is Bedragsoort => s !== "geen" && (aow || !ALLEEN_AOW.includes(s)));
 const studeert = (f: Formulier) => vraagInkomen(f) && f.inkomen.soorten.includes("studiefinanciering");
 /** Alleen voor de individuele inkomenstoeslag: vanaf 23 jaar, en de aanvrager en de partner hebben nog niet de AOW-leeftijd. */
-export const vraagLangLaag = (f: Formulier) => (leeftijd(f.geboren) ?? 0) >= 23 && !metAow(f) && !studeert(f);
+export const vraagLangLaag = (f: Formulier) =>
+  (leeftijd(f.geboren) ?? 0) >= 23 &&
+  !metAow(f) &&
+  !studeert(f) &&
+  // Een partner jonger dan 23 of met studiefinanciering: dan is het altijd "waarschijnlijk niet" (iit in gemeente.ts).
+  !(metPartner(f) && (leeftijd(f.partnerGeboren) ?? 0) < 23) &&
+  !vraagStudiePartner(f);
 export const vraagStudie = studeert;
 /** Studietoeslag is een recht van de student zelf (art. 36b Pw): ook voor een partner met studiefinanciering. */
 export const vraagStudiePartner = (f: Formulier) => vraagInkomen(f) && f.partner === "ja" && f.partnerInkomen.soorten.includes("studiefinanciering");

@@ -136,16 +136,29 @@ const ONDERWERPEN: [string, string][] = [
   ["pw.premie", "Premie (art. 31 lid 2 j)"],
   ["pw.bijverdien", "Bijverdienregeling (art. 34a)"],
   ["pw.overgang", "Overgangsrecht 2027"],
+  ["pw.vakantietoeslag", "Vakantietoeslag bijstand"],
+  ["pw.niet_rechthebbende", "Niet-rechthebbende partner"],
+  ["pw.vermogen", "Vermogen bijstand"],
+  ["pw.studietoeslag", "Studietoeslag"],
   ["ib.", "Loonheffing en kortingen"],
   ["zt.", "Zorgtoeslag"],
   ["ht.", "Huurtoeslag"],
   ["kgb.", "Kindgebonden budget"],
   ["akw.", "Kinderbijslag"],
   ["kot.", "Kinderopvangtoeslag"],
+  ["aow.", "AOW"],
+  ["tw.", "Toeslagenwet"],
+  ["wml.", "Minimumloon"],
+  ["wsf.", "Studiefinanciering"],
+  ["zvw.", "Zorgverzekeringswet"],
+  ["toeslagen.", "Toeslagen: vermogen"],
   ["leiden.", "Leidse regelingen"],
 ];
 
 function statustabel(params: RuweParameter[]): string {
+  // Elke parameter hoort in de tabel: een nieuwe groep zonder onderwerp is een fout.
+  const zonder = params.filter((p) => !ONDERWERPEN.some(([prefix]) => p.id.startsWith(prefix))).map((p) => p.id);
+  if (zonder.length) throw new Error(`Geen onderwerp in de statustabel (scripts/documenten.ts): ${[...new Set(zonder)].join(", ")}`);
   const jaren = [...new Set(params.map((p) => p.geldig_van.slice(0, 4)))].sort();
   const regels = ["| Onderwerp | " + jaren.join(" | ") + " |", "| --- | " + jaren.map(() => "---").join(" | ") + " |"];
   for (const [prefix, naam] of ONDERWERPEN) {

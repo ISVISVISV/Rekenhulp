@@ -34,12 +34,22 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
+| Vakantietoeslag bijstand | geverifieerd | onbevestigd |
+| Niet-rechthebbende partner | geverifieerd | – |
+| Vermogen bijstand | geverifieerd | ontbrekend |
+| Studietoeslag | geverifieerd | ontbrekend |
 | Loonheffing en kortingen | geverifieerd | – |
 | Zorgtoeslag | geverifieerd | 3 geverifieerd, 4 ontbrekend |
 | Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
 | Kindgebonden budget | geverifieerd | 2 geverifieerd, 7 ontbrekend |
 | Kinderbijslag | geverifieerd | – |
 | Kinderopvangtoeslag | geverifieerd | geverifieerd |
+| AOW | geverifieerd | – |
+| Toeslagenwet | geverifieerd | – |
+| Minimumloon | geverifieerd | – |
+| Studiefinanciering | geverifieerd | ontbrekend |
+| Zorgverzekeringswet | geverifieerd | – |
+| Toeslagen: vermogen | geverifieerd | – |
 | Leidse regelingen | geverifieerd | – |
 
 <!-- statustabel:eind -->
@@ -454,7 +464,7 @@ Antwoorden van de gemeente Leiden (Ian, na overleg met collega's). Er is geen we
 2. **Sleutelpas met een schuldregeling (art. 2.3):** de tekst is "a. inkomen tot 130% …, en; b. toegelaten tot de Wsnp. c. schuldregeling (MSNP)". Leidengeldwijzer leest a, b en c als drie losse mogelijkheden. Wie een schuldregeling bij de Stadsbank Leiden heeft of in de Wsnp zit, krijgt de Sleutelpas dan ook met een inkomen boven 130%. Leidengeldwijzer vraagt niet naar een schuldregeling. Bij een inkomen boven de grens staat nu: "Heeft u een schuldregeling? Dan kunt u de Sleutelpas misschien toch krijgen." Vraag: klopt deze lezing in de praktijk? Zo niet, dan past Leidengeldwijzer de uitkomst aan.
 3. **Jongeren van 18, 19 en 20 jaar:** de gemeente noemt alleen bij 120% een bedrag voor een alleenstaande van 18 tot 21 jaar (€ 399,48, de jongerennorm van art. 20 Pw). Leidengeldwijzer gebruikt dezelfde norm ook voor de Sleutelpas (130%) en de OV-pas (100%). Vraag: rekent de gemeente zo? En welke norm geldt voor jongeren zonder steun van hun ouders (de pagina van de Gemeentepolis noemt € 1.057,08)?
 4. **Kindtegoed bij co-ouderschap:** de regel zegt "voor wie kinderbijslag wordt ontvangen" (art. 1.1 d). Er staat niet door wie. Bij co-ouderschap krijgt vaak één ouder de kinderbijslag. Leidengeldwijzer vraagt: "Krijgt u kinderbijslag?" Wie Nee kiest, ziet bij het Kindtegoed "waarschijnlijk niet". Vraag: kan de ouder zonder kinderbijslag het Kindtegoed krijgen, als het kind ook bij die ouder woont?
-5. **Kostendelersnorm bij de grenzen van 120%, 130% en 140%:** de bijstand en de inkomenstoeslag gaan uit van de "toepasselijke bijstandsnorm". Daar hoort de kostendelersnorm bij (art. 22a Pw). Leidengeldwijzer gebruikt die. De tabellen van de gemeente voor de Sleutelpas, het Volwassenenfonds, de Gemeentepolis en de OV-pas noemen alleen alleenstaanden en stellen. Leidengeldwijzer gebruikt daar dus de norm van het huishouden. Vraag: rekent de gemeente bij deze regelingen met de kostendelersnorm, als er meer volwassenen in huis wonen?
+5. **Kostendelersnorm bij de grenzen van 120% en 130%:** de bijstand en de inkomenstoeslag gaan uit van de "toepasselijke bijstandsnorm". Daar hoort de kostendelersnorm bij (art. 22a Pw). Leidengeldwijzer gebruikt die. De tabellen van de gemeente voor de Sleutelpas, het Volwassenenfonds, de Gemeentepolis en de OV-pas noemen alleen alleenstaanden en stellen. Leidengeldwijzer gebruikt daar dus de norm van het huishouden. Vraag: rekent de gemeente bij deze regelingen met de kostendelersnorm, als er meer volwassenen in huis wonen?
 
 ## Deel 3. Leidengeldwijzer: welke vragen, en waarom
 
@@ -535,7 +545,7 @@ Vragen die beantwoord en ingebouwd zijn, met de bron. De status van elk bedrag s
 - **Art. 34a vanaf 2027**: 15% zonder maximumbedrag en zonder inkomensgrens; geldt ook onder de 27. Overgangsrecht art. 78ff lid 2 en 3 gebouwd.
 - **Individuele inkomenstoeslag**: actuele bedragen op leiden.nl (€ 462 / € 577 / € 635). Ze bevestigen artikel 4 van de verordening van 2020; de afwijkende toelichting is niet bepalend.
 - **Garantieknop**: termijn en voorwaarden uit de Beleidsregels inkomensvoorzieningen Leiden 2026 (hoofdstuk 3).
-- **Vrijlating over het loon van de partner** (was V15): de vrijlating van art. 31 lid 2 onder n geldt "voor zover hij algemene bijstand ontvangt"; gehuwden ontvangen ieder de helft (art. 45 lid 4), dus de vrijlating geldt per partner. Leiden heeft hierover geen eigen beleidsregel; andere gemeenten schrijven in hun beleidsregels letterlijk dat het recht "bij gehuwden voor ieder van de partners afzonderlijk" bestaat. De app vraagt hoe lang de partner al werkt en rekent bij korter dan 6 maanden 25% vrijlating, in beide kolommen en alleen in de eerste periode (aanname: de 6 maanden van de partner lopen tegelijk). Alleen in de regels tot en met 2026. Bevestigd door de memorie van toelichting bij de wet Breed offensief ([Kamerstuk 35394, nr. 3](https://zoek.officielebekendmakingen.nl/kst-35394-3.html)): "net als bij de overige reeds bestaande vrijlatingsregels, dat wanneer beide partners onder de doelgroep vallen iedere partner afzonderlijk recht heeft op de inkomstenvrijlating", en door klantmanagers in Leiden (13 november 2026).
+- **Vrijlating over het loon van de partner** (eerder een open vraag): de vrijlating van art. 31 lid 2 onder n geldt "voor zover hij algemene bijstand ontvangt"; gehuwden ontvangen ieder de helft (art. 45 lid 4), dus de vrijlating geldt per partner. Leiden heeft hierover geen eigen beleidsregel; andere gemeenten schrijven in hun beleidsregels letterlijk dat het recht "bij gehuwden voor ieder van de partners afzonderlijk" bestaat. De app vraagt hoe lang de partner al werkt en rekent bij korter dan 6 maanden 25% vrijlating, in beide kolommen en alleen in de eerste periode (aanname: de 6 maanden van de partner lopen tegelijk). Alleen in de regels tot en met 2026. Bevestigd door de memorie van toelichting bij de wet Breed offensief ([Kamerstuk 35394, nr. 3](https://zoek.officielebekendmakingen.nl/kst-35394-3.html)): "net als bij de overige reeds bestaande vrijlatingsregels, dat wanneer beide partners onder de doelgroep vallen iedere partner afzonderlijk recht heeft op de inkomstenvrijlating", en door klantmanagers in Leiden (13 november 2026).
 - **Kinderalimentatie en toeslagen** (was V16): kinderalimentatie telt mee voor de bijstand, niet voor de toeslagen. De app vraagt haar apart, bij de kinderen.
 - **Partneralimentatie**: de bijstand telt het bedrag na inkomstenbelasting (art. 31 lid 3 Pw). Beide rekenhulpen trekken het tarief van de eerste schijf af, ook voor de Leidse grenzen (bevestigd door de beheerder, 29 november 2026).
 - **Inkomen van kinderen voor de huurtoeslag**: het hele toetsingsinkomen telt mee, min € 6.218 voor een kind dat aan het begin van het jaar jonger is dan 23; studiefinanciering telt niet mee (belastingdienst.nl, "Mijn kind woont thuis en verdient geld").

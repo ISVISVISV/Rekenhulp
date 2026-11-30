@@ -260,3 +260,26 @@ test("vooruit in de browser kan alleen als de stappen ervoor goed zijn ingevuld"
   await expect(page.getByLabel("Uw geboortedatum", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: "Uw inkomen" })).toHaveCount(0);
 });
+
+test("geen vraag over 5 jaar laag inkomen bij een partner met studiefinanciering of jonger dan 23", async ({ page }) => {
+  await page.goto(ADRES);
+  await page.getByRole("button", { name: "Begin de check" }).click();
+  await page.getByLabel("Uw geboortedatum", { exact: true }).fill(jaar(40));
+  await kies(page, "Woont u samen met een partner?", "Ja");
+  await page.getByLabel("Geboortedatum van uw partner", { exact: true }).fill(jaar(38));
+  await kies(page, "Heeft u kinderen die bij u wonen?", "Nee");
+  await kies(page, "Waar woont u?", "Op een kamer, of in een woning waar ik de keuken, wc of douche deel");
+  await kies(page, "Woont er nog iemand anders bij u?", "Nee");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await kies(page, "Krijgt u samen bijstand van de gemeente?", "Nee");
+  const vraag = page.getByRole("group", { name: "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?" });
+  await expect(vraag).toBeVisible();
+  await page.getByRole("group", { name: "Wat voor inkomen heeft uw partner?" }).getByLabel("Studiefinanciering").check();
+  await expect(vraag).toHaveCount(0);
+  // Partner jonger dan 23.
+  await page.getByRole("button", { name: "Vorige stap" }).click();
+  await page.getByLabel("Geboortedatum van uw partner", { exact: true }).fill(jaar(21));
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await page.getByRole("group", { name: "Wat voor inkomen heeft uw partner?" }).getByLabel("Studiefinanciering").uncheck();
+  await expect(vraag).toHaveCount(0);
+});

@@ -39,7 +39,7 @@ export function maakContext(l: Lezer, invoer: CheckInvoer) {
   };
   // De toepasselijke bijstandsnorm (100%): met andere volwassenen van 27 jaar of ouder in huis de kostendelersnorm (art. 22a Pw).
   // Die geldt voor de bijstand, de inkomenstoeslag ("toepasselijke bijstandsnorm") en de vergelijking met de bijstand.
-  // De tabellen van de gemeente voor 120%, 130% en 140% noemen geen kostendelersnorm. Daar blijft de norm van het huishouden.
+  // De tabellen van de gemeente voor 120% en 130% noemen geen kostendelersnorm. Daar blijft de norm van het huishouden.
   const kostendelers =
     jong || invoer.wonen === "instelling" ? 0 : (invoer.kostendelers ?? 0) + invoer.kinderen.filter((k) => l.aantal("pw.kostendeler.minimumleeftijd").lte(k.leeftijd)).length;
   const bijstandsnorm = (): Bedrag | undefined => {

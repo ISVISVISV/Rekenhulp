@@ -28,16 +28,20 @@ export function Bron({ citaat, label }: { citaat: Citaat; label?: string }) {
 
   useEffect(() => {
     if (!open) return;
+    // In de capture-fase en zonder doorgeven: in een <dialog> sluit Escape dan alleen de bron, niet het venster.
     const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") sluit();
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopPropagation();
+      sluit();
     };
     const buiten = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener("keydown", esc);
+    document.addEventListener("keydown", esc, true);
     document.addEventListener("pointerdown", buiten);
     return () => {
-      document.removeEventListener("keydown", esc);
+      document.removeEventListener("keydown", esc, true);
       document.removeEventListener("pointerdown", buiten);
     };
   }, [open]);

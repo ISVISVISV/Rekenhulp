@@ -182,6 +182,10 @@ export function Overzicht({ f }: { f: Formulier }) {
         className="venster"
         aria-labelledby="venster-kop"
         onClose={gesloten}
+        onCancel={(e) => {
+          // Staat er een bron open, dan sluit Escape alleen die (Bron.tsx).
+          if (e.currentTarget.querySelector(".bron.open")) e.preventDefault();
+        }}
         onClick={(e) => {
           // Alleen buiten de rand: een klik op de witruimte binnen het venster heeft ook het venster als doel.
           const r = e.currentTarget.getBoundingClientRect();
