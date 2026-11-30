@@ -16,6 +16,10 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 - Uitkomst: per regeling wat het is en waarom; koppen die zeggen wat te doen; blokken in de kleur van de organisatie; "Als u het nodig heeft" (aanvraaghulp, bijzondere bijstand, schulden, Voedselbank, kinderopvang bij sociale of medische problemen); "Hulp bij schulden" bij de gemeente als iemand schulden invult.
 - Vragen: opvang "Nog niet, maar dat wil ik"; prijs per uur niet verplicht (0 of leeg: de hoogste prijs); "inkomen op bijstandsniveau"; "Ander inkomen, zoals inkomsten uit verhuur"; bij iemand anders in huis meteen het aantal bewoners.
 - Na de jaarwissel zonder alle nieuwe bedragen: de regels van 31 december, met een melding.
+- Vanaf 2027: de vraag of uw partner ook uw partner voor de toeslagen is (art. 3 Awir). Bij "Nee" zorgtoeslag ieder apart, kindgebonden budget en kinderopvangtoeslag met het eigen inkomen, en geld en bezit per persoon. Bijstand bij een partner met studiefinanciering en een kind: de verhoging van art. 24a Pw.
+- Kinderopvangtoeslag: ook voor promovendi en onderzoekers (art. 1.6 lid 1 onder m Wko), onderaan de uitleg.
+- Studietoeslag ook voor een partner met studiefinanciering. Knop "Opnieuw beginnen"; klik buiten een venster sluit het.
+- Sleutelpas, Kindtegoed, laptop en koelkast of wasmachine volgens de regels van 2027. Geen leeftijdsgrens meer voor een kind.
 
 ### Leidenwerkt
 
@@ -23,6 +27,10 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 - Alleenstaande ouder alleen met een kind jonger dan 18 (art. 4 Pw).
 - Kopje per kind bij twee of meer kinderen, ook in de foutsamenvatting. "Let op:" en "Goed:" bij "Goed om te weten". De tabel past op 390 px.
 - Na de jaarwissel: geen witte pagina meer bij partneralimentatie.
+- Vanaf 2027: de vraag naar de toeslagpartner. Bij "Nee" "Zorgtoeslag voor u" en "Zorgtoeslag voor uw partner", en kindgebonden budget en kinderopvangtoeslag met het eigen inkomen.
+- Bijverdienregeling 2027 (art. 34a Pw) ook voor een werkende partner.
+- Leidse grenzen zonder vakantiegeld. Ligt het inkomen net boven een grens, dan staat de grens er met centen en "Uw inkomen ligt daar net boven."
+- Sleutelpas en Kindtegoed: de uitzondering bij een schuldregeling.
 
 ### Beide
 
@@ -35,7 +43,8 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Regeldata en bewaking
 
-- Huurtoeslag 2027 (Regeling huurtoeslaggrenzen 2027 en de vermogensgrenzen). Normbedragen studiefinanciering 2026 en art. 24 Pw.
+- Huurtoeslag 2027 (Regeling huurtoeslaggrenzen 2027 en de vermogensgrenzen). Zorgtoeslag, kindgebonden budget en kinderopvangtoeslag 2027 (voor zover gepubliceerd), bijdrage Zvw 2027, kostendelersnorm en vakantietoeslag 2027.
+- Regels die per 2027 vervallen, zijn gemarkeerd (`vervalt`), zodat de rekendatum niet onnodig terugvalt. Normbedragen studiefinanciering 2026 en art. 24 Pw.
 - Bewaking van links en letterlijke teksten op webpagina's. Zoekt vanaf de laatste geslaagde run; een afwijkend antwoord is een fout. Ook bewaakt: AOW-wet, Toeslagenwet, Wet minimumloon, Zorgverzekeringswet, Wet studiefinanciering.
 - Bijgewerkt: de link naar de bedragen kinderopvangtoeslag 2026 en de citaten bij de vermogensgrenzen.
 
