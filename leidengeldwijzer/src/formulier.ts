@@ -175,7 +175,8 @@ export const vraagLangLaag = (f: Formulier) =>
   !metAow(f) &&
   !studeert(f) &&
   // Een partner jonger dan 23 of met studiefinanciering: dan is het altijd "waarschijnlijk niet" (iit in gemeente.ts).
-  !(metPartner(f) && ((leeftijd(f.partnerGeboren) ?? 0) < 23 || f.partnerInkomen.soorten.includes("studiefinanciering")));
+  !(metPartner(f) && (leeftijd(f.partnerGeboren) ?? 0) < 23) &&
+  !vraagStudiePartner(f);
 export const vraagStudie = studeert;
 /** Studietoeslag is een recht van de student zelf (art. 36b Pw): ook voor een partner met studiefinanciering. */
 export const vraagStudiePartner = (f: Formulier) => vraagInkomen(f) && f.partner === "ja" && f.partnerInkomen.soorten.includes("studiefinanciering");

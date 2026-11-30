@@ -276,4 +276,10 @@ test("geen vraag over 5 jaar laag inkomen bij een partner met studiefinanciering
   await expect(vraag).toBeVisible();
   await page.getByRole("group", { name: "Wat voor inkomen heeft uw partner?" }).getByLabel("Studiefinanciering").check();
   await expect(vraag).toHaveCount(0);
+  // Partner jonger dan 23.
+  await page.getByRole("button", { name: "Vorige stap" }).click();
+  await page.getByLabel("Geboortedatum van uw partner", { exact: true }).fill(jaar(21));
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await page.getByRole("group", { name: "Wat voor inkomen heeft uw partner?" }).getByLabel("Studiefinanciering").uncheck();
+  await expect(vraag).toHaveCount(0);
 });
