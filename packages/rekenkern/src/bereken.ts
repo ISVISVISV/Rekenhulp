@@ -39,6 +39,7 @@ export const INVLOED: Record<string, { invloed: Invloed; richting?: Richting }> 
   ander_inkomen: { invloed: "nee" },
   bijstand: { invloed: "ja", richting: "daalt" },
   zorgtoeslag: { invloed: "ja", richting: "daalt" },
+  zorgtoeslag_partner: { invloed: "ja", richting: "daalt" },
   huurtoeslag: { invloed: "ja", richting: "daalt" },
   kgb: { invloed: "ja", richting: "daalt" },
   kinderbijslag: { invloed: "nee" },
@@ -192,10 +193,17 @@ interface Kern {
 
 const AFGEROND = "Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet";
 
+/** Vanaf 2027: een partner die geen toeslagpartner is (art. 3 Awir). Tot en met 2026 is iedere partner ook toeslagpartner. */
+function geenToeslagpartner(invoer: Pick<Invoer, "leefvorm" | "toeslagpartner" | "datum">): boolean {
+  return invoer.leefvorm === "paar" && invoer.toeslagpartner === false && invoer.datum >= "2027-01-01";
+}
+
 function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", werk: Werk | undefined, fase: Fase): Post[] {
   const datum = invoer.datum;
   const paar = invoer.leefvorm === "paar";
   const partnerWerk = invoer.partner?.werk;
+  // Vanaf 2027 is een partner niet altijd toeslagpartner (art. 3 Awir). Dan ieder apart voor de toeslagen, behalve de huurtoeslag.
+  const apart = geenToeslagpartner(invoer);
   const kern: Kern = {};
   const posten: (Post | null)[] = [];
   const nodig = <T>(v: T | undefined, wat: string): T => {
@@ -410,7 +418,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
   );
 
   // Toetsingsinkomen voor toeslagen (jaar, bruto, huishouden).
-  const toetsingsinkomen = (l: Lezer, stap: Bouw["stap"], aanname: Bouw["aanname"]): Bedrag => {
+  const toetsingsinkomen = (l: Lezer, stap: Bouw["stap"], aanname: Bouw["aanname"], wie: "huishouden" | "aanvrager" | "partner" = "huishouden"): Bedrag => {
     const bijstandJaar = nodig(kern.bijstandMaand, "de bijstand").times(12);
     // Bij een stel krijgt ieder de helft (art. 45 lid 4 Pw), dus ieder met een eigen heffingskorting.
     // Het andere inkomen is bij één partner opgeteld.
@@ -419,9 +427,21 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     // loonheffingskorting berekend (praktijk van de gemeente Leiden, 26 november 2026). De heffingskorting telt zo één keer.
     const aanvragerWerkt = brutoJaarloon(werk).gt(0);
     const partnerWerkt = brutoJaarloon(partnerWerk).gt(0);
-    const brutoBijstand = paar
-      ? brutoUitNetto(l, bijstandJaar.div(2).plus(anderVoorToeslagen.times(12)), !aanvragerWerkt).plus(brutoUitNetto(l, bijstandJaar.div(2), !partnerWerkt))
+    const bijstandAanvrager = paar
+      ? brutoUitNetto(l, bijstandJaar.div(2).plus(anderVoorToeslagen.times(12)), !aanvragerWerkt)
       : brutoUitNetto(l, bijstandJaar.plus(anderVoorToeslagen.times(12)), !aanvragerWerkt);
+    const bijstandPartner = paar ? brutoUitNetto(l, bijstandJaar.div(2), !partnerWerkt) : NUL;
+    if (wie !== "huishouden") {
+      // Geen toeslagpartner: alleen het eigen inkomen. Het andere inkomen en de partneralimentatie tellen bij de aanvrager.
+      const eigenLoon = wie === "aanvrager" ? brutoJaarloon(werk).minus(pensioenJaar(werk)) : brutoJaarloon(partnerWerk).minus(pensioenJaar(partnerWerk));
+      const eigenBijstand = wie === "aanvrager" ? bijstandAanvrager : bijstandPartner;
+      const eigen = eigenLoon.plus(eigenBijstand).plus(wie === "aanvrager" ? partneralimentatie.times(12) : NUL);
+      if (paar) aanname("U en uw partner zijn geen toeslagpartners. Daarom telt voor deze toeslag alleen het eigen inkomen. De bijstand is half om half verdeeld.");
+      if (wie === "aanvrager" && anderVoorToeslagen.plus(partneralimentatie).gt(0)) aanname("Uw andere inkomen telt hier bij u.");
+      stap(wie === "aanvrager" ? "Geschat bruto inkomen per jaar van u (Dienst Toeslagen kijkt naar het hele jaar)" : "Geschat bruto inkomen per jaar van uw partner (Dienst Toeslagen kijkt naar het hele jaar)", eigen);
+      return eigen;
+    }
+    const brutoBijstand = bijstandAanvrager.plus(bijstandPartner);
     if (bijstandJaar.gt(0) && (aanvragerWerkt || partnerWerkt)) {
       aanname(
         "Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen loonheffingskorting berekend. Daarmee is de bijstand teruggerekend naar bruto.",
@@ -456,14 +476,26 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
 
   // 3. Zorgtoeslag
   posten.push(
-    maakPost(regels, datum, "zorgtoeslag", "Zorgtoeslag", "toeslag", ({ l, stap, aanname }) => {
-      const ti = toetsingsinkomen(l, stap, aanname);
-      const jaar = zorgtoeslag(l, ti, paar);
+    maakPost(regels, datum, "zorgtoeslag", apart ? "Zorgtoeslag voor u" : "Zorgtoeslag", "toeslag", ({ l, stap, aanname }) => {
+      const ti = toetsingsinkomen(l, stap, aanname, apart ? "aanvrager" : "huishouden");
+      const jaar = zorgtoeslag(l, ti, paar && !apart);
       const maand = maandbedragToeslag(jaar.div(12));
       stap(`Zorgtoeslag per maand. ${AFGEROND}`, maand);
       return maand;
     }),
   );
+  // Geen toeslagpartners: de partner vraagt zelf zorgtoeslag aan, met het eigen inkomen (art. 3 Awir vanaf 2027).
+  if (apart) {
+    posten.push(
+      maakPost(regels, datum, "zorgtoeslag_partner", "Zorgtoeslag voor uw partner", "toeslag", ({ l, stap, aanname }) => {
+        const ti = toetsingsinkomen(l, stap, aanname, "partner");
+        const maand = maandbedragToeslag(zorgtoeslag(l, ti, false).div(12));
+        stap(`Zorgtoeslag per maand. ${AFGEROND}`, maand);
+        stap("Uw partner vraagt dit zelf aan.");
+        return maand;
+      }),
+    );
+  }
 
   // 4. Huurtoeslag
   if (invoer.wonen.soort === "huur" && invoer.wonen.kaleHuurPerMaand && invoer.wonen.zelfstandig !== false) {
@@ -522,8 +554,9 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
   if (minderjarig.length > 0) {
     posten.push(
       maakPost(regels, datum, "kgb", "Kindgebonden budget", "toeslag", ({ l, stap, aanname }) => {
-        const ti = toetsingsinkomen(l, stap, aanname);
-        const jaar = kindgebondenBudget(l, ti, invoer.kinderen, paar);
+        const ti = toetsingsinkomen(l, stap, aanname, apart ? "aanvrager" : "huishouden");
+        const jaar = kindgebondenBudget(l, ti, invoer.kinderen, paar && !apart);
+        if (apart) stap("Alleen de ouder met de kinderbijslag krijgt dit geld.");
         const maand = maandbedragToeslag(jaar.div(12));
         stap(`Kindgebonden budget per maand. ${AFGEROND}`, maand);
         stap("Het kindgebonden budget telt niet mee als inkomen voor de bijstand.");
@@ -548,14 +581,16 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
 
   // 6. Kinderopvangtoeslag en opvangkosten (alleen als alle ouders werken)
   const opvangKinderen = invoer.kinderen.filter((k) => k.opvang && k.opvang.urenPerMaand > 0);
-  const iedereenWerkt = !brutoJaarloon(werk).isZero() && (!paar || !brutoJaarloon(partnerWerk).isZero());
+  // Zonder toeslagpartner hoeft alleen de aanvrager te werken (art. 1.6 lid 3 Wko gaat over de partner van art. 3 Awir).
+  const iedereenWerkt = !brutoJaarloon(werk).isZero() && (!paar || apart || !brutoJaarloon(partnerWerk).isZero());
   if ((naam === "werk" || invoer.opvangNu) && opvangKinderen.length > 0 && iedereenWerkt) {
     let kostenPerMaand: Bedrag | undefined;
     let kotPerMaand: Bedrag | undefined;
     posten.push(
       maakPost(regels, datum, "kot", "Kinderopvangtoeslag", "toeslag", ({ l, stap, aanname }) => {
-        const ti = toetsingsinkomen(l, stap, aanname);
+        const ti = toetsingsinkomen(l, stap, aanname, apart ? "aanvrager" : "huishouden");
         const r = kinderopvangtoeslag(l, ti, invoer.kinderen);
+        if (apart) stap("Dit geldt alleen voor uw eigen kind.");
         r.perKind.forEach((k, i) =>
           stap(`${i === 0 ? "Eerste kind" : "Volgend kind"} (${k.leeftijd} jaar, ${k.uren} uur): ${k.percentage.times(100).toString().replace(".", ",")}% vergoed`, k.toeslag),
         );
@@ -790,7 +825,7 @@ function bedragVan(s: Situatie, id: string): Bedrag | null {
 /** Toeslagen die met werk lager worden: wat u te veel krijgt als u niets doorgeeft. */
 function terugbetaalrisico(huidig: Situatie, werk: Situatie): TerugbetaalRisico[] {
   const uit: TerugbetaalRisico[] = [];
-  for (const id of ["zorgtoeslag", "huurtoeslag", "kgb"]) {
+  for (const id of ["zorgtoeslag", "zorgtoeslag_partner", "huurtoeslag", "kgb"]) {
     const a = bedragVan(huidig, id);
     const b = bedragVan(werk, id);
     if (a && b && b.lt(a)) {
@@ -903,7 +938,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
     });
   } else if (
     // Een nieuw inkomen geeft u altijd door als u een toeslag krijgt, ook als die niet verandert.
-    ["zorgtoeslag", "huurtoeslag", "kgb"].some((id) => bedragVan(huidig, id)?.gt(0) || bedragVan(werk, id)?.gt(0))
+    ["zorgtoeslag", "zorgtoeslag_partner", "huurtoeslag", "kgb"].some((id) => bedragVan(huidig, id)?.gt(0) || bedragVan(werk, id)?.gt(0))
   ) {
     uit.push({
       soort: "waarschuwing",
@@ -1113,7 +1148,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
     });
   }
   // Partner werkt niet: dan rekent de app de opvang niet mee. Dat moet de gebruiker weten.
-  if (invoer.leefvorm === "paar" && invoer.kinderen.some((k) => k.opvang && k.opvang.urenPerMaand > 0) && !werk.posten.some((p) => p.id === "kot")) {
+  if (invoer.leefvorm === "paar" && !geenToeslagpartner(invoer) && invoer.kinderen.some((k) => k.opvang && k.opvang.urenPerMaand > 0) && !werk.posten.some((p) => p.id === "kot")) {
     uit.push({
       soort: "waarschuwing",
       kop: "Kinderopvang is niet meegerekend",

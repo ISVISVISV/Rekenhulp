@@ -5,7 +5,7 @@
 import { CITATEN } from "../citaten.ts";
 import { D, NUL, euro, type Bedrag } from "../geld.ts";
 import { regimeOp } from "../regimes.ts";
-import { URL, bron, heel, heeft, nettoInkomen, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
+import { URL, bron, heel, heeft, nettoInkomen, probeer, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
 import type { Context } from "./context.ts";
 import type { CheckPersoon } from "./types.ts";
 
@@ -324,12 +324,22 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
   const vanaf2027 = regimeOp(invoer.datum).id !== "pw31";
   const zonderVakantiegeld = (b: Bedrag) => b.times(D(1).minus(l.breuk("pw.vakantietoeslag")));
   // Art. 24 geldt alleen voor een rechthebbende van 21 jaar of ouder zonder kostendelers. Vanaf 2027 komt er voor een ouder
-  // een verhoging bij (art. 24a). In die gevallen rekent Leidengeldwijzer de grens niet uit.
+  // met een partner die ook toeslagpartner is een verhoging bij: 1/12 van de alleenstaande-ouderkop van het kindgebonden budget
+  // (art. 24a; a, b en c gelden alle drie). Is de partner geen toeslagpartner, dan krijgt de ouder die kop zelf van Dienst Toeslagen.
+  // Weet Leidengeldwijzer het niet (geen antwoord, of het bedrag van de kop is nog niet bekend), dan geen grens.
+  const metKind = vanaf2027 && c.minderjarig.length > 0;
+  const ophoging24a = (): Bedrag | undefined =>
+    !metKind || invoer.toeslagpartner === false
+      ? NUL
+      : invoer.toeslagpartner === true
+        ? probeer(() => l.bedrag("kgb.alleenstaande_ouderkop").div(12))
+        : undefined;
+  const ophoging = ophoging24a();
   const grens: Bedrag | undefined =
-    ander.leeftijd < 21 || c.kostendelers > 0 || (vanaf2027 && c.minderjarig.length > 0)
+    ander.leeftijd < 21 || c.kostendelers > 0 || ophoging === undefined
       ? undefined
       : vanaf2027
-        ? zonderVakantiegeld(l.bedrag("pw.norm.alleenstaande"))
+        ? zonderVakantiegeld(l.bedrag("pw.norm.alleenstaande").plus(ophoging))
         : zonderVakantiegeld(l.bedrag("pw.norm.gehuwden").times(l.breuk("pw.niet_rechthebbende.deel")));
   const thuis = invoer.wonen === "inwonend" || invoer.wonen === "kostgeld";
   const normbedrag = l.bedrag(thuis ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend");
@@ -347,6 +357,7 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
     CITATEN.pw13studie,
     CITATEN.pw15,
     ...(vanaf2027 ? [CITATEN.pw24vanaf2027] : bron(l, "pw.niet_rechthebbende.deel")),
+    ...(metKind && invoer.toeslagpartner === true && ophoging !== undefined ? [CITATEN.pw24a, ...bron(l, "kgb.alleenstaande_ouderkop")] : []),
     CITATEN.pw33studie,
     ...bron(l, thuis ? "wsf.normbedrag.mbo.thuiswonend" : "wsf.normbedrag.mbo.uitwonend"),
     ...bron(l, c.vermogensgrensBijstand),

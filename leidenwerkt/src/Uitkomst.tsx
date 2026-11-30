@@ -444,7 +444,7 @@ function Antwoord({
   );
 }
 
-const VOLGORDE = ["loon", "loon_partner", "ander_inkomen", "bijstand", "reisvergoeding", "iack", "zorgtoeslag", "huurtoeslag", "kgb", "kinderbijslag", "kot", "bb_opvang", "opvangkosten", "werkkosten"];
+const VOLGORDE = ["loon", "loon_partner", "ander_inkomen", "bijstand", "reisvergoeding", "iack", "zorgtoeslag", "zorgtoeslag_partner", "huurtoeslag", "kgb", "kinderbijslag", "kot", "bb_opvang", "opvangkosten", "werkkosten"];
 const opVolgorde = (a: string, b: string) => VOLGORDE.indexOf(a) - VOLGORDE.indexOf(b);
 
 function waarde(p: Post | undefined, bedragen: Map<string, ReturnType<typeof D>>): string {
@@ -820,7 +820,7 @@ function TabelNoten({ f, r, uren }: { f: Formulier; r: Resultaat; uren: number }
           : "Uw kostgeld verandert uw bijstand niet: het deel voor uw woonruimte is niet lager dan de grens.",
     );
   }
-  const gelijk = ["zorgtoeslag", "huurtoeslag", "kgb"].filter((id) => {
+  const gelijk = ["zorgtoeslag", "zorgtoeslag_partner", "huurtoeslag", "kgb"].filter((id) => {
     const nu = r.huidig.posten.find((p) => p.id === id)?.perMaand;
     const met = r.werk.posten.find((p) => p.id === id)?.perMaand;
     return nu && met && nu === met && nu !== "0.00";
@@ -832,7 +832,7 @@ function TabelNoten({ f, r, uren }: { f: Formulier; r: Resultaat; uren: number }
       `${lijst.charAt(0).toUpperCase() + lijst.slice(1)} ${gelijk.length > 1 ? "blijven" : "blijft"} gelijk. Uw inkomen blijft onder de grens. Pas boven die grens ${gelijk.length > 1 ? "worden ze" : "wordt die"} lager.`,
     );
   }
-  const lager = ["zorgtoeslag", "huurtoeslag", "kgb"].filter((id) => {
+  const lager = ["zorgtoeslag", "zorgtoeslag_partner", "huurtoeslag", "kgb"].filter((id) => {
     const nu = Number(r.huidig.posten.find((p) => p.id === id)?.perMaand ?? 0);
     const met = Number(r.werk.posten.find((p) => p.id === id)?.perMaand ?? 0);
     return nu > 0 && met < nu;

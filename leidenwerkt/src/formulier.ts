@@ -36,13 +36,15 @@ export interface KindVeld {
 }
 
 /** Ja/nee-vragen zonder vooraf gekozen antwoord. */
-export type JaNeeVraag = "partner" | "heeftKinderen" | "partnerWerkt" | "heeftAnderInkomen" | "krijgtKinderalimentatie" | "woonlasten" | "andereBewoners" | "werktNu";
+export type JaNeeVraag = "partner" | "toeslagpartner" | "heeftKinderen" | "partnerWerkt" | "heeftAnderInkomen" | "krijgtKinderalimentatie" | "woonlasten" | "andereBewoners" | "werktNu";
 
 export interface Formulier {
   leefvorm: Leefvorm;
   geboren: Geboortedatum;
   partnerGeboren: Geboortedatum;
   partnerWerkt: boolean;
+  /** Vanaf 2027: is de partner ook toeslagpartner (art. 3 Awir)? */
+  toeslagpartner: boolean;
   partnerBruto: string;
   /** Hoe lang de partner al naast de bijstand werkt: bepaalt of het loon van de partner een vrijlating heeft. */
   partnerWerktAl: "" | "kort" | "lang";
@@ -102,6 +104,7 @@ export const leegFormulier: Formulier = {
   geboren: legeDatum(),
   partnerGeboren: legeDatum(),
   partnerWerkt: false,
+  toeslagpartner: true,
   partnerBruto: "",
   partnerWerktAl: "",
   kinderen: [],
@@ -171,6 +174,11 @@ export function vrijlatingMaanden(): number {
 
 /** Het inkomen van de anderen in huis is nodig voor de huurtoeslag: huisgenoten, of kinderen van 18 of ouder. */
 /** De vraag naar andere bewoners heeft geen zin zonder vaste woonplek of in een instelling. */
+/** Vanaf 2027 is een partner niet altijd toeslagpartner (art. 3 Awir). Daarom de vraag, alleen met een partner. */
+export function vraagToeslagpartner(f: Formulier): boolean {
+  return f.leefvorm === "paar" && rekendatum().datum >= "2027-01-01";
+}
+
 export function vraagBewoners(f: Formulier): boolean {
   return f.woont !== "" && f.woont !== "dakloos" && f.woont !== "instelling";
 }
@@ -239,6 +247,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
     if (!f.beantwoord.partner) fouten.partner = kies;
     if (!f.beantwoord.heeftKinderen) fouten.heeftKinderen = kies;
     if (f.leefvorm === "paar" && !f.beantwoord.partnerWerkt) fouten.partnerWerkt = kies;
+    if (vraagToeslagpartner(f) && !f.beantwoord.toeslagpartner) fouten.toeslagpartner = kies;
     if (!f.beantwoord.heeftAnderInkomen) fouten.heeftAnderInkomen = kies;
     if (f.kinderen.length > 0 && !f.beantwoord.krijgtKinderalimentatie) fouten.krijgtKinderalimentatie = kies;
     const geboren = (veld: string, g: Geboortedatum, min: number, maxi: number, melding: string) => {
@@ -398,6 +407,7 @@ export function naarInvoer(f: Formulier, opties: { uren?: number; fase: Invoer["
     partner: paar
       ? { leeftijd: leeftijdOp(f.partnerGeboren, vandaag()) ?? 0, werk: f.partnerWerkt ? { brutoMaandloon: getal(f.partnerBruto) ?? 0 } : undefined, werktKort: f.partnerWerkt && f.partnerWerktAl === "kort" }
       : undefined,
+    toeslagpartner: vraagToeslagpartner(f) ? f.toeslagpartner : undefined,
     kinderen,
     kostendelers: aantalKostendelers(f),
     jongeHuisgenoten: aantalJongeHuisgenoten(f),
@@ -507,6 +517,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   ];
   if (paar) {
     huishouden.push(["Partner geboren", datumTekst(f.partnerGeboren)]);
+    if (vraagToeslagpartner(f)) huishouden.push(["Ook partner voor de toeslagen", f.toeslagpartner ? "ja" : "nee"]);
     huishouden.push(["Partner werkt", f.partnerWerkt ? `ja, ${euroTekst(f.partnerBruto)} bruto per maand. Werkt ${f.partnerWerktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.` : "nee"]);
   }
   f.kinderen.forEach((k, i) => {
