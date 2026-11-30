@@ -76,6 +76,13 @@ test("alleenstaande ouder met loon doorloopt de check en ziet een overzicht", as
   await expect(ja.getByRole("button", { name: /^Kindtegoed/ })).toContainText("€ 400 per jaar");
   // Wat waarschijnlijk niet kan, staat dichtgeklapt.
   await expect(page.locator("details.groep.nee")).not.toHaveAttribute("open", "");
+  // Op de afdruk: geen contact van de SVB of UWV, want er is geen regeling van die organisaties (de kinderbijslag krijgt u al).
+  const contact = page.locator(".afdruk-contact");
+  // De afdruk is op het scherm verborgen: daarom op de tekst van de koppen, niet op de rol.
+  const koppen = await contact.locator("h3").allTextContents();
+  expect(koppen).toContain("Dienst Toeslagen");
+  expect(koppen).not.toContain("SVB");
+  expect(koppen).not.toContain("UWV");
   await geenToegankelijkheidsfouten(page);
 
   // Een tegel opent een venster met de uitleg. De bron opent met de letterlijke tekst. Esc sluit het venster.
@@ -152,6 +159,26 @@ test("met bijstand: geen vragen over het inkomen, wel de Sleutelpas vanzelf", as
   await expect(page.getByRole("dialog", { name: "Sleutelpas" })).toContainText("vanzelf");
   await page.getByRole("button", { name: "Sluiten" }).click();
   await expect(page.locator('.groep.misschien .regeling[data-id="iit"]')).toBeVisible();
+});
+
+test("met de AOW-leeftijd en weinig AOW: de AIO-aanvulling, en de SVB staat op de afdruk", async ({ page }) => {
+  await page.goto(ADRES);
+  await page.getByRole("button", { name: "Begin de check" }).click();
+  await page.getByLabel("Uw geboortedatum", { exact: true }).fill(jaar(75));
+  await kies(page, "Woont u samen met een partner?", "Nee");
+  await kies(page, "Heeft u kinderen die bij u wonen?", "Nee");
+  await kies(page, "Waar woont u?", "In een koopwoning");
+  await kies(page, "Woont er nog iemand anders bij u?", "Nee");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await kies(page, "Krijgt u een AIO-aanvulling van de SVB?", "Nee");
+  await page.getByRole("group", { name: "Wat voor inkomen heeft u?" }).getByLabel("AOW van de SVB").check();
+  await page.getByLabel("Hoeveel AOW krijgt u netto per maand?").fill("600");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await page.getByRole("group", { name: "Wat heeft u?" }).getByLabel("Niets van dit").check();
+  await page.getByRole("button", { name: "Bekijk het overzicht" }).click();
+  const koppen = await page.locator(".afdruk-contact h3").allTextContents();
+  expect(koppen).toContain("SVB");
+  expect(await page.locator(".afdruk-contact").textContent()).toContain("www.svb.nl/contact");
 });
 
 test("huisgenoten met een bekend inkomen: Leidengeldwijzer rekent de huurtoeslag uit", async ({ page }) => {

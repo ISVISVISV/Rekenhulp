@@ -310,7 +310,6 @@ function KansTeken({ kans }: { kans: Kans }) {
  * waar u hulp krijgt en wat u heeft ingevuld. Geen uitleg, geen bronnen en geen webadressen: die heeft u op papier niet nodig.
  */
 function Afdruk({ f, uitslagen }: { f: Formulier; uitslagen: Uitslag[] }) {
-  const toeslagen = uitslagen.some((u) => u.groep === "toeslagen" && u.kans !== "nee");
   return (
     <section className="alleen-print afdruk" aria-label="Afdruk">
       <p className="afdruk-datum">
@@ -396,7 +395,7 @@ function Afdruk({ f, uitslagen }: { f: Formulier; uitslagen: Uitslag[] }) {
             ))}
           </ul>
           <p>{GOEDE_BUUR.bellen}</p>
-          {CONTACT.filter((c) => c.naam !== "Dienst Toeslagen" || toeslagen).map((c) => (
+          {CONTACT.filter((c) => !c.groep || uitslagen.some((u) => u.groep === c.groep && u.kans !== "nee")).map((c) => (
             <div key={c.naam}>
               <h3>{c.naam}</h3>
               {c.regels.map((r) => (
