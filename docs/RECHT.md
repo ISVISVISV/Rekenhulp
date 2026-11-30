@@ -29,12 +29,12 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Onderwerp | 2026 | 2027 |
 | --- | --- | --- |
 | Bijstandsnorm | geverifieerd | ontbrekend |
-| Kostendelersnorm | geverifieerd | onbevestigd |
+| Kostendelersnorm | geverifieerd | geverifieerd |
 | Inkomstenvrijlating (art. 31) | geverifieerd | – |
 | Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
-| Vakantietoeslag bijstand | geverifieerd | onbevestigd |
+| Vakantietoeslag bijstand | geverifieerd | geverifieerd |
 | Niet-rechthebbende partner | geverifieerd | – |
 | Vermogen bijstand | geverifieerd | ontbrekend |
 | Studietoeslag | geverifieerd | ontbrekend |
@@ -163,7 +163,7 @@ Nieuw is ook een bufferbudget van ten hoogste € 1.000 per kalenderjaar (art. 3
 
 Ongewijzigd ten opzichte van de vorige stand; alle waarden 2026 `geverifieerd` ([Belastingdienst, tarieven en heffingskortingen 2026](https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen)). Het netto loon wordt benaderd met een jaarberekening; zie BESLUITEN.md, besluit 31. Waarden 2027: na aanneming van het Belastingplan (december 2026).
 
-**Kosten voor het werk.** Reiskosten en andere werkkosten die iemand zelf betaalt, gaan niet van het inkomen af dat met de bijstand wordt verrekend: art. 31 en 32 Pw ([versie 1 juli 2026](https://wetten.overheid.nl/BWBR0015703/2026-07-01)) noemen de inkomsten uit arbeid en de vrijlatingen, maar geen aftrek van kosten. De app toont de kosten daarom als aparte post onder "Wat eraf gaat". Een reiskostenvergoeding van de werkgever telt de app niet mee als inkomen voor de bijstand en toont die als aparte post onder "Wat er binnenkomt". Een reiskostenvergoeding is een doelverstrekking en telt daarom niet mee als inkomen voor de bijstand. Dat is bevestigd door klantmanagers in Leiden (13 november 2026, was V13). Een officiële bron met deze tekst moet nog worden toegevoegd.
+**Kosten voor het werk.** Reiskosten en andere werkkosten die iemand zelf betaalt, gaan niet van het inkomen af dat met de bijstand wordt verrekend: art. 31 en 32 Pw ([versie 1 juli 2026](https://wetten.overheid.nl/BWBR0015703/2026-07-01)) noemen de inkomsten uit arbeid en de vrijlatingen, maar geen aftrek van kosten. De app toont de kosten daarom als aparte post onder "Wat eraf gaat". Een reiskostenvergoeding van de werkgever telt de app niet mee als inkomen voor de bijstand en toont die als aparte post onder "Wat er binnenkomt". Een reiskostenvergoeding is een doelverstrekking en telt daarom niet mee als inkomen voor de bijstand. Dat is bevestigd door klantmanagers in Leiden (13 november 2026, V13). Vanaf 1 januari 2027 staat het in de wet. Art. 31 lid 2 onder g Pw ([versie 1 januari 2027](https://wetten.overheid.nl/BWBR0015703/2027-01-01)) zegt dat tot de middelen niet behoren: "onkostenvergoedingen, tenzij deze tot het fiscaal loon worden gerekend, en vergoedingen en verstrekkingen als bedoeld in artikel 31, eerste lid, onderdeel f en onderdeel g, van de Wet op de loonbelasting 1964". Voor 2026 moet een officiële bron met deze tekst nog worden toegevoegd.
 
 **Geschat jaarinkomen voor de toeslagen.** Bruto loon per jaar inclusief vakantiegeld, plus de bijstand (en ander inkomen) teruggerekend naar bruto: het bruto bedrag waarbij na belasting en algemene heffingskorting het netto bedrag overblijft. Omdat loon ook arbeidskorting krijgt en bijstand niet, hoort bij hetzelfde netto bedrag aan bijstand een hoger bruto bedrag dan aan loon. Daardoor kan het geschatte jaarinkomen dalen als iemand gaat werken, terwijl het netto inkomen stijgt. De terugrekening is een schatting; de gemeente gebruikt de loonheffingstabellen (open vraag V8). De app toont beide delen onder "Hoe is dit berekend?".
 
@@ -526,7 +526,7 @@ Beantwoord door klantmanagers in Leiden, maar nog niet in een officieel document
 | --- | --- | --- | --- |
 | G1 | Krijgt iemand die in 2027 het overgangsrecht van onderdeel n gebruikt daarna nog de nieuwe bijverdienregeling (art. 34a)? | De gemeente beslist (bevestigd 13 november 2026). De app neemt aan van niet en zegt dat de gebruiker het bij de gemeente moet vragen | Officiële documentatie. Wet, memorie van toelichting en de andere Kamerstukken van dossier 36582 zeggen het niet (doorzocht op 8 november 2026). Geen datum bekend |
 | R1 | Welk inkomen telt voor de Sleutelpas, het Kindtegoed, de Gemeentepolis, het zwemabonnement en Sport en cultuur? | De gemeente toetst aan de norm van de klant. Met bijstand telt de norm: alimentatie gaat al van de bijstand af, het vrijgelaten deel van het loon telt niet mee, ook vanaf 2027 onder art. 34a. Zonder bijstand telt het hele netto inkomen (bevestigd 13 november 2026). Zo rekent de app | Een beleidsregel of verordening van Leiden waarin het inkomensbegrip voor deze regelingen staat |
-| V13 | Telt een reiskostenvergoeding van de werkgever mee als inkomen voor de bijstand? | Nee: het is een doelverstrekking (bevestigd 13 november 2026). Zo rekent de app al | Een officiële bron met deze tekst (wet, beleidsregel of uitspraak) |
+| V13 | Telt een reiskostenvergoeding van de werkgever mee als inkomen voor de bijstand? | Nee: het is een doelverstrekking (bevestigd 13 november 2026). Zo rekent de app al. Vanaf 1 januari 2027 staat het in de wet: art. 31 lid 2 onder g Pw laat "onkostenvergoedingen, tenzij deze tot het fiscaal loon worden gerekend" buiten de middelen | Voor 2026: een officiële bron met deze tekst (wet, beleidsregel of uitspraak) |
 
 ### Uit te zoeken
 
@@ -534,8 +534,6 @@ De bedragen van 2027 (bijstandsnormen, belasting, toeslagen) staan niet hier maa
 
 | # | Onderwerp | Wat ontbreekt | Waar te vinden |
 | --- | --- | --- | --- |
-| V4 | Kinderopvangtoeslag 2027, wie het kan krijgen | De tabel en de maximum uurprijzen 2027 staan in de regeldata (Stb. 2026, 308 en 391). De Wet verbetering kinderopvangtoeslag (Stb. 2026, 184) voegt doelgroepen toe, zoals promovendi (nota van toelichting bij Stb. 2026, 391). Nagaan of Leidengeldwijzer daar iets mee moet | officielebekendmakingen.nl |
-| V5 | Kostendelersnorm 2027 | Art. 19a en 22a in de versie per 1 januari 2027 nalezen (nu `onbevestigd`, overgenomen van 2026) | wetten.overheid.nl/BWBR0015703/2027-01-01 |
 | V6 | Verrekening per 2027 | Uniform verrekenen, verrekening vakantiegeld, bufferbudget (art. 34b, max. € 1.000 per jaar); de app rekent dit niet | Regeling Participatiewet, IOAW en IOAZ (versie 2027) |
 | V15 | Dag van de AOW-leeftijd als die dag niet in de maand bestaat | Wie op 30 november 1961 is geboren, bereikt de AOW-leeftijd 67 jaar en 3 maanden later: "30 februari 2029". `heeftAowLeeftijd` (Leidengeldwijzer) neemt dan de laatste dag van de maand (28 februari). Geen officiële bron gevonden | AOW, Algemene termijnenwet of beleid van de SVB |
 | V14 | Jongeren onder 27 vlak voor 2027 | De uitkomst toont voor wie jonger is dan 27 alleen 2026 (geen vrijlating). Vanaf 1 januari 2027 mag die persoon wel een deel houden (art. 34a). Zodra de normen voor 2027 officieel zijn (V1), nagaan of de uitkomst ook een bedrag vanaf januari 2027 kan tonen. Geen bedrag tonen zolang de normen onbekend zijn | Staatscourant, begin december 2026 |
@@ -543,6 +541,9 @@ De bedragen van 2027 (bijstandsnormen, belasting, toeslagen) staan niet hier maa
 ### Opgelost
 
 Vragen die beantwoord en ingebouwd zijn, met de bron. De status van elk bedrag staat in `regels/` en in de statustabel hierboven; de controle met proefberekeningen in [CONTROLE.md](CONTROLE.md).
+
+- **Kostendelersnorm en vakantietoeslag 2027** (was V5): art. 19 lid 3, 19a lid 1 en 22a lid 1 Pw zijn nagelezen in de versie per 1 januari 2027 (wetten.overheid.nl, 30 november 2026). De leeftijd van 27 jaar, de formule (40% + A × 30%) / A × B en de vakantietoeslag van 5% zijn ongewijzigd. De parameters zijn nu `geverifieerd`.
+- **Kinderopvangtoeslag voor promovendi en onderzoekers** (was V4): art. 1.6 lid 1 onder m Wko (Stb. 2026, 184), met terugwerkende kracht tot en met 1 januari 2025 (Stb. 2026, 253). Leidengeldwijzer vraagt er niet naar, want de groep is klein (besluit van Ian, 30 november 2026). Het staat onderaan de uitleg als iemand "waarschijnlijk niet" krijgt omdat hij niet werkt of studeert.
 
 - **Individuele inkomenstoeslag en vrijgelaten loon** (was V18): wie door de vrijlating meer dan de norm verdient, kan de individuele inkomenstoeslag nog steeds aanvragen. Bevestigd uit de praktijk, en zo staat het ook in de Verordening individuele inkomenstoeslag Leiden 2020 (CVDR634399, art. 1): inkomen is het inkomen van art. 32 Pw plus de algemene bijstand, en art. 32 telt alleen de middelen die volgens art. 31 meetellen. Het vrijgelaten loon telt dus niet mee.
 - **Leeftijd individuele inkomenstoeslag** (was V11): de wet noemt 21 jaar (art. 36 lid 1 Pw), maar de Leidse verordening laat de referteperiode van vijf jaar ingaan op de achttiende verjaardag. Wie er aan voldoet, is dus minstens 23. De app gebruikt 23, zoals leiden.nl.
