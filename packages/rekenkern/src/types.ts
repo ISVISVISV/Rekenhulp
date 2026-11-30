@@ -85,6 +85,13 @@ export interface Invoer {
    * partner de vrijlating (art. 31 lid 2 onder n Pw; per partner, art. 45 lid 4: ieder ontvangt de helft).
    */
   partner?: { leeftijd: number; werk?: Werk; werktKort?: boolean };
+  /**
+   * Vanaf 2027: is de partner ook toeslagpartner (art. 3 Awir)? Getrouwd, geregistreerd partnerschap, notarieel
+   * samenlevingscontract, samen een kind, pensioenpartner of samen een koophuis. Leeg of true: ja.
+   * Bij false rekenen zorgtoeslag, kindgebonden budget en kinderopvangtoeslag ieder apart, met het eigen inkomen.
+   * De huurtoeslag verandert niet: de partner telt dan als medebewoner.
+   */
+  toeslagpartner?: boolean;
   kinderen: Kind[];
   /** Aantal huisgenoten van 27 jaar of ouder (niet de partner, niet de eigen kinderen onder 27). */
   kostendelers: number;

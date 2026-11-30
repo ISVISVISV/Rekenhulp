@@ -171,6 +171,8 @@ export function Keuze<T extends string>(props: {
   naam: string;
   legend: string;
   hint?: ReactNode;
+  /** Een lijst die bij de vraag hoort en altijd zichtbaar is, bijvoorbeeld "Geldt een van deze dingen voor u?". */
+  lijst?: string[];
   fout?: string;
   opties: [T, string][];
   waarde: T;
@@ -178,12 +180,20 @@ export function Keuze<T extends string>(props: {
 }) {
   const uitleg = useUitleg(props.naam, props.legend, props.hint);
   const foutId = `${props.naam}-fout`;
+  const lijstId = `${props.naam}-lijst`;
   return (
     <fieldset
       className={`keuze${props.fout ? " fout" : ""}`}
-      aria-describedby={[...uitleg.beschrijving, props.fout ? foutId : ""].filter(Boolean).join(" ") || undefined}
+      aria-describedby={[props.lijst ? lijstId : "", ...uitleg.beschrijving, props.fout ? foutId : ""].filter(Boolean).join(" ") || undefined}
     >
       <legend>{props.legend}</legend>
+      {props.lijst && (
+        <ul className="vraag-lijst" id={lijstId}>
+          {props.lijst.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      )}
       {uitleg.blok}
       {props.fout && (
         <p className="foutmelding" id={foutId}>

@@ -218,6 +218,13 @@ export const CITATEN = {
     tekst:
       "Voor gehuwden waarvan een echtgenoot geen recht op algemene bijstand heeft is voor de rechthebbende echtgenoot de norm gelijk aan: a. de voor deze persoon overeenkomstige norm voor een alleenstaande, indien de rechthebbende echtgenoot 21 jaar of ouder is en geen kostendelende medebewoners heeft; dan wel b. 50% van de norm die voor hem zou gelden als hij gehuwd zou zijn met een rechthebbende echtgenoot van zijn leeftijd, indien de rechthebbende echtgenoot jonger dan 21 jaar is.",
   },
+  pw24a: {
+    titel: "Participatiewet, art. 24a (vanaf 1 januari 2027, Stb. 2025, 312)",
+    url: "https://zoek.officielebekendmakingen.nl/stb-2025-312.html",
+    versie: "in werking met ingang van 1 januari 2027",
+    tekst:
+      "De norm wordt opgehoogd met 1/12 van het bedrag genoemd in artikel 2, zesde lid, van de Wet op het kindgebonden budget voor de belanghebbende, die a. een rechtmatig in Nederland verblijvend, ten laste komend kind heeft; b. een partner heeft, als bedoeld in artikel 3 van de Algemene wet inkomensafhankelijke regelingen; c. op basis van deze wet wordt aangemerkt als gehuwd, maar van wie de partner geen recht heeft op algemene bijstand.",
+  },
   kotPartner: {
     titel: "Wet kinderopvang, art. 1.6 lid 3 en lid 8",
     url: "https://wetten.overheid.nl/BWBR0017017/2026-01-01",
@@ -334,6 +341,13 @@ export const CITATEN = {
     versie: "geldend vanaf 1 oktober 2026",
     tekst:
       "Indien een herziening van een tegemoetkoming of een herziening van een voorschot leidt tot een terug te vorderen bedrag dan wel een verrekening van een voorschot met een tegemoetkoming daartoe leidt, is de belanghebbende het bedrag van de terugvordering in zijn geheel verschuldigd.",
+  },
+  awirPartner2027: {
+    titel: "Algemene wet inkomensafhankelijke regelingen, art. 3 lid 1 en 2 (vanaf 1 januari 2027, Stb. 2026, 326)",
+    url: "https://zoek.officielebekendmakingen.nl/stb-2026-326.html",
+    versie: "in werking met ingang van 1 januari 2027",
+    tekst:
+      "1. De echtgenoot of geregistreerd partner van de belanghebbende wordt als partner van de belanghebbende aangemerkt. […] Indien de belanghebbende geen echtgenoot of geregistreerd partner heeft, wordt als partner van de belanghebbende aangemerkt degene die als ingezetene op hetzelfde woonadres als de belanghebbende is ingeschreven in de basisregistratie personen […], indien zowel diegene als de belanghebbende de leeftijd van 18 jaar heeft bereikt, en: a. met wie de belanghebbende een notarieel samenlevingscontract is aangegaan; […]",
   },
   htMedebewoners: {
     titel: "Wet op de huurtoeslag, art. 7 lid 1",

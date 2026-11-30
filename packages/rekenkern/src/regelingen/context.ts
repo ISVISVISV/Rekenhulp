@@ -14,6 +14,9 @@ export type Context = ReturnType<typeof maakContext>;
 
 export function maakContext(l: Lezer, invoer: CheckInvoer) {
   const paar = !!invoer.partner;
+  // Vanaf 2027 is een partner niet altijd toeslagpartner (art. 3 Awir). Fiscaal partner blijven ze wel met een minderjarig
+  // kind van een van beiden in huis (art. 1.2 lid 1 onder e Wet IB 2001; Stb. 2026, 326, art. II). Dat telt voor de schuldendrempel.
+  const apart = paar && invoer.toeslagpartner === false && invoer.datum >= "2027-01-01";
   const personen: CheckPersoon[] = paar ? [invoer.aanvrager, invoer.partner!] : [invoer.aanvrager];
   const minderjarig = invoer.kinderen.filter((k) => k.leeftijd < 18);
   const jong = personen.some((p) => p.leeftijd < VOLWASSEN);
@@ -106,10 +109,14 @@ export function maakContext(l: Lezer, invoer: CheckInvoer) {
   /** De vermogensgrens van de bijstand (art. 34 Pw) voor dit huishouden. */
   const vermogensgrensBijstand = paar ? "pw.vermogensgrens.gehuwden" : metKinderen ? "pw.vermogensgrens.alleenstaande_ouder" : "pw.vermogensgrens.alleenstaande";
 
+  const fiscaalPartner = paar && (!apart || minderjarig.length > 0);
+
   return {
     l,
     invoer,
     paar,
+    apart,
+    fiscaalPartner,
     personen,
     minderjarig,
     jong,

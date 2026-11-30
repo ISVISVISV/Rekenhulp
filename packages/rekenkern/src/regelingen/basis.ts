@@ -140,6 +140,14 @@ export function vermogenToets(l: Lezer, invoer: CheckInvoer, grensId: string): {
 
 /** Toetsingsinkomen per jaar (bruto), afgeleid uit het netto inkomen. Undefined als Leidengeldwijzer het niet kan afleiden. */
 export function toetsingsinkomen(l: Lezer, invoer: CheckInvoer, personen: CheckPersoon[], kostendelers = 0): Bedrag | undefined {
+  return toetsingsinkomenPerPersoon(l, invoer, personen, kostendelers)?.reduce((s, b) => s.plus(b), NUL);
+}
+
+/**
+ * Het toetsingsinkomen per persoon, in de volgorde van personen. Nodig als partners geen toeslagpartners zijn (art. 3 Awir
+ * vanaf 2027): dan telt voor de zorgtoeslag, het kindgebonden budget en de kinderopvangtoeslag alleen het eigen inkomen.
+ */
+export function toetsingsinkomenPerPersoon(l: Lezer, invoer: CheckInvoer, personen: CheckPersoon[], kostendelers = 0): Bedrag[] | undefined {
   const paar = personen.length > 1;
   // De bijstand per persoon per jaar (met vakantietoeslag). Met kostendelers de kostendelersnorm (art. 22a Pw), net als in Leidenwerkt.
   const normPerPersoon = (gehuwden: string, eigen: string): Bedrag => {
@@ -155,32 +163,34 @@ export function toetsingsinkomen(l: Lezer, invoer: CheckInvoer, personen: CheckP
     // AIO-aanvulling: samen met de AOW komt het inkomen op de norm van art. 22 Pw (met vakantietoeslag).
     // Bij een paar half om half. Wie de AOW-leeftijd heeft, betaalt belasting volgens de tarieven voor AOW-gerechtigden.
     const deel = normPerPersoon("pw.norm.aow.gehuwden", "pw.norm.aow.alleenstaande");
-    return personen.reduce((t, p) => t.plus(p.aow ? brutoUitNettoMetAow(l, deel, !paar, !!p.geborenVoor1946) : brutoUitNetto(l, deel)), NUL);
+    return personen.map((p) => (p.aow ? brutoUitNettoMetAow(l, deel, !paar, !!p.geborenVoor1946) : brutoUitNetto(l, deel)));
   }
   if (invoer.bijstand && invoer.wonen === "instelling") {
     // In een instelling geldt de norm van art. 23 Pw, met de verhoging van lid 2 (zoals in Leidenwerkt). Bij een paar ieder de helft.
     const norm = paar
       ? l.bedrag("pw.norm.inrichting.gehuwden").plus(l.bedrag("pw.norm.inrichting.verhoging_gehuwden"))
       : l.bedrag("pw.norm.inrichting.alleenstaande").plus(l.bedrag("pw.norm.inrichting.verhoging_alleenstaande"));
-    return paar ? brutoUitNetto(l, norm.times(6)).times(2) : brutoUitNetto(l, norm.times(12));
+    return paar ? [brutoUitNetto(l, norm.times(6)), brutoUitNetto(l, norm.times(6))] : [brutoUitNetto(l, norm.times(12))];
   }
   if (invoer.bijstand) {
     // Zoals Leidenwerkt: de bijstand (met vakantietoeslag) als uitkering, bij een paar half om half.
     const deel = normPerPersoon("pw.norm.gehuwden", "pw.norm.alleenstaande");
-    return paar ? brutoUitNetto(l, deel).times(2) : brutoUitNetto(l, deel);
+    return personen.map(() => brutoUitNetto(l, deel));
   }
   // Per persoon. Loon en uitkering: bruto terugrekenen uit netto, met vakantiegeld. Partneralimentatie komt bruto
   // binnen en telt zo mee. Kinderalimentatie en studiefinanciering tellen niet mee voor de toeslagen.
   // Twee soorten met loonheffing (loon en uitkering), een eigen bedrijf of ander inkomen: dat rekent Leidengeldwijzer niet uit.
   const vg = l.breuk("wml.vakantiebijslag");
-  let totaal = NUL;
+  const uit: Bedrag[] = [];
   for (const p of personen) {
+    let totaal = NUL;
     if (p.aow) {
       // Met de AOW-leeftijd: AOW en pensioen, met de belasting en de bijdrage Zvw voor AOW-gerechtigden.
       // Loon, een uitkering van UWV, een eigen bedrijf of ander inkomen daarnaast: dat rekent Leidengeldwijzer niet uit.
       if ((["loon", "uwv", "bedrijf", "ander", "studiefinanciering"] as const).some((s) => heeft(p, s))) return undefined;
       totaal = totaal.plus(brutoJaarMetAow(l, D(p.inkomen.aow ?? 0), D(p.inkomen.pensioen ?? 0), !paar, !!p.geborenVoor1946));
       totaal = totaal.plus(D(p.inkomen.partneralimentatie ?? 0).times(12));
+      uit.push(totaal);
       continue;
     }
     if (heeft(p, "bedrijf") || heeft(p, "ander") || heeft(p, "aow") || heeft(p, "pensioen")) return undefined;
@@ -190,6 +200,7 @@ export function toetsingsinkomen(l: Lezer, invoer: CheckInvoer, personen: CheckP
     if (loon > 0) totaal = totaal.plus(brutoMaandUitNetto(l, D(loon), vg).times(12).times(vg.plus(1)));
     if (uwv > 0) totaal = totaal.plus(brutoUitNetto(l, D(uwv).times(12).times(vg.plus(1))));
     totaal = totaal.plus(D(p.inkomen.partneralimentatie ?? 0).times(12));
+    uit.push(totaal);
   }
-  return totaal;
+  return uit;
 }

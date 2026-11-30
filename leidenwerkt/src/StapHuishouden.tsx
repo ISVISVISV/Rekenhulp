@@ -1,7 +1,7 @@
 /** Stap 1 van Leidenwerkt: uw huishouden. U, uw partner, het inkomen naast werk, de kinderen en de opvang. */
 import { CITATEN, Lezer, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
-import { Bron, Datum, Keuze, Veld } from "@rekenhulp/ui";
-import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vrijlatingMaanden, type Formulier } from "./formulier.ts";
+import { Bron, Datum, Keuze, TOESLAGPARTNER, Veld } from "@rekenhulp/ui";
+import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vraagToeslagpartner, vrijlatingMaanden, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
 /** Hoogste uurprijs voor de toeslag, als tekst ("11,23"), of leeg als die voor vandaag niet bekend is. */
@@ -60,6 +60,21 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
             onChange={(v) => zet("partnerGeboren", v)}
             fout={fouten.partnerGeboren}
           />
+          {vraagToeslagpartner(f) && (
+            <Keuze
+              naam="toeslagpartner"
+              legend={TOESLAGPARTNER.legend}
+              lijst={TOESLAGPARTNER.lijst}
+              hint={TOESLAGPARTNER.hint}
+              waarde={f.beantwoord.toeslagpartner ? (f.toeslagpartner ? "ja" : "nee") : ""}
+              onChange={metAntwoord("toeslagpartner", (v) => zet("toeslagpartner", v === "ja"))}
+              fout={fouten.toeslagpartner}
+              opties={[
+                ["ja", "Ja"],
+                ["nee", "Nee"],
+              ]}
+            />
+          )}
           <Keuze
             naam="partnerWerkt"
             legend="Heeft uw partner betaald werk?"

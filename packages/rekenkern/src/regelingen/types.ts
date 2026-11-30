@@ -32,6 +32,12 @@ export interface CheckInvoer {
   aanvrager: CheckPersoon;
   partner?: CheckPersoon;
   /**
+   * Vanaf 2027: is de partner ook toeslagpartner (art. 3 Awir)? Leeg of true: ja. Bij false krijgt ieder apart
+   * zorgtoeslag, en tellen voor het kindgebonden budget en de kinderopvangtoeslag alleen de aanvrager en het eigen inkomen.
+   * Voor de huurtoeslag is de partner dan medebewoner. De bijstand en de Leidse regelingen veranderen niet (art. 3 Pw).
+   */
+  toeslagpartner?: boolean;
+  /**
    * Kinderen die bij de aanvrager wonen. Voor de huurtoeslag: het bruto inkomen per jaar van een kind van 18 of ouder
    * (inkomenJaar, leeg als het onbekend is). Voor de kinderopvangtoeslag: de opvang van een kind jonger dan 13.
    */

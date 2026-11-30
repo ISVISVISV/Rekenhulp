@@ -5,3 +5,4 @@ export { ThemaKnop } from "./thema.tsx";
 export { Kopvlak } from "./kopvlak.tsx";
 export { NieuwTabblad, websiteVan } from "./nieuwtabblad.tsx";
 export { Vangnet } from "./vangnet.tsx";
+export { TOESLAGPARTNER } from "./toeslagpartner.ts";

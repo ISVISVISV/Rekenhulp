@@ -35,6 +35,8 @@ export interface Formulier {
   geboren: Geboortedatum;
   partner: JaNee;
   partnerGeboren: Geboortedatum;
+  /** Vanaf 2027: is de partner ook toeslagpartner (art. 3 Awir)? */
+  toeslagpartner: JaNee;
   heeftKinderen: JaNee;
   kinderen: Geboortedatum[];
   /** Per kind (zelfde volgorde als kinderen): opvang (jonger dan 13) en inkomen (18 jaar of ouder, voor de huurtoeslag). */
@@ -92,6 +94,7 @@ export const leegFormulier: Formulier = {
   geboren: "",
   partner: "",
   partnerGeboren: "",
+  toeslagpartner: "",
   heeftKinderen: "",
   kinderen: [""],
   kindInfo: [],
@@ -178,6 +181,9 @@ export const vraagLangLaag = (f: Formulier) =>
   !(metPartner(f) && (leeftijd(f.partnerGeboren) ?? 0) < 23) &&
   !vraagStudiePartner(f);
 export const vraagStudie = studeert;
+/** Vanaf 2027 is een partner niet altijd toeslagpartner (art. 3 Awir). Daarom de vraag, alleen met een partner. */
+export const vraagToeslagpartner = (f: Formulier) => metPartner(f) && rekendatum().datum >= "2027-01-01";
+
 /** Studietoeslag is een recht van de student zelf (art. 36b Pw): ook voor een partner met studiefinanciering. */
 export const vraagStudiePartner = (f: Formulier) => vraagInkomen(f) && f.partner === "ja" && f.partnerInkomen.soorten.includes("studiefinanciering");
 export const vraagHuur = (f: Formulier) => f.woont === "huur";
@@ -227,6 +233,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
     datum("geboren", f.geboren, 18, 120, "Leidengeldwijzer werkt voor mensen van 18 jaar of ouder.");
     if (!f.partner) fouten.partner = kies;
     if (metPartner(f)) datum("partnerGeboren", f.partnerGeboren, 18, 120, "Uw partner moet 18 jaar of ouder zijn.");
+    if (vraagToeslagpartner(f) && !f.toeslagpartner) fouten.toeslagpartner = kies;
     if (!f.heeftKinderen) fouten.heeftKinderen = kies;
     kinderen(f).forEach((k, i) => {
       datum(`kind${i}`, k, 0, 120, "Vul de geboortedatum van uw kind in.", true);
@@ -310,6 +317,7 @@ export function naarInvoer(f: Formulier): CheckInvoer {
     datum: rekendatum().datum,
     aanvrager: metWerk(persoon(f.geboren, bijstand ? undefined : f.inkomen), f),
     partner: metPartner(f) ? metWerk(persoon(f.partnerGeboren, bijstand ? undefined : f.partnerInkomen, true), f) : undefined,
+    toeslagpartner: vraagToeslagpartner(f) && f.toeslagpartner ? f.toeslagpartner === "ja" : undefined,
     kinderen: kinderen(f).map((k, i) => {
       const info = infoVan(f, i);
       const iso = isoDatum(k);
@@ -367,6 +375,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
   const paar = metPartner(f);
   const huishouden: [string, string][] = [["Geboren", f.geboren.trim()]];
   huishouden.push(["Partner", paar ? `geboren ${f.partnerGeboren.trim()}` : "nee"]);
+  if (vraagToeslagpartner(f) && f.toeslagpartner) huishouden.push(["Ook partner voor de toeslagen", f.toeslagpartner]);
   if (kinderen(f).length === 0) huishouden.push(["Kinderen", "nee"]);
   const OPVANG: Record<Opvangsoort, string> = { dagopvang: "kinderdagverblijf", bso: "buitenschoolse opvang", gastouder: "gastouder" };
   kinderen(f).forEach((k, i) => {
