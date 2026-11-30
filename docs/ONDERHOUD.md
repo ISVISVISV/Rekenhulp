@@ -4,7 +4,7 @@
 
 Niemand pusht rechtstreeks naar `main`. Elke wijziging gaat via een pull request. De CI draait de tests en de audit, en plaatst een overzicht van de gewijzigde parameters en het effect op de proefpersonen.
 
-Er is één beheerder, Ian Vriend, die werkt met een AI-assistent (werkwijze: [AGENTS.md](../AGENTS.md)). Een tweede beoordelaar is er niet. De controle leunt op de tests, de audit en de vergelijking met officiële bronnen ([CONTROLE.md](CONTROLE.md)).
+Er is één beheerder, Ian Vriend, die werkt met twee AI-assistenten: assistent 1 bouwt, assistent 2 controleert (werkwijze: [AGENTS.md](../AGENTS.md)). Een tweede menselijke beoordelaar is er niet. De controle leunt op de tests, de audit en de vergelijking met officiële bronnen ([CONTROLE.md](CONTROLE.md)).
 
 `main` is beschermd met een regel op GitHub (ruleset "main beschermen"): samenvoegen kan alleen via een pull request waarvan de CI-check `test` slaagt. Rechtstreeks pushen, force-pushen en verwijderen van `main` zijn geblokkeerd. `.github/CODEOWNERS` noemt de beheerder als eigenaar van de regeldata, de rekenkern, de proefpersonen, de scripts en de CI. Bij een tweede beheerder: het aantal verplichte goedkeuringen in de regel op 1.
 
@@ -34,7 +34,7 @@ Een gewijzigde **regel** (voorwaarde, uitzondering, rekenvolgorde) hoort in de r
 - **Publicaties** (SRU van repository.overheid.nl): bijstandsbedragen, Regeling huurtoeslaggrenzen, standaardpremie, Besluit kinderopvangtoeslag, kindgebonden budget, Belastingplan, Participatiewet in balans.
 - **Leiden** (CVDR): regelingen met woorden als bijstand, inkomenstoeslag, Sleutelpas, kwijtschelding.
 - **De bronnen zelf** (`scripts/bronnen.ts`): controleert elke link uit de regeldata, `citaten.ts` en de broncode van de apps, en of bij elke webpagina (geen pdf) de letterlijke tekst er nog op staat. Zo valt een gewijzigd bedrag of zin op een pagina op, ook zonder nieuwe regeling. De controle vergelijkt zonder leestekens en per zin. Een bedrag blijft altijd bij zijn zin. Stukken korter dan 40 tekens zonder bedrag slaat de controle over. Komt de tekst op een pagina pas met JavaScript, zet het adres dan in `bronnen_overslaan`: dan wordt alleen de link gecontroleerd. Staat een stukje citaat op de pagina niet als tekst (bijvoorbeeld een formule als plaatje), zet het dan in `tekst_niet_op_pagina`.
-- **Zonder externe bron:** een issue 45 dagen vóór elke `geldig_tot` zonder opvolgend bestand, en in de eerste week van juni en december een lijst van alle parameters die `ontbrekend` of `onbevestigd` zijn.
+- **Zonder externe bron:** een issue 45 dagen vóór elke `geldig_tot` zonder opvolgend bestand, en in juni en december een lijst van alle parameters die `ontbrekend` of `onbevestigd` zijn.
 
 **Niet stil falen.** De bewaking zoekt vanaf de dag voor de laatste geslaagde geplande run, minstens 8 en hoogstens 90 dagen terug. Een gemiste week gaat zo niet verloren. Een antwoord van een zoekdienst zonder aantal resultaten, of met meer dan 50 resultaten, wordt een fout in het issue "[bewaking] Zoekdienst gaf een fout", en niet "niets nieuws".
 

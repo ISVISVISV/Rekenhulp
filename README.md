@@ -73,4 +73,4 @@ Leidenwerkt is gemaakt door Ian Vriend, met hulp van AI.
 
 ## Licentie
 
-Code: [EUPL-1.2](LICENSE). Uitzondering: `leidengeldwijzer/src/afbeeldingen/sleutelpas.png`, logo van de gemeente Leiden, rechtenvrij te gebruiken.
+Code: [EUPL-1.2](LICENSE). Uitzondering: `leidengeldwijzer/src/afbeeldingen/sleutelpas.png` en `start/src/sleutelpas.png`, logo van de gemeente Leiden, rechtenvrij te gebruiken.
