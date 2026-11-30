@@ -18,3 +18,13 @@ test("startpagina: beide rekenhulpen, toegankelijk, geen externe verzoeken", asy
   expect(r.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
   expect(extern).toEqual([]);
 });
+
+test.describe("donkere modus", () => {
+  test.use({ colorScheme: "dark" });
+  test("startpagina is toegankelijk in donkere modus", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("http://localhost:4175/");
+    const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  });
+});

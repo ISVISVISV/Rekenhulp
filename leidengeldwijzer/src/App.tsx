@@ -68,7 +68,7 @@ export function App() {
   return (
     <>
       {/* De eerste pagina en het overzicht hebben een groot rood vlak met de kop. Bij de vragen is het vlak laag. */}
-      <Kopvlak tool="Leidengeldwijzer" groot={stap === 0 || stap === 4} breed={stap === 4}>
+      <Kopvlak tool="Leidengeldwijzer" groot={stap === 0 || stap === 4} breed={stap === 4} start={__LOS__ ? "https://isvisvisv.github.io/Rekenhulp/" : "../"}>
         {stap === 0 && (
           <>
             <h1>Welke regelingen kunt u krijgen?</h1>

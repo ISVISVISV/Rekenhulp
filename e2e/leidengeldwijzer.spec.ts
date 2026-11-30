@@ -89,6 +89,9 @@ test("alleenstaande ouder met loon doorloopt de check en ziet een overzicht", as
   await venster.locator(".bron-knop").first().click();
   await expect(venster.locator(".bron.open .bron-citaat")).toContainText("€150");
   await page.keyboard.press("Escape");
+  // De eerste Escape sluit alleen de bron.
+  await expect(venster.locator(".bron.open")).toHaveCount(0);
+  await expect(venster).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(venster).toBeHidden();
   await expect(knop).toBeFocused();
@@ -282,4 +285,15 @@ test("geen vraag over 5 jaar laag inkomen bij een partner met studiefinanciering
   await page.getByRole("button", { name: "Volgende stap" }).click();
   await page.getByRole("group", { name: "Wat voor inkomen heeft uw partner?" }).getByLabel("Studiefinanciering").uncheck();
   await expect(vraag).toHaveCount(0);
+});
+
+test.describe("donkere modus", () => {
+  test.use({ colorScheme: "dark" });
+  test("start en eerste stap zijn toegankelijk in donkere modus", async ({ page }) => {
+    await page.goto(ADRES);
+    await geenToegankelijkheidsfouten(page);
+    await page.getByRole("button", { name: "Begin de check" }).click();
+    await page.getByRole("button", { name: "Volgende stap" }).click();
+    await geenToegankelijkheidsfouten(page);
+  });
 });
