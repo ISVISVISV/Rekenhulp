@@ -35,6 +35,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
 | Vakantietoeslag bijstand | geverifieerd | geverifieerd |
+| Aftrek WGA-premie bij verrekenen (2027) | – | geverifieerd |
 | Niet-rechthebbende partner | geverifieerd | – |
 | Vermogen bijstand | geverifieerd | ontbrekend |
 | Studietoeslag | geverifieerd | ontbrekend |
@@ -153,6 +154,14 @@ De uitzondering voor jongeren onder de 27 vervalt per 2027 (art. 31 lid 5 noemt 
 **Eerst toetsen aan de bijstandsnorm.** De wettekst van art. 34a noemt geen inkomensgrens, maar de memorie van toelichting wel ([Kamerstuk 36582, nr. 3](https://zoek.officielebekendmakingen.nl/kst-36582-3.html), artikelsgewijze toelichting bij art. 34a): "Bij het niet in aanmerking nemen van inkomsten uit arbeid dient eerst getoetst te worden of er een inkomen onder de bijstandsnorm is. Als het inkomen hoger is dan de bijstandsnorm eindigt het recht op bijstand en wordt niet toegekomen aan de toepassing van het nieuwe artikel 34a." De engine volgt dit: is het netto inkomen van het huishouden hoger dan de norm, dan is er vanaf 2027 geen vrijlating en geen bijstand. (Dit gold niet voor het oude onderdeel n onder het overgangsrecht.) Bij een medische urenbeperking noemde de regering in [Kamerstuk 36582, nr. 6](https://zoek.officielebekendmakingen.nl/kst-36582-6.html) nog een maximum van € 136,26; de vastgestelde wettekst (lid 1 onder b) noemt geen maximum, en die volgt de engine.
 
 Nieuw is ook een bufferbudget van ten hoogste € 1.000 per kalenderjaar (art. 34b); dat rekent de app niet.
+
+**Uniform verrekenen (Regeling Participatiewet, IOAW en IOAZ, art. 7a tot en met 7h; [Stcrt. 2025, 33979](https://zoek.officielebekendmakingen.nl/stcrt-2025-33979.html)).** De regeling treedt in werking samen met art. I, onderdelen R en FF, van de Participatiewet in balans: 1 januari 2027. Leidenwerkt rekent daar twee onderdelen van:
+
+- **Vaste aftrek voor de WGA-premie (art. 7a lid 2 onder b en art. 7b).** Bij loon gaat er een vast percentage van het belastbare loon af, ook als de werkgever die premie niet inhoudt. Art. 7b lid 2: "gemiddelde percentage x 3 x 50%". Het gemiddelde percentage voor 2027 is 1,07% (UWV, [Stcrt. 2026, 24832](https://zoek.officielebekendmakingen.nl/stcrt-2026-24832.html), art. 2), dus de aftrek is 1,605%. Parameter `pw.wga.gemiddeld_percentage`, alleen voor 2027. De aftrek gaat vóór de bijverdienregeling: art. 34a gaat over het netto-inkomen van art. 7a.
+- **Toets vooraf (art. 34a).** Met het netto-inkomen na de WGA-aftrek, zonder het deel van het vakantiegeld dat boven de vakantietoeslag uitkomt (dat wordt niet verrekend).
+- **Vakantiegeld (art. 7c tot en met 7e).** Het te verrekenen loon (netto na de WGA-aftrek, min de bijverdienregeling) valt uiteen in normaal loon en vakantiegeld, naar verhouding van het bruto vakantiegeld. Art. 7e lid 2: "Het college berekent de aanspraak op vakantiebijslag over het te verrekenen netto-inkomen". Het vakantiegeld gaat alleen af van de vakantietoeslag over de norm (lid 3). Lid 7: "Indien de uitkomst van de som, bedoeld in het vijfde lid negatief is, vindt geen verrekening of terugvordering plaats en wordt het saldo aan vakantiebijslag op nul gezet." Leidenwerkt rekent per maand: maanddeel = norm zonder vakantietoeslag − (te verrekenen inkomen zonder vakantiegeld). Is het vakantiegeld hoger dan de vakantietoeslag en het maanddeel meer dan nul, dan is de bijstand het maanddeel: norm − (inkomen − WGA-aftrek − vrijlating) plus het verschil. In alle andere gevallen is de bijstand norm − (inkomen − WGA-aftrek − vrijlating), en niet minder dan nul. De gemeente berekent het netto vakantiegeld met de tabellen van art. 11 tot en met 13. Leidenwerkt schat het naar verhouding. Zit het vakantiegeld al in het uurloon (all-in), dan verandert er niets. Ander inkomen dan loon gaat zoals voorheen helemaal van de bijstand af.
+
+De eindejaarsuitkering (art. 7g) en het keuzebudget (art. 7f en 7h) rekent Leidenwerkt niet: daar vraagt het niet naar.
 
 **Overgangsrecht (art. 78ff):**
 
@@ -534,17 +543,16 @@ De bedragen van 2027 (bijstandsnormen, belasting, toeslagen) staan niet hier maa
 
 | # | Onderwerp | Wat ontbreekt | Waar te vinden |
 | --- | --- | --- | --- |
-| V6 | Verrekening per 2027 | Uniform verrekenen, verrekening vakantiegeld, bufferbudget (art. 34b, max. € 1.000 per jaar); de app rekent dit niet | Regeling Participatiewet, IOAW en IOAZ (versie 2027) |
 | V14 | Jongeren onder 27 vlak voor 2027 | De uitkomst toont voor wie jonger is dan 27 alleen 2026 (geen vrijlating). Vanaf 1 januari 2027 mag die persoon wel een deel houden (art. 34a). Zodra de normen voor 2027 officieel zijn (zie #88), nagaan of de uitkomst ook een bedrag vanaf januari 2027 kan tonen. Geen bedrag tonen zolang de normen onbekend zijn | Staatscourant, begin december 2026 |
 
 ### Opgelost
 
 Vragen die beantwoord en ingebouwd zijn, met de bron. De status van elk bedrag staat in `regels/` en in de statustabel hierboven; de controle met proefberekeningen in [CONTROLE.md](CONTROLE.md).
 
+- **Verrekening per 2027** (was V6): de vaste aftrek voor de WGA-premie en de regel voor het vakantiegeld zijn ingebouwd (zie deel 1, "Uniform verrekenen"). Besluit van Ian, 30 november 2026.
 - **Dag van de AOW-leeftijd als die dag niet in de maand bestaat** (was V15): dan de laatste dag van die maand. Kamerstukken II 2011/12, 33 290, nr. 3, par. 3.1.1 ([kst-33290-3](https://zoek.officielebekendmakingen.nl/kst-33290-3.html)): "Wanneer men op een datum jarig is die geen corresponderende dag heeft in andere maanden (bijv. op 30 januari; 30 februari bestaat immers niet) dan wordt uitgegaan van de laatste dag van die kortere maand." Zo rekent `heeftAowLeeftijd` al.
 - **Kostendelersnorm en vakantietoeslag 2027** (was V5): art. 19 lid 3, 19a lid 1 en 22a lid 1 Pw zijn nagelezen in de versie per 1 januari 2027 (wetten.overheid.nl, 30 november 2026). De leeftijd van 27 jaar, de formule (40% + A × 30%) / A × B en de vakantietoeslag van 5% zijn ongewijzigd. De parameters zijn nu `geverifieerd`.
 - **Kinderopvangtoeslag voor promovendi en onderzoekers** (was V4): art. 1.6 lid 1 onder m Wko (Stb. 2026, 184), met terugwerkende kracht tot en met 1 januari 2025 (Stb. 2026, 253). Leidengeldwijzer vraagt er niet naar, want de groep is klein (besluit van Ian, 30 november 2026). Het staat onderaan de uitleg als iemand "waarschijnlijk niet" krijgt omdat hij niet werkt of studeert.
-
 - **Individuele inkomenstoeslag en vrijgelaten loon** (was V18): wie door de vrijlating meer dan de norm verdient, kan de individuele inkomenstoeslag nog steeds aanvragen. Bevestigd uit de praktijk, en zo staat het ook in de Verordening individuele inkomenstoeslag Leiden 2020 (CVDR634399, art. 1): inkomen is het inkomen van art. 32 Pw plus de algemene bijstand, en art. 32 telt alleen de middelen die volgens art. 31 meetellen. Het vrijgelaten loon telt dus niet mee.
 - **Leeftijd individuele inkomenstoeslag** (was V11): de wet noemt 21 jaar (art. 36 lid 1 Pw), maar de Leidse verordening laat de referteperiode van vijf jaar ingaan op de achttiende verjaardag. Wie er aan voldoet, is dus minstens 23. De app gebruikt 23, zoals leiden.nl.
 - **Netto loon** (was V7): de inhouding van de app is vergeleken met de witte maandtabel loonheffing 2026 (Belastingdienst, uitgave januari 2026) bij negen lonen van € 954 tot € 3.501 per maand. Verschil hoogstens € 0,18 per maand. Toets: `packages/rekenkern/test/loonheffingstabellen.test.ts`.

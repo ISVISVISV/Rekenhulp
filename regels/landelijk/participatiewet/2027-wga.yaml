@@ -1,0 +1,17 @@
+gebied: Participatiewet, uniform verrekenen 2027 (WGA-premie)
+geldig_van: 2027-01-01
+geldig_tot: 2027-12-31
+parameters:
+  - id: pw.wga.gemiddeld_percentage
+    omschrijving: Gemiddeld percentage premie WGA (art. 38 Wfsv). Vanaf 2027 trekt de gemeente bij het verrekenen dit percentage × 3 × 50% af van het belastbare loon (art. 7a lid 2 onder b en 7b Regeling Participatiewet, IOAW en IOAZ).
+    eenheid: breuk
+    waarde: { soort: percentage, breuk: "0.0107" }
+    status: geverifieerd
+    bron:
+      titel: Besluit gedifferentieerde premie Werkhervattingskas 2027 (UWV, Stcrt. 2026, 24832), en Stcrt. 2025, 33979 (art. 7b)
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-24832.html
+      geraadpleegd_op: 2026-11-30
+    citaat:
+      kop: "Stcrt. 2026, 24832, art. 2, en Regeling Participatiewet, IOAW en IOAZ, art. 7b lid 2 (Stcrt. 2025, 33979)"
+      tekst: "Voor de berekening van de gedifferentieerde premie Werkhervattingskas op grond van artikel 38 van de Wet financiering sociale verzekeringen over het jaar 2027 worden voor de premiecomponent WGA voor alle takken van bedrijf en beroep de volgende premies en parameters vastgesteld: Gemiddelde percentage 1,07% […] Art. 7b lid 2: Het percentage, bedoeld in het eerste lid, wordt vastgesteld op grond van de volgende formule: gemiddelde percentage x 3 x 50%"
+      versie: "voor het jaar 2027"
