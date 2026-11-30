@@ -178,7 +178,7 @@ test("met de AOW-leeftijd en weinig AOW: de AIO-aanvulling, en de SVB staat op d
   await page.getByRole("button", { name: "Bekijk het overzicht" }).click();
   const koppen = await page.locator(".afdruk-contact h3").allTextContents();
   expect(koppen).toContain("SVB");
-  expect(await page.locator(".afdruk-contact").textContent()).toContain("www.svb.nl/contact");
+  expect(await page.locator(".afdruk-contact").textContent()).toContain("www.svb.nl/nl/contact");
 });
 
 test("huisgenoten met een bekend inkomen: Leidengeldwijzer rekent de huurtoeslag uit", async ({ page }) => {

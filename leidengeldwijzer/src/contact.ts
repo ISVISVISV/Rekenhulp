@@ -43,6 +43,6 @@ export const CONTACT: { naam: string; regels: string[]; groep?: "toeslagen" | "u
   {
     naam: "SVB",
     groep: "svb",
-    regels: ["Heeft u een vraag aan de SVB? Kijk op www.svb.nl/contact. Daar staat hoe u contact opneemt."],
+    regels: ["Heeft u een vraag aan de SVB? Kijk op www.svb.nl/nl/contact."],
   },
 ];
