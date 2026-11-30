@@ -232,6 +232,13 @@ export const CITATEN = {
     tekst:
       "Een ouder heeft voor een berekeningsjaar aanspraak op een kinderopvangtoeslag, indien de ouder in dat jaar: a. tegenwoordige arbeid verricht waaruit inkomen uit werk en woning in de zin van de Wet inkomstenbelasting 2001 wordt genoten, […] c. algemene bijstand of een uitkering ontvangt op grond van de Participatiewet […] en gebruik maakt van een voorziening gericht op arbeidsinschakeling […] die de noodzaak tot kinderopvang met zich brengt, […] g. inburgeringsplichtig is op grond van de Wet inburgering 2021 en een cursus of opleiding volgt […] j. is ingeschreven bij een school of instelling, voor het volgen van: […]",
   },
+  kotOnderzoek: {
+    titel: "Wet kinderopvang, art. 1.6 lid 1 onder m (Stb. 2026, 184; terugwerkende kracht tot en met 1 januari 2025 volgens Stb. 2026, 253)",
+    url: "https://zoek.officielebekendmakingen.nl/stb-2026-184.html",
+    versie: "in werking met ingang van 1 januari 2027, terugwerkend tot en met 1 januari 2025",
+    tekst:
+      "m. een traject volgt gericht op promotie of anderszins onderzoek verricht aan een instelling of academisch ziekenhuis als bedoeld in artikel 1.2 van de Wet op het hoger onderwijs en wetenschappelijk onderzoek, […]",
+  },
   pw17: {
     titel: "Participatiewet, art. 17 lid 1",
     url: "https://wetten.overheid.nl/BWBR0015703/2026-07-01#Hoofdstuk2_Paragraaf2.3_Artikel17",
