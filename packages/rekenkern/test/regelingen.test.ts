@@ -409,6 +409,15 @@ describe("kinderopvangtoeslag", () => {
     expect(u.waarom).toMatch(/^Uw partner werkt niet en studeert niet\..*Of als uw partner zorg krijgt uit de Wet langdurige zorg\. Doet uw partner onderzoek .*Ook dan kan het\.$/);
     expect(u.bronnen.map((b) => b.titel)).toContain("Wet kinderopvang, art. 1.6 lid 3 en lid 8");
   });
+  it("als u allebei niet werkt: onderzoek door één van beiden is niet genoeg (art. 1.6 lid 3 onder c)", () => {
+    const u = uitslag(
+      checkRegelingen(invoer({ aanvrager: { leeftijd: 40, inkomen: {} }, partner: { leeftijd: 38, inkomen: {} }, kinderen: [{ leeftijd: 3, opvang }] })),
+      "kot",
+    )!;
+    expect(u.kans).toBe("nee");
+    expect(u.waarom).toContain("Doen u en uw partner allebei onderzoek");
+    expect(u.waarom).not.toContain("een van u");
+  });
 });
 
 describe("kostendelersnorm (art. 22a Pw)", () => {

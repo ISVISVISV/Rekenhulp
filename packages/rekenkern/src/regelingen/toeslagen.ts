@@ -127,7 +127,11 @@ export function kot(c: Context, z: ToeslagContext): MogelijkeUitslag {
     const wlz = invoer.partner && wie !== "beiden" ? ` Of als ${wie === "u" ? "u" : "uw partner"} zorg krijgt uit de Wet langdurige zorg.` : "";
     // Ook promovendi en onderzoekers aan een universiteit of academisch ziekenhuis (art. 1.6 lid 1 onder m Wko,
     // met terugwerkende kracht tot en met 1 januari 2025). Daar vraagt Leidengeldwijzer niet naar; het staat onderaan de uitleg.
-    const onderzoek = ` Doet ${wie === "partner" ? "uw partner" : wie === "beiden" ? "een van u" : "u"} onderzoek aan een universiteit of academisch ziekenhuis, bijvoorbeeld om te promoveren? Ook dan kan het.`;
+    // Werken beiden niet, dan moeten ze allebei aan een voorwaarde voldoen (art. 1.6 lid 3 onder c Wko).
+    const onderzoek =
+      wie === "beiden"
+        ? " Doen u en uw partner allebei onderzoek aan een universiteit of academisch ziekenhuis, bijvoorbeeld om te promoveren? Of doet de een onderzoek en volgt de ander inburgering of een traject naar werk? Ook dan kan het."
+        : ` Doet ${wie === "partner" ? "uw partner" : "u"} onderzoek aan een universiteit of academisch ziekenhuis, bijvoorbeeld om te promoveren? Ook dan kan het.`;
     return { ...basis, kans: "nee", waarom: waarom + wlz + onderzoek, bronnen: [CITATEN.kotWie, ...(invoer.partner ? [CITATEN.kotPartner] : []), CITATEN.kotOnderzoek] };
   }
   if (!z.ti) return { ...basis, kans: "misschien", waarom: z.geenBedrag };
