@@ -952,10 +952,12 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
   // Leiden: Sleutelpas en Kindtegoed (allebei tot 130% van het sociaal minimum).
   // Elke regeling met een inkomensgrens gebruikt dezelfde zinnen: boven de grens zeker niet meer, eronder "kunt u nog krijgen".
   // Afgerond op hele euro's kan een inkomen net boven de grens even hoog lijken als de grens ("€ 2.312" en "€ 2.312").
-  // Dan rondt de grens naar beneden af, zodat de zin en de bedragen elkaar niet tegenspreken.
+  // Dan staat de grens er met centen, en de zin dat het inkomen daar net boven ligt. Het inkomen vergelijken we zoals de
+  // app het toont: eerst op centen, dan op hele euro's (Uitkomst.tsx).
+  const netBoven = (grens: Bedrag) => euro(grens, true) === euro(D(centen(inkomenWerk)), true);
   const regelingZin = (wat: string, boven: boolean, grens: Bedrag) =>
     boven
-      ? `Met dit inkomen krijgt u ${wat} niet meer. De grens is ongeveer ${euro(euro(grens, true) === euro(inkomenWerk, true) ? grens.floor() : grens, true)} netto per maand. Vakantiegeld telt niet mee. Dat zit niet in de bedragen hierboven.`
+      ? `Met dit inkomen krijgt u ${wat} niet meer. ${netBoven(grens) ? `De grens is ${euro(grens)} netto per maand. Uw inkomen ligt daar net boven.` : `De grens is ongeveer ${euro(grens, true)} netto per maand.`} Vakantiegeld telt niet mee. Dat zit niet in de bedragen hierboven.`
       : `Met dit inkomen kunt u ${wat} nog krijgen. De grens is ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee.`;
   // Welk inkomen telt voor de Leidse regelingen (Sleutelpas, Kindtegoed, Gemeentepolis, zwemabonnement,
   // Sport en cultuur)? Praktijk van de gemeente Leiden, bevestigd door klantmanagers (13 november 2026): de gemeente
