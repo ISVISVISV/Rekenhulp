@@ -48,7 +48,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Toeslagenwet | geverifieerd | – |
 | Minimumloon | geverifieerd | – |
 | Studiefinanciering | geverifieerd | ontbrekend |
-| Zorgverzekeringswet | geverifieerd | – |
+| Zorgverzekeringswet | geverifieerd | geverifieerd |
 | Toeslagen: vermogen | geverifieerd | – |
 | Leidse regelingen | geverifieerd | – |
 
