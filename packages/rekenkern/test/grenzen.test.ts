@@ -366,3 +366,22 @@ describe("overige grenzen", () => {
     expect(Number(jaar.bedrag)).toBeCloseTo(6 * start + 6 * later, 1);
   });
 });
+
+describe("Leidse grenzen: inkomen net boven de grens, afgerond even hoog", () => {
+  const melding = (r: Resultaat, kop: string) => r.signalen.find((s) => s.kop === kop)!.tekst;
+  it("centen onder 0,50: Sleutelpas, grens € 1.753,03, inkomen € 1.753,20", () => {
+    const r = bereken(basis({ nieuwWerk: { brutoMaandloon: 1808 } }));
+    expect(r.inkomenLeidseGrenzen).toBe("1753.20");
+    expect(melding(r, "Sleutelpas")).toContain("niet meer. De grens is € 1.753,03 netto per maand. Uw inkomen ligt daar net boven.");
+  });
+  it("centen vanaf 0,50: Gemeentepolis voor een stel, grens € 2.311,68, inkomen € 2.311,77", () => {
+    const r = bereken(basis({ leefvorm: "paar", partner: { leeftijd: 40 }, nieuwWerk: { brutoMaandloon: 2599.5 } }));
+    expect(r.inkomenLeidseGrenzen).toBe("2311.77");
+    expect(melding(r, "Zorgverzekering")).toContain("De grens is € 2.311,68 netto per maand. Uw inkomen ligt daar net boven.");
+  });
+  it("duidelijk boven de grens: afgerond, zonder de extra zin", () => {
+    const tekst = melding(bereken(basis({ nieuwWerk: { brutoMaandloon: 2400 } })), "Sleutelpas");
+    expect(tekst).toContain("De grens is ongeveer € 1.753 netto per maand.");
+    expect(tekst).not.toContain("net boven");
+  });
+});

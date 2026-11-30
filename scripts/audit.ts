@@ -241,7 +241,7 @@ async function main() {
     }
     // 5. Inkomen en grens in de meldingen spreken elkaar niet tegen.
     for (const s of w.signalen) {
-      const grens = /De grens is ongeveer €\s([\d.]+)/.exec(s.tekst);
+      const grens = /De grens is (?:ongeveer )?€\s([\d.]+)/.exec(s.tekst);
       const inkomen =
         /is ongeveer €\s([\d.]+) per maand, zonder vakantiegeld/.exec(s.tekst);
       if (!grens || !inkomen) continue;
@@ -253,7 +253,8 @@ async function main() {
         "Inkomen en grens kloppen met elkaar",
         persoon,
         waar,
-        nietMeer ? i > g : i <= g,
+        // Net boven de grens: afgerond even hoog, de grens staat er dan met centen en de zin zegt het.
+        nietMeer ? i > g || (i === g && s.tekst.includes("Uw inkomen ligt daar net boven.")) : i <= g,
         `${s.kop}: inkomen € ${i}, grens € ${g}, zegt "${nietMeer ? "niet meer" : "nog krijgen"}"`,
       );
     }
