@@ -152,6 +152,16 @@ describe("hele berekening in 2027 met testnormen", () => {
     const houden = r.werk.posten.find((p) => p.id === "bijstand")!.stappen.find((s) => s.tekst.startsWith("Mag u houden"))!;
     expect(D(houden.bedrag!).gt(0)).toBe(true);
   });
+  it("all-in loon tussen norm − vakantietoeslag en norm: gewoon norm − te verrekenen, geen sprong naar nul", () => {
+    const B = 1480;
+    // Zonder vrijlating, zodat het te verrekenen loon tussen € 1.377,50 en € 1.450 valt.
+    const r = bereken(basis({ nieuwWerk: { brutoMaandloon: B, vakantiegeld: 0 }, vrijlatingFase: "geen" }), met2027);
+    const netto = D(r.werk.posten.find((p) => p.id === "loon")!.perMaand!);
+    const te = netto.minus(D(B).times("0.01605"));
+    expect(te.gt("1377.50") && te.lt("1450")).toBe(true);
+    const bijstand = D(r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!);
+    expect(bijstand.minus(D("1450").minus(te)).abs().lte("0.01")).toBe(true);
+  });
   it("de bijverdienregeling gaat over het loon na de WGA-aftrek", () => {
     const { r, te } = reken(1000);
     const houden = r.werk.posten.find((p) => p.id === "bijstand")!.stappen.find((s) => s.tekst.startsWith("Mag u houden"))!.bedrag!;

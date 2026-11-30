@@ -448,7 +448,9 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
           stap(`${eigen.isZero() ? "Het" : "Uw"} vakantiegeld is hoger dan het vakantiegeld in de bijstand. Het verschil gaat niet van uw bijstand af`, extra);
           aanname("De gemeente rekent het netto vakantiegeld uit met aparte tabellen. De rekenhulp schat dat bedrag uit het netto loon.");
         }
-        bijstand = maanddeel.gt(0) ? maanddeel.plus(max(NUL, vakantietoeslag.minus(vakantiegeld))) : NUL;
+        // Is het vakantiegeld niet hoger dan de vakantietoeslag, dan gewoon norm − te verrekenen. Anders het maanddeel
+        // (= norm − te verrekenen + het verschil). Zonder maanddeel is het te verrekenen inkomen dan hoger dan de norm.
+        bijstand = extra.gt(0) ? maanddeel : max(NUL, norm.minus(teVerrekenen));
       } else {
         bijstand = aanvulling(norm, inkomen, vrij);
       }
