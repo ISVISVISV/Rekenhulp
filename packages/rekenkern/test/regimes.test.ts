@@ -120,19 +120,42 @@ describe("overgangsrecht art. 78ff Pw", () => {
 });
 
 describe("hele berekening in 2027 met testnormen", () => {
-  it("bijstand = norm − (netto − WGA-aftrek − 15%), plus het vakantiegeld boven de vakantietoeslag (art. 7b en 7e Regeling)", () => {
-    const r = bereken(basis(), met2027);
-    expect(r.regime.id).toBe("pw34a");
+  // WGA: 1,07% × 3 × 50% = 1,605% van het belastbare loon (bruto × 1,08). Het te verrekenen loon is netto − WGA − 15%.
+  // Daarvan is 8/108 vakantiegeld. Vakantietoeslag in de norm: 5% van € 1.450 = € 72,50.
+  const reken = (bruto: number) => {
+    const r = bereken(basis({ nieuwWerk: { brutoMaandloon: bruto } }), met2027);
     const netto = D(r.werk.posten.find((p) => p.id === "loon")!.perMaand!);
-    const bijstand = r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!;
-    // WGA: 1,07% × 3 × 50% = 1,605% van het belastbare loon (€ 1.000 × 12 × 1,08 per jaar, per maand).
-    const wga = D(1000).times("1.08").times("0.01605");
-    // Netto vakantiegeld: 8/108 van het netto loon. Vakantietoeslag in de norm: 5% van € 1.450.
-    const vakantiegeld = netto.times(8).div(108);
-    const extra = vakantiegeld.minus(D(1450).times("0.05"));
-    expect(extra.gt(0)).toBe(true);
-    const verwacht = D("1450.00").minus(netto.minus(wga).minus(netto.times("0.15"))).plus(extra);
-    expect(D(bijstand).minus(verwacht).abs().lte("0.01")).toBe(true);
+    const naWga = netto.minus(D(bruto).times("1.08").times("0.01605"));
+    const te = naWga.times("0.85");
+    const vakantiegeld = te.times(8).div(108);
+    return { r, te, vakantiegeld, bijstand: D(r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!) };
+  };
+  it("bijstand = norm − (netto − WGA-aftrek − 15%) als het vakantiegeld niet hoger is dan de vakantietoeslag (art. 7b en 7e)", () => {
+    const { r, te, vakantiegeld, bijstand } = reken(1000);
+    expect(r.regime.id).toBe("pw34a");
+    expect(vakantiegeld.lt("72.50")).toBe(true);
+    expect(bijstand.minus(D("1450").minus(te)).abs().lte("0.01")).toBe(true);
+    expect(r.werk.posten.find((p) => p.id === "bijstand")!.stappen.map((s) => s.tekst).join(" ")).not.toContain("vakantiegeld is hoger");
+  });
+  it("vakantiegeld hoger dan de vakantietoeslag: het verschil gaat niet van de bijstand af (art. 7e lid 7)", () => {
+    const { r, te, vakantiegeld, bijstand } = reken(1400);
+    expect(vakantiegeld.gt("72.50")).toBe(true);
+    const verwacht = D("1450").minus(te).plus(vakantiegeld.minus("72.50"));
+    expect(bijstand.gt(0)).toBe(true);
+    expect(bijstand.minus(verwacht).abs().lte("0.01")).toBe(true);
+    expect(r.werk.posten.find((p) => p.id === "bijstand")!.stappen.map((s) => s.tekst).join(" ")).toContain("Uw vakantiegeld is hoger");
+  });
+  it("toets vooraf (art. 34a): netto loon iets boven de norm, maar na de WGA-aftrek en zonder het extra vakantiegeld eronder", () => {
+    const r = bereken(basis({ nieuwWerk: { nettoMaandloon: 1360 } }), met2027);
+    const netto = D(r.werk.posten.find((p) => p.id === "loon")!.perMaand!);
+    expect(netto.gt("1450")).toBe(true);
+    const houden = r.werk.posten.find((p) => p.id === "bijstand")!.stappen.find((s) => s.tekst.startsWith("Mag u houden"))!;
+    expect(D(houden.bedrag!).gt(0)).toBe(true);
+  });
+  it("de bijverdienregeling gaat over het loon na de WGA-aftrek", () => {
+    const { r, te } = reken(1000);
+    const houden = r.werk.posten.find((p) => p.id === "bijstand")!.stappen.find((s) => s.tekst.startsWith("Mag u houden"))!.bedrag!;
+    expect(D(houden).minus(te.div("0.85").times("0.15")).abs().lte("0.01")).toBe(true);
   });
   it("2026: zonder WGA-aftrek en zonder de regel voor het vakantiegeld", () => {
     const r = bereken(basis({ datum: "2026-11-10" }));
