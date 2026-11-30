@@ -6,7 +6,7 @@
  * staan niet in regels/ en worden nooit in de app gebruikt.
  */
 import { describe, expect, it } from "vitest";
-import { bereken, regimeOp, RegelSet, ruweParameters, vrijlatingUitleg, type Invoer, type RuweParameter } from "../src/index.ts";
+import { bereken, regimeOp, RegelSet, ruweParameters, standaardRegels, vrijlatingUitleg, type Invoer, type RuweParameter } from "../src/index.ts";
 import { D } from "../src/geld.ts";
 import { Lezer } from "../src/regels.ts";
 import { vrijlating } from "../src/modules/vrijlating.ts";
@@ -127,6 +127,15 @@ describe("hele berekening in 2027 met testnormen", () => {
     const bijstand = r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!;
     const verwacht = D("1450.00").minus(netto.minus(netto.times("0.15")));
     expect(D(bijstand).minus(verwacht).abs().lte("0.01")).toBe(true);
+  });
+  it("de partner krijgt ook 15% (art. 34a lid 1: per persoon), zolang het huishouden onder de norm blijft", () => {
+    const stel = (werktKort: boolean) =>
+      bereken(basis({ leefvorm: "paar", partner: { leeftijd: 35, werk: { brutoMaandloon: 400 }, werktKort } as Invoer["partner"], nieuwWerk: { brutoMaandloon: 400 } }), met2027);
+    const bijstand = (r: ReturnType<typeof bereken>) => D(r.werk.posten.find((p) => p.id === "bijstand")!.perMaand!);
+    expect(bijstand(stel(true)).gt(bijstand(stel(false)))).toBe(true);
+  });
+  it("vervallen regels laten de rekendatum niet terugvallen (vervalt: true)", () => {
+    expect(standaardRegels.onbekendOp("2027-03-01").map((x) => x.id)).not.toContain("pw.vrijlating_n.percentage");
   });
   it("zonder testnormen wordt in 2027 geen bijstand berekend", () => {
     const r = bereken(basis());

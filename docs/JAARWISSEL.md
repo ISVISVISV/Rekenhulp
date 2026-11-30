@@ -52,7 +52,7 @@ Regels:
 Lees bij elke nieuwe publicatie of er ook een voorwaarde, uitzondering of rekenvolgorde verandert. Voorbeelden: de Participatiewet in balans per 1 januari 2027, en de wijziging van de Wet op de huurtoeslag die BESLUITEN.md nummer 23 noemt.
 
 - Voor 2027 staat er al een punt klaar in [PLANNING.md](PLANNING.md): de toeslagpartner volgens art. 3 Awir verandert. Beslis met de beheerder of Leidengeldwijzer daar een vraag voor krijgt.
-- Leidenwerkt rekent vanaf 2027 geen vrijlating voor het loon van de partner (`bereken.ts`, alleen bij het regime `pw31`). Lees in art. 34a Pw (versie 2027) of de bijverdienregeling per partner geldt, en bouw dat in.
+- Een regel die met de wet vervalt (zoals de oude vrijlatingen n, r en y per 2027), krijgt `vervalt: true` in de regeldata. Zonder die markering ziet `RegelSet.rekendatum` hem als ontbrekend en rekent de app met de dag ervoor.
 - Verandert de periode van de vrijlating, dan volgen de vragen en de uitkomst van Leidenwerkt die vanzelf (`vrijlatingMaanden` in `leidenwerkt/src/formulier.ts`). Alleen de keuze voor het oude onderdeel n noemt vast "de eerste 6 maanden".
 - Een gewijzigde regel hoort in de rekenkern, met tests en met een ingangsdatum (zie `packages/rekenkern/src/regimes.ts`).
 - Leg de bron vast in [RECHT.md](RECHT.md).

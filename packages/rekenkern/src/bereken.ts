@@ -361,17 +361,22 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       });
       // Vrijlating voor het loon van de partner: per partner (art. 31 lid 2 onder n en art. 45 lid 4 Pw;
       // Kamerstukken II 2019/20, 35394, nr. 3: "iedere partner afzonderlijk recht"),
-      // alleen als de partner korter dan 6 maanden werkt. Nu, en met het nieuwe werk in de eerste periode.
-      // Alleen in de regels tot en met 2026; voor de bijverdienregeling vanaf 2027 nog niet nagegaan.
+      // alleen als de partner korter werkt dan de eerste vrijlating duurt. Nu, en met het nieuwe werk in de eerste periode.
+      // Vanaf 2027 ook per persoon: art. 34a lid 1 "ten aanzien van degene die", met de toets vooraf op het hele huishouden.
+      // Een medische urenbeperking of overgangsrecht van de partner vraagt de rekenhulp niet: dan de gewone regel.
       // In beide kolommen dezelfde periode: het einde van de vrijlating van de partner komt niet door het nieuwe werk.
       const partnerFase: Fase = invoer.vrijlatingFase === "start" ? "start" : "geen";
+      // Alleen lezen als de tekst het gebruikt: anders komt de parameter onterecht bij de gebruikte regels.
+      const duurEerste = () => l.aantal(regimeOp(l.datum).id === "pw34a" ? "pw.bijverdien.duur" : "pw.vrijlating_n.duur").toString();
       const vPartner =
-        !partner.isZero() && invoer.partner?.werktKort && regimeOp(l.datum).id === "pw31"
+        !partner.isZero() && invoer.partner?.werktKort
           ? vrijlating(l, {
               fase: partnerFase,
               nettoArbeid: partner,
               leeftijd: invoer.partner.leeftijd,
               alleenstaandeOuderMetJongKind: false,
+              huishoudinkomen: inkomen,
+              norm,
             })
           : undefined;
       const vrij = v1.bedrag.plus(vPartner?.bedrag ?? NUL);
@@ -379,13 +384,13 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       if (vPartner && vPartner.bedrag.gt(0)) {
         stap(`Mag uw partner houden: ${vPartner.uitleg.charAt(0).toLowerCase()}${vPartner.uitleg.slice(1)}`, vPartner.bedrag);
         aanname(
-          "Uw partner werkt korter dan 6 maanden naast de bijstand. Daarom mag uw partner ook een deel van het loon houden. De rekenhulp neemt aan dat die 6 maanden tegelijk lopen met de eerste periode van uw nieuwe werk.",
+          `Uw partner werkt korter dan ${duurEerste()} maanden naast de bijstand. Daarom mag uw partner ook een deel van het loon houden. De rekenhulp neemt aan dat die ${duurEerste()} maanden tegelijk lopen met de eerste periode van uw nieuwe werk.`,
         );
       } else if (!partner.isZero()) {
         aanname(
           invoer.partner?.werktKort
             ? "Voor het loon van uw partner is in deze periode geen vrijlating meegerekend."
-            : "Uw partner werkt 6 maanden of langer naast de bijstand. Daarom is voor het loon van uw partner geen vrijlating meegerekend.",
+            : `Uw partner werkt ${duurEerste()} maanden of langer naast de bijstand. Daarom is voor het loon van uw partner geen vrijlating meegerekend.`,
         );
       }
       v1.aannames.forEach(aanname);

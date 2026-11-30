@@ -46,6 +46,7 @@ parameters:
     bron: *pw22
     citaat: *c22
   - id: pw.vrijlating_n.percentage
+    vervalt: true
     omschrijving: Inkomstenvrijlating art. 31 lid 2 onder n Pw (deel van de netto inkomsten uit arbeid)
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.25" }
@@ -60,6 +61,7 @@ parameters:
       url: https://wetten.overheid.nl/BWBR0015703/2026-07-01#Hoofdstuk3_Paragraaf3.4_Artikel31_Lid2
       versie: "geldend vanaf 1 juli 2026"
   - id: pw.vrijlating_n.maximum
+    vervalt: true
     omschrijving: Maximaal vrij te laten inkomsten uit arbeid per maand (art. 31 lid 2 onder n Pw)
     eenheid: euro_per_maand
     waarde: { soort: bedrag, bedrag: "289.00" }
@@ -67,6 +69,7 @@ parameters:
     bron: *pw31
     citaat: *c31n
   - id: pw.vrijlating_n.duur
+    vervalt: true
     omschrijving: Maximale duur vrijlating onder n (maanden, onder de AOW-leeftijd)
     eenheid: maanden
     waarde: { soort: aantal, aantal: "6" }
@@ -74,6 +77,7 @@ parameters:
     bron: *pw31
     citaat: *c31n
   - id: pw.vrijlating_r.percentage
+    vervalt: true
     omschrijving: Vrijlating alleenstaande ouder met volledige zorg voor een kind tot 12 jaar (art. 31 lid 2 onder r Pw)
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.125" }
@@ -85,6 +89,7 @@ parameters:
       url: https://wetten.overheid.nl/BWBR0015703/2026-07-01#Hoofdstuk3_Paragraaf3.4_Artikel31_Lid2
       versie: "geldend vanaf 1 juli 2026"
   - id: pw.vrijlating_r.maximum
+    vervalt: true
     omschrijving: Maximaal vrij te laten bedrag alleenstaande ouder per maand (art. 31 lid 2 onder r Pw)
     eenheid: euro_per_maand
     waarde: { soort: bedrag, bedrag: "180.17" }
@@ -92,6 +97,7 @@ parameters:
     bron: *pw31
     citaat: *c31r
   - id: pw.vrijlating_r.duur
+    vervalt: true
     omschrijving: Maximale duur vrijlating onder r (aaneengesloten maanden, na de periode onder n)
     eenheid: maanden
     waarde: { soort: aantal, aantal: "30" }
@@ -99,6 +105,7 @@ parameters:
     bron: *pw31
     citaat: *c31r
   - id: pw.vrijlating_y.percentage
+    vervalt: true
     omschrijving: Vrijlating bij een medische urenbeperking (art. 31 lid 2 onder y Pw), zonder maximale duur
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.15" }
@@ -110,6 +117,7 @@ parameters:
       url: https://wetten.overheid.nl/BWBR0015703/2026-07-01#Hoofdstuk3_Paragraaf3.4_Artikel31_Lid2
       versie: "geldend vanaf 1 juli 2026"
   - id: pw.vrijlating_y.maximum
+    vervalt: true
     omschrijving: Maximaal vrij te laten bedrag bij een medische urenbeperking per maand (art. 31 lid 2 onder y Pw)
     eenheid: euro_per_maand
     waarde: { soort: bedrag, bedrag: "182.73" }
@@ -117,6 +125,7 @@ parameters:
     bron: *pw31
     citaat: *c31y
   - id: pw.vrijlating.minimumleeftijd
+    vervalt: true
     omschrijving: Vrijlating onder n en r geldt niet voor wie jonger is dan deze leeftijd (art. 31 lid 5 Pw)
     eenheid: jaren
     waarde: { soort: aantal, aantal: "27" }
@@ -314,6 +323,7 @@ parameters:
       versie: "geldend vanaf 1 juli 2026"
     notitie: "Controle: de gemeente Leiden noemt voor de Gemeentepolis (120%) bij alleenstaand van 18 tot 21 jaar € 399,48 zonder vakantiegeld. Dat is 120% × 95% × € 350,42."
   - id: pw.niet_rechthebbende.deel
+    vervalt: true
     omschrijving: Norm voor een echtgenoot als de partner geen recht op bijstand heeft, als deel van de gehuwdennorm (art. 24 Pw, tot en met 2026). Alleen als de rechthebbende 21 jaar of ouder is en geen kostendelers heeft.
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.50" }
