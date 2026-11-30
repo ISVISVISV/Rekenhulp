@@ -244,3 +244,19 @@ test("na de jaarwissel zonder nieuwe bedragen: de oude regels, met een melding, 
   for (const id of ["sleutelpas", "huurtoeslag", "zorgtoeslag"]) expect(ids).toContain(id);
   await geenToegankelijkheidsfouten(page);
 });
+
+test("vooruit in de browser kan alleen als de stappen ervoor goed zijn ingevuld", async ({ page }) => {
+  await page.goto(ADRES);
+  await page.getByRole("button", { name: "Begin de check" }).click();
+  await page.getByLabel("Uw geboortedatum", { exact: true }).fill(jaar(35));
+  await kies(page, "Woont u samen met een partner?", "Nee");
+  await kies(page, "Heeft u kinderen die bij u wonen?", "Nee");
+  await kies(page, "Waar woont u?", "Ik heb geen vaste woonplek");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Uw inkomen" })).toBeVisible();
+  await page.goBack();
+  await page.getByLabel("Uw geboortedatum", { exact: true }).fill("");
+  await page.goForward();
+  await expect(page.getByLabel("Uw geboortedatum", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Uw inkomen" })).toHaveCount(0);
+});

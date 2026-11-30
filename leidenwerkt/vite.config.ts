@@ -7,7 +7,8 @@ import pakket from "../package.json" with { type: "json" };
 export default defineConfig(({ mode }) => ({
   base: "./",
   // Het versienummer staat in de voettekst en op de afdruk.
-  define: { __VERSIE__: JSON.stringify(pakket.version) },
+  // __LOS__: het losse bestand heeft geen startpagina erboven (Kopvlak).
+  define: { __VERSIE__: JSON.stringify(pakket.version), __LOS__: JSON.stringify(mode === "los") },
   plugins: mode === "los" ? [react(), viteSingleFile()] : [react()],
   build: {
     outDir: mode === "los" ? "dist-los" : "dist",

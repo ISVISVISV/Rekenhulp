@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
 import { Bron, Datum, Keuze, Kopvlak, Vangnet, Veld, Vinkjes } from "@rekenhulp/ui";
-import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
+import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
 import { Icoon } from "./iconen.tsx";
 import { Overzicht } from "./Overzicht.tsx";
 import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
@@ -27,13 +27,24 @@ export function App() {
   }, [stap]);
 
   // De terugknop van de browser gaat een stap terug.
+  const stand = useRef({ f, stap });
+  stand.current = { f, stap };
   useEffect(() => {
     // De browser zet de positie op de pagina niet terug bij een stap terug: elke stap begint bovenaan.
     history.scrollRestoration = "manual";
     history.replaceState({ stap: 0 }, "");
     const bijTerug = (e: PopStateEvent) => {
+      const doel = typeof e.state?.stap === "number" ? (e.state.stap as number) : 0;
+      const nu = stand.current;
+      // Vooruit kan alleen als de stappen ervoor goed zijn ingevuld (zoals in Leidenwerkt).
+      for (let s = Math.max(nu.stap, 1); s < doel; s++) {
+        if (Object.keys(controleer(nu.f, s)).length > 0) {
+          history.replaceState({ stap: nu.stap }, "");
+          return;
+        }
+      }
       setFouten({});
-      setStap(typeof e.state?.stap === "number" ? (e.state.stap as number) : 0);
+      setStap(doel);
     };
     window.addEventListener("popstate", bijTerug);
     return () => window.removeEventListener("popstate", bijTerug);
@@ -379,7 +390,7 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
           fout={fouten.kaleHuur}
         />
       )}
-      {!bijIemandAnders(f) && (
+      {vraagBewoners(f) && (
         <Keuze
           naam="andereBewoners"
           legend={VRAAG.andereBewoners}
@@ -392,9 +403,10 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
       )}
       {vraagAantal(f) && (
         <>
-          <Veld id="andereAantal" label={bijIemandAnders(f) ? VRAAG.andereAantalBijIemand(paar, f.heeftKinderen === "ja") : VRAAG.andereAantal} voorbeeld="bijv. 1" waarde={f.andereAantal} onChange={(v) => zet("andereAantal", v)} fout={fouten.andereAantal} />
+          <Veld id="andereAantal" soort="geheel" label={bijIemandAnders(f) ? VRAAG.andereAantalBijIemand(paar, f.heeftKinderen === "ja") : VRAAG.andereAantal} voorbeeld="bijv. 1" waarde={f.andereAantal} onChange={(v) => zet("andereAantal", v)} fout={fouten.andereAantal} />
           <Veld
             id="andereOuder"
+            soort="geheel"
             label={VRAAG.andereOuder}
             hint={
               <>

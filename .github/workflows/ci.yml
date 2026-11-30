@@ -75,7 +75,6 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           npm run build:leidengeldwijzer
-          npm run build:start
           rm -rf site && cp -r start/dist site
           cp -r leidenwerkt/dist site/leidenwerkt
           cp -r leidengeldwijzer/dist site/leidengeldwijzer

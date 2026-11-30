@@ -481,7 +481,7 @@ function Vergelijking({ r, allIn, tweeBanen }: { r: Resultaat; allIn?: boolean; 
         <th scope="row">
           {p.label}
           {id === "loon" && tweeBanen ? ", beide banen" : ""}
-          {(id === "loon" || id === "loon_partner") && !allIn ? " (met vakantiegeld)" : ""}
+          {(id === "loon" && !allIn) || id === "loon_partner" ? " (met vakantiegeld)" : ""}
           {onzeker && (
             <span className="ster" title="Nog niet officieel bevestigd">
               *<span className="sr">nog niet officieel bevestigd</span>
@@ -775,11 +775,12 @@ function TabelNoten({ f, r, uren }: { f: Formulier; r: Resultaat; uren: number }
     if (loon.per !== "uur" && ingevuldeUren > 0 && uren !== ingevuldeUren) {
       const netto = loon.per === "netto" || loon.per === "nettoweek" || loon.per === "nettovierweken";
       // Van een bedrag per maand terug naar het bedrag per week of per 4 weken.
-      const naarPer = loon.per === "week" || loon.per === "nettoweek" ? 12 / 52 : loon.per === "vierweken" || loon.per === "nettovierweken" ? 12 / 13 : 1;
+      const naarPer = loon.per === "week" || loon.per === "nettoweek" ? D(12).div(52) : loon.per === "vierweken" || loon.per === "nettovierweken" ? D(12).div(13) : D(1);
+      // Met de helpers van de rekenkern, geen floats. Het vakantiegeld komt uit dezelfde regels als de berekening (r.datum).
       const bedrag = netto
-        ? (Number(nettoLoon) / (1 + Number(new Lezer(standaardRegels, r.datum).breuk("wml.vakantiebijslag")))) * naarPer
-        : ((getal(loon.bedrag) ?? 0) * uren) / ingevuldeUren;
-      geschaald = `, bij ${ingevuldeUren} uur per week. Bij ${uren} uur is dat ${netto ? "ongeveer " : ""}${euro(String(Math.round(bedrag)), true)} ${LOON_PER[loon.per]}`;
+        ? D(nettoLoon ?? 0).div(D(1).plus(new Lezer(standaardRegels, r.datum).breuk("wml.vakantiebijslag"))).times(naarPer)
+        : D(getal(loon.bedrag) ?? 0).times(uren).div(ingevuldeUren);
+      geschaald = `, bij ${ingevuldeUren} uur per week. Bij ${uren} uur is dat ${netto ? "ongeveer " : ""}${euro(bedrag.toFixed(0), true)} ${LOON_PER[loon.per]}`;
     }
     noten.push(
       `U vulde ${bedragTekst(loon.bedrag)} ${LOON_PER[loon.per]} in${geschaald}. In de tabel staat het netto loon${loon.per === "netto" || loon.per === "nettoweek" || loon.per === "nettovierweken" ? "" : ": na belasting en premies"}${omgerekend}${vakantiegeld}.`,

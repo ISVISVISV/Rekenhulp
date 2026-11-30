@@ -282,13 +282,19 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
   const anderNetto = D(invoer.anderInkomenPerMaand ?? 0);
   const kinderalimentatie = D(invoer.kinderalimentatiePerMaand ?? 0);
   const partneralimentatie = D(invoer.partneralimentatiePerMaand ?? 0);
-  const lAlimentatie = new Lezer(regels, datum);
-  const tariefSchijf1 = partneralimentatie.gt(0) ? D(lAlimentatie.zonderNoteren(() => lAlimentatie.schijven("ib.box1.schijven"))[0].percentage) : NUL;
-  const partneralimentatieNetto = partneralimentatie.times(D(1).minus(tariefSchijf1));
-  const ander = anderNetto.plus(kinderalimentatie).plus(partneralimentatieNetto);
+  // Zonder het belastingtarief (ontbrekende regels) is het andere inkomen onbekend; de posten die het nodig hebben, melden dat.
+  let anderBekend: Bedrag | undefined;
+  try {
+    const lAlimentatie = new Lezer(regels, datum);
+    const tariefSchijf1 = partneralimentatie.gt(0) ? D(lAlimentatie.zonderNoteren(() => lAlimentatie.schijven("ib.box1.schijven"))[0].percentage) : NUL;
+    anderBekend = anderNetto.plus(kinderalimentatie).plus(partneralimentatie.times(D(1).minus(tariefSchijf1)));
+  } catch (e) {
+    if (!(e instanceof OntbrekendeParameter)) throw e;
+  }
+  const anderInkomen = () => nodig(anderBekend, "de belasting over de partneralimentatie");
   // Voor de toeslagen telt kinderalimentatie niet mee; partneralimentatie telt bruto mee (zie toetsingsinkomen).
   const anderVoorToeslagen = anderNetto;
-  if (ander.gt(0)) {
+  if (anderNetto.gt(0) || kinderalimentatie.gt(0) || partneralimentatie.gt(0)) {
     // De naam van de regel zegt wat erin zit.
     const soorten = [anderNetto, kinderalimentatie, partneralimentatie].filter((x) => x.gt(0)).length;
     const naam =
@@ -313,7 +319,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
             "Over partneralimentatie betaalt u inkomstenbelasting. De bijstand telt het bedrag na belasting (Participatiewet, art. 31 lid 3). De rekenhulp rekent met het tarief van de eerste schijf, en neemt aan dat uw heffingskortingen al gebruikt worden voor uw bijstand of loon.",
           );
         }
-        return ander;
+        return anderInkomen();
       }),
     );
   }
@@ -328,6 +334,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       const korting = woonkorting(l, invoer);
       const norm = basisnorm.norm.minus(korting.bedrag);
       const uitleg = basisnorm.uitleg;
+      const ander = anderInkomen();
       const inkomen = eigen.plus(partner).plus(ander);
       if (!korting.bedrag.isZero()) {
         stap(uitleg, basisnorm.norm);
@@ -587,7 +594,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
             .div(vg.plus(1))
             .plus((kern.nettoPartnerMaand ?? NUL).div(vgVan(partnerWerk).plus(1)))
             .plus(nodig(kern.bijstandMaand, "de bijstand").times(D(1).minus(vt)))
-            .plus(ander);
+            .plus(anderInkomen());
           stap(`Netto inkomen van ${paar ? "uw huishouden" : "u"} per maand (loon en bijstand), zonder vakantiegeld`, inkomen);
           const g0 = norm.times(l.breuk("leiden.bb.draagkracht.vrij_tot"));
           const g1 = norm.times(l.breuk("leiden.bb.draagkracht.grens1"));
@@ -915,8 +922,8 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
   // ligt altijd onder de grens. Zonder bijstand telt het hele netto inkomen.
   // De tabellen van de gemeente noemen grenzen zonder vakantiegeld. Daarom staan grens en inkomen hier allebei zonder
   // vakantiegeld (zie inkomenLeidseGrenzen).
-  const vt = l.breuk("pw.vakantietoeslag");
-  const minimum = (): Bedrag | undefined => sociaalMinimum(l, invoer)?.times(D(1).minus(vt));
+  // Binnen probeer: zonder de vakantietoeslag in de regels vallen deze meldingen weg in plaats van de hele berekening.
+  const minimum = (): Bedrag | undefined => sociaalMinimum(l, invoer)?.times(D(1).minus(l.breuk("pw.vakantietoeslag")));
   const inkomenWerk = inkomenLeidseGrenzen(invoer, werk);
   probeer(() => {
     const grens = l.breuk("leiden.sleutelpas.inkomensgrens");
@@ -976,7 +983,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
 
   // Leiden: vergoeding zwemabonnement (tot 120% van de norm voor de bijzondere bijstand).
   probeer(() => {
-    const grens = normBijzondereBijstand(l, invoer).times(D(1).minus(vt)).times(l.breuk("leiden.czm.inkomensgrens"));
+    const grens = normBijzondereBijstand(l, invoer).times(D(1).minus(l.breuk("pw.vakantietoeslag"))).times(l.breuk("leiden.czm.inkomensgrens"));
     const boven = inkomenWerk.gt(grens);
     uit.push({
       soort: boven ? "waarschuwing" : "info",
