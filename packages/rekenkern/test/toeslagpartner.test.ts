@@ -99,7 +99,9 @@ describe("Leidengeldwijzer: zorgtoeslag zonder toeslagpartner", () => {
   });
   it("alleen u, of alleen uw partner", () => {
     expect(uitslag(check({ partner: { leeftijd: 40, inkomen: { loon: 4500 } } }), "zorgtoeslag")!.waarom).toContain("Alleen u krijgt zorgtoeslag.");
-    expect(uitslag(check({ aanvrager: { leeftijd: 40, inkomen: { loon: 4500 } } }), "zorgtoeslag")!.waarom).toContain("Alleen uw partner krijgt zorgtoeslag. Uw partner vraagt dit zelf aan.");
+    const p = uitslag(check({ aanvrager: { leeftijd: 40, inkomen: { loon: 4500 } } }), "zorgtoeslag")!;
+    expect(p.waarom).toContain("Alleen uw partner krijgt zorgtoeslag. Uw partner vraagt dit zelf aan.");
+    expect(p.waarom).toContain("met het inkomen van uw partner");
   });
   it("niet uit te rekenen: misschien, ieder apart aanvragen", () => {
     const u = uitslag(check({ partner: { leeftijd: 40, inkomen: { bedrijf: 1000 } } }), "zorgtoeslag")!;
@@ -120,6 +122,18 @@ describe("Leidengeldwijzer: vermogen per persoon", () => {
   it("huurtoeslag: tussen 1 en 2 keer de grens misschien, boven 2 keer nee", () => {
     expect(uitslag(check({ vermogen: geld(50000) }), "huurtoeslag")!.kans).toBe("misschien");
     expect(uitslag(check({ vermogen: geld(80000) }), "huurtoeslag")!.kans).toBe("nee");
+  });
+});
+
+describe("Leidengeldwijzer: fiscaal partner bij nee", () => {
+  // 125.000 spaargeld en 10.000 schuld. Met fiscaal partner telt de schuld boven 7.600 (vermogen 122.600), zonder boven 3.800
+  // (vermogen 118.800). Alleen zonder fiscaal partner ligt het onder de grens van de zorgtoeslag voor één persoon (119.122).
+  const v = { betaalrekening: 0, spaarrekening: 125000, voertuigen: [], beleggingen: 0, spullen: 0, schulden: 10000 };
+  it("met een minderjarig kind in huis blijven ze fiscaal partner: dubbele schuldendrempel", () => {
+    const met = uitslag(check({ vermogen: v, kinderen: [{ leeftijd: 5 }], kinderbijslag: true }), "zorgtoeslag")!;
+    const zonder = uitslag(check({ vermogen: v }), "zorgtoeslag")!;
+    expect(met.waarom).toContain("Het geld en bezit tellen per persoon.");
+    expect(zonder.waarom).not.toContain("Het geld en bezit tellen per persoon.");
   });
 });
 
@@ -155,6 +169,11 @@ describe("Leidengeldwijzer: art. 24a Pw bij een partner met studiefinanciering",
   });
   it("nee: geen ophoging, wel een grens", () => {
     const u = uitslag(i(false), "bijstand")!;
+    expect(u.bronnen.map((b) => b.titel).join()).not.toContain("art. 24a");
+    expect(u.waarom).toContain("De grens is ongeveer");
+  });
+  it("ja, maar zonder kinderbijslag: geen ten laste komend kind, dus geen ophoging (art. 4 lid 1 onder e Pw)", () => {
+    const u = uitslag({ ...i(true), kinderbijslag: false }, "bijstand")!;
     expect(u.bronnen.map((b) => b.titel).join()).not.toContain("art. 24a");
     expect(u.waarom).toContain("De grens is ongeveer");
   });

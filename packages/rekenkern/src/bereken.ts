@@ -436,7 +436,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       const eigenLoon = wie === "aanvrager" ? brutoJaarloon(werk).minus(pensioenJaar(werk)) : brutoJaarloon(partnerWerk).minus(pensioenJaar(partnerWerk));
       const eigenBijstand = wie === "aanvrager" ? bijstandAanvrager : bijstandPartner;
       const eigen = eigenLoon.plus(eigenBijstand).plus(wie === "aanvrager" ? partneralimentatie.times(12) : NUL);
-      if (paar) aanname("U en uw partner zijn geen toeslagpartners. Daarom telt voor deze toeslag alleen het eigen inkomen. De bijstand is half om half verdeeld.");
+      aanname(`U en uw partner zijn geen toeslagpartners. Daarom telt voor deze toeslag alleen het eigen inkomen.${paar ? " De bijstand is half om half verdeeld." : ""}`);
       if (wie === "aanvrager" && anderVoorToeslagen.plus(partneralimentatie).gt(0)) aanname("Uw andere inkomen telt hier bij u.");
       stap(wie === "aanvrager" ? "Geschat bruto inkomen per jaar van u (Dienst Toeslagen kijkt naar het hele jaar)" : "Geschat bruto inkomen per jaar van uw partner (Dienst Toeslagen kijkt naar het hele jaar)", eigen);
       return eigen;

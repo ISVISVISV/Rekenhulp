@@ -85,7 +85,8 @@ export function zorgtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
         : u.gt(0)
           ? "Alleen u krijgt zorgtoeslag. U vraagt dit voor uzelf aan."
           : "Alleen uw partner krijgt zorgtoeslag. Uw partner vraagt dit zelf aan.";
-    return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(u.plus(p))} per maand`, waarom: `${wie} Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. ${v.zin}` };
+    const met = u.gt(0) && p.gt(0) ? "met uw inkomen en dat van uw partner" : u.gt(0) ? "met uw inkomen" : "met het inkomen van uw partner";
+    return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(u.plus(p))} per maand`, waarom: `${wie} Leidengeldwijzer heeft de toeslag uitgerekend ${met}. ${v.zin}` };
   }
   if (!z.ti) return { ...basis, kans: "misschien", waarom: z.geenBedrag };
   const bedrag = maandbedragToeslag(zorgtoeslagBerekenen(l, z.ti, paar).div(12));
@@ -146,7 +147,7 @@ export function huurtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
   const anderenZin = anderen ? " Het inkomen van de andere volwassenen in huis telt mee. Hun geld en bezit telt ook mee. Dat rekent Leidengeldwijzer niet uit." : "";
   if (personen.every((p) => p.leeftijd < 21))
     return { ...basis, kans: "misschien", waarom: "Leidengeldwijzer rekent de huurtoeslag voor jongeren onder de 21 jaar niet uit. Doe de proefberekening van Dienst Toeslagen." };
-  if (!z.ti || invoer.kaleHuurPerMaand === undefined) return { ...basis, kans: "misschien", waarom: z.geenBedrag };
+  if (!z.ti || invoer.kaleHuurPerMaand === undefined) return { ...basis, kans: "misschien", waarom: `${z.geenBedrag}${v.kans === "misschien" ? ` ${v.zin}` : ""}` };
   const personenAantal = personen.length + invoer.kinderen.length + (invoer.andereBewoners ? (invoer.andereBewonersAantal ?? 0) : 0);
   const r = huurtoeslagBerekenen(l, D(invoer.kaleHuurPerMaand), z.ti.plus(inkomenAnderen), personenAantal);
   const bedrag = maandbedragToeslag(r.perMaand);

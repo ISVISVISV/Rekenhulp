@@ -327,7 +327,8 @@ function nietRechthebbendePartner(c: Context, basis: Omit<NonNullable<MogelijkeU
   // met een partner die ook toeslagpartner is een verhoging bij: 1/12 van de alleenstaande-ouderkop van het kindgebonden budget
   // (art. 24a; a, b en c gelden alle drie). Is de partner geen toeslagpartner, dan krijgt de ouder die kop zelf van Dienst Toeslagen.
   // Weet Leidengeldwijzer het niet (geen antwoord, of het bedrag van de kop is nog niet bekend), dan geen grens.
-  const metKind = vanaf2027 && c.minderjarig.length > 0;
+  // Een ten laste komend kind: jonger dan 18, met kinderbijslag (art. 4 lid 1 onder e Pw).
+  const metKind = vanaf2027 && c.minderjarig.length > 0 && invoer.kinderbijslag !== false;
   const ophoging24a = (): Bedrag | undefined =>
     !metKind || invoer.toeslagpartner === false
       ? NUL

@@ -287,6 +287,24 @@ Tekens in de kolom Status: ✓ uit de bron, ? nog uitzoeken, ! vraag voor de pra
 | Kinderopvangtoeslag | Wie het kan krijgen | Zie de tabel "Kinderopvangtoeslag: wie kan het krijgen" hieronder | ✓ | [Wet kinderopvang art. 1.6](https://wetten.overheid.nl/BWBR0017017/2026-01-01) |
 | Huurtoeslag | Vermogen 2027 | "niet hoger is dan € 39.480"; met toeslagpartner "maximaal € 78.960"; "Ook medebewoners mogen niet meer dan € 39.480 aan vermogen hebben" | ✓ | [Dienst Toeslagen, maximaal vermogen huurtoeslag](https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag) |
 
+#### Toeslagpartner vanaf 2027
+
+Vanaf 1 januari 2027 is een partner voor de bijstand (art. 3 Pw) niet altijd ook toeslagpartner (art. 3 Awir, Stb. 2026, 326, art. I). Lid 1: "De echtgenoot of geregistreerd partner van de belanghebbende wordt als partner van de belanghebbende aangemerkt." Lid 2: zonder echtgenoot of geregistreerd partner alleen wie op hetzelfde adres staat, als beiden 18 jaar of ouder zijn, en "a. met wie de belanghebbende een notarieel samenlevingscontract is aangegaan", b. samen een kind heeft, c. een kind van de ander heeft erkend, d. als pensioenpartner is aangemeld, of e. samen een eigen woning heeft waar beiden wonen. Het samengestelde gezin en "vorig jaar partner" vervallen als grond.
+
+Beide rekenhulpen vragen daarom, alleen met een partner en vanaf de rekendatum 1 januari 2027: "Geldt een van deze dingen voor u en uw partner?", met de vijf situaties als lijst. Bij "Nee":
+
+| Onderdeel | Wat de rekenhulp doet | Grond |
+|---|---|---|
+| Zorgtoeslag | Ieder apart, met het eigen toetsingsinkomen. Leidenwerkt: twee posten. Leidengeldwijzer: één regel met het totaal en een van vier teksten (allebei, alleen u, alleen uw partner, of niet uit te rekenen) | Art. 3 Awir; art. 2 Wzt |
+| Kindgebonden budget | Als ouder zonder partner, met het eigen inkomen, de verhoging van art. 2 lid 6 Wkb en de drempel voor een alleenstaande. "Alleen de ouder met de kinderbijslag krijgt dit geld." | Art. 2 lid 1 en 6 Wkb; Stb. 2026, 326, art. VIIIA lid 2 |
+| Kinderopvangtoeslag | De partner hoeft niet te werken (art. 1.6 lid 3 Wko geldt voor de partner van de Awir). "Dit geldt alleen voor uw eigen kind." | Art. 1.6 lid 3 Wko; art. 4 Awir |
+| Huurtoeslag | Gelijk: de partner telt als medebewoner. Zijn inkomen telt mee, het aantal personen blijft gelijk | Art. 7 lid 1 Wht; art. 2 lid 1 onder r Awir |
+| Vermogen (Leidengeldwijzer) | Telt per persoon, maar Leidengeldwijzer weet alleen het totaal. Zorgtoeslag en kindgebonden budget: boven 1× de grens voor één persoon "misschien". Huurtoeslag: boven 1× "misschien", boven 2× "nee", want dan zit een van beiden er zeker boven | Art. 7 lid 3 en 4 Awir |
+| Schuldendrempel en heffingsvrij vermogen | Volgen het fiscale partnerschap. Met een minderjarig kind van een van beiden in huis blijven ze fiscaal partner. Zonder zijn ze dat bij "Nee" ook niet | Art. 1.2 lid 1 onder e Wet IB 2001; Stb. 2026, 326, art. II |
+| Bijstand en Leidse regelingen | Gelijk: de partner van art. 3 Pw | Art. 3 Pw |
+
+De regel dat beiden 18 jaar of ouder moeten zijn, zit niet in de rekenkern. De rekenhulpen laten niemand onder de 18 toe, en voor getrouwde partners geldt die eis niet.
+
 ### Regelingen van de gemeente Leiden
 
 De gemeente noemt op [Hulp bij laag inkomen](https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen/): gratis openbaar vervoer, individuele inkomenstoeslag, bijzondere bijstand, hulp bij kosten sport en cultuur, hulp bij kosten schoolgaande kinderen, tegemoetkoming voor alleenverdieners, studietoeslag, zwemabonnement voor de zomer, kwijtschelding van belastingen, betalingsregeling belastingen, collectieve aanvullende zorgverzekering, energiecoach en hulp bij geldzaken.
@@ -455,7 +473,7 @@ Antwoorden van de gemeente Leiden (Ian, na overleg met collega's). Er is geen we
 - **Het normbedrag hangt af van de opleiding:** per 1 januari 2026 mbo € 928,58 uitwonend en € 657,49 thuiswonend, hbo en wo € 1.130,77 en € 936,46 (art. 3.18 WSF 2000). Leidengeldwijzer vraagt niet naar de opleiding (besluit van Ian, 25 november 2026). Het rekent met het laagste bedrag voor uitwonend, of voor thuiswonend als het stel bij iemand anders in huis woont. Is het inkomen daarmee al te hoog, dan is het altijd te hoog. Anders zegt Leidengeldwijzer "misschien".
 - **Art. 32 lid 3 Pw:** "Indien een van de gehuwden geen recht op algemene bijstand heeft, wordt zijn inkomen slechts in aanmerking genomen voor zover het inkomen van de gehuwden tezamen, met inbegrip van de bijstand die zou worden verleend indien zijn inkomen niet in aanmerking wordt genomen, meer zou bedragen dan de bijstandsnorm voor gehuwden." Leidengeldwijzer telt het inkomen van de partner met studiefinanciering daarom alleen voor het deel boven de gehuwdennorm. Met alleen het normbedrag mbo (€ 928,58) is dat in 2026 niets.
 - **Art. 24 geldt alleen** als de partner met recht op bijstand 21 jaar of ouder is en geen kostendelers heeft. Anders: misschien.
-- **Vanaf 1 januari 2027** krijgt die partner de norm voor een alleenstaande (art. 24 lid a, versie 2027). Een ouder met een kind krijgt een verhoging (art. 24a). Leidengeldwijzer gebruikt de norm voor een alleenstaande, en zegt bij kinderen jonger dan 18 "misschien".
+- **Vanaf 1 januari 2027** krijgt die partner de norm voor een alleenstaande (art. 24 lid a, versie 2027). Een ouder met een kind krijgt een verhoging (art. 24a). Leidengeldwijzer gebruikt de norm voor een alleenstaande. Bij een kind jonger dan 18 met kinderbijslag hangt de verhoging af van de toeslagpartner (zie hieronder, "Toeslagpartner vanaf 2027"): is de partner ook toeslagpartner, dan komt er 1/12 van het bedrag van art. 2 lid 6 Wkb (`kgb.alleenstaande_ouderkop`) bij. Zo niet, dan krijgt de ouder dat bedrag zelf via het kindgebonden budget en is er geen verhoging. Zonder antwoord, of zolang dat bedrag voor 2027 ontbreekt, zegt Leidengeldwijzer "misschien". Art. 24a (Stb. 2025, 312, art. I onder P): "De norm wordt opgehoogd met 1/12 van het bedrag genoemd in artikel 2, zesde lid, van de Wet op het kindgebonden budget voor de belanghebbende, die a. een rechtmatig in Nederland verblijvend, ten laste komend kind heeft; b. een partner heeft, als bedoeld in artikel 3 van de Algemene wet inkomensafhankelijke regelingen; c. op basis van deze wet wordt aangemerkt als gehuwd, maar van wie de partner geen recht heeft op algemene bijstand." Onderdeel a, b en c gelden alle drie.
 - **Een partner van 27 jaar of ouder met studiefinanciering** telt Leidengeldwijzer ook als niet-rechthebbend, net als de aanvrager zelf (art. 15 Pw).
 
 ### Vragen voor de praktijk

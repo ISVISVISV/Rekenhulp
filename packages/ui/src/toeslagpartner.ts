@@ -11,5 +11,5 @@ export const TOESLAGPARTNER = {
     "U staat bij een pensioenfonds aangemeld als partner.",
     "U heeft samen een koophuis en u woont daar allebei.",
   ],
-  hint: "Vanaf 2027 is uw partner niet altijd ook uw partner voor de toeslagen. Geldt niets hiervan? Dan krijgt u ieder apart zorgtoeslag. Voor de bijstand blijft uw partner wel uw partner.",
+  hint: "Vanaf 2027 is uw partner niet altijd ook uw partner voor de toeslagen. Geldt niets hiervan? Dan kijkt Dienst Toeslagen voor de toeslagen naar u apart. Voor de bijstand blijft uw partner wel uw partner.",
 };
