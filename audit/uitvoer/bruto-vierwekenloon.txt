@@ -25,7 +25,7 @@ Huurtoeslag	€ 450	€ 450
 Totaal binnen	€ 1.998	€ 2.451
 U houdt over	€ 1.998	€ 2.451
 U vulde € 1.650 bruto per 4 weken in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag en huurtoeslag blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag en huurtoeslag blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten
 

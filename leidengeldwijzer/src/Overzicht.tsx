@@ -176,7 +176,19 @@ export function Overzicht({ f }: { f: Formulier }) {
 
       <Afdruk f={f} uitslagen={uitslagen} />
 
-      <dialog ref={venster} className="venster" aria-labelledby="venster-kop" onClose={gesloten}>
+      {/* Klikken naast het venster (op de achtergrond) sluit het. */}
+      <dialog
+        ref={venster}
+        className="venster"
+        aria-labelledby="venster-kop"
+        onClose={gesloten}
+        onClick={(e) => {
+          // Alleen buiten de rand: een klik op de witruimte binnen het venster heeft ook het venster als doel.
+          const r = e.currentTarget.getBoundingClientRect();
+          const buiten = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          if (e.target === e.currentTarget && buiten) e.currentTarget.close();
+        }}
+      >
         {open && (
           <>
             <div className="venster-bovenkant">

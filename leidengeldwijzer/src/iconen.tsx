@@ -125,6 +125,7 @@ const BIJ: Record<string, keyof typeof PADEN> = {
   iit: "euro",
   alleenverdieners: "euro",
   studietoeslag: "boek",
+  "studietoeslag-partner": "boek",
   smi: "opvang",
   kwijtschelding: "brief",
   bijzondere_bijstand: "hand",

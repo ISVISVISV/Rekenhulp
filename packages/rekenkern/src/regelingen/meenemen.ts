@@ -118,10 +118,23 @@ const MEENEMEN: Record<string, Meenemen> = {
   },
 };
 
+const PARTNER_STUDIE = {
+  kop: "Online vraagt uw partner het aan met DigiD. Uw partner stuurt een kopie mee van:",
+  lijst: [
+    "De inschrijving bij de school.",
+    "De brief van DUO over de studiefinanciering.",
+    "Het stagecontract, als uw partner stage loopt.",
+    "De bankpas.",
+    "Een verklaring van een specialist, als uw partner die heeft.",
+  ],
+  bron: CITATEN.meenemenStudietoeslag,
+};
+
 /** Voegt toe wat u nodig heeft voor de aanvraag, met de bron. Niet bij "waarschijnlijk niet", en niet als u iets vanzelf krijgt.
  * Wel bij hulp ("Als u het nodig heeft"): daar heeft alleen de kinderopvang bij sociale of medische problemen een lijst. */
 export function metMeenemen(u: Uitslag, c: Context): Uitslag {
-  const m = MEENEMEN[u.id];
+  // De studietoeslag van de partner vraagt dezelfde papieren, van de partner.
+  const m = u.id === "studietoeslag-partner" ? PARTNER_STUDIE : MEENEMEN[u.id];
   if (!m || u.kans === "nee") return u;
   // Met bijstand krijgt u de Sleutelpas vanzelf (art. 3.1).
   if (u.id === "sleutelpas" && c.invoer.bijstand && !c.metAow) return u;

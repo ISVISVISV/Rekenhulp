@@ -454,7 +454,7 @@ test("bij iemand in huis met kostgeld: alleen het deel voor de woonruimte telt, 
   await page.getByRole("button", { name: "Begin met rekenen" }).click();
   await geboren(page, "Uw geboortedatum", 30);
   await verder(page);
-  await page.getByLabel("Bij iemand anders in huis, en ik betaal kostgeld of huur").check();
+  await page.getByLabel("Bij iemand anders in huis. Ik betaal kostgeld of huur.").check();
   await page.getByLabel("Hoeveel betaalt u per maand voor uw woonruimte?").fill("150");
   // Bij iemand anders in huis: geen ja/nee-vraag, meteen het aantal. De persoon bij wie u woont is hier 25.
   await expect(page.getByRole("group", { name: /Wonen er nog andere mensen/ })).toHaveCount(0);
@@ -512,7 +512,7 @@ test("omwegen: een oud bedrag blijft niet hangen, opgeloste fouten verdwijnen, e
   // Van huur naar kostgeld en terug: het veld begint steeds leeg.
   await page.getByLabel("In een huurwoning met een eigen voordeur, keuken, wc en douche").check();
   await page.getByLabel("Kale huur per maand").fill("750");
-  await page.getByLabel("Bij iemand anders in huis, en ik betaal kostgeld of huur").check();
+  await page.getByLabel("Bij iemand anders in huis. Ik betaal kostgeld of huur.").check();
   await expect(page.getByLabel("Hoeveel betaalt u per maand voor uw woonruimte?")).toHaveValue("");
   await page.getByLabel("Hoeveel betaalt u per maand voor uw woonruimte?").fill("300");
   await page.getByLabel("In een huurwoning met een eigen voordeur, keuken, wc en douche").check();

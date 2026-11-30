@@ -56,6 +56,7 @@ export interface Formulier {
   partnerInkomen: InkomenVelden;
   langLaag: "" | "ja" | "nee" | "onbekend";
   studieMedisch: JaNee;
+  partnerStudieMedisch: JaNee;
   /** Welke soorten geld en bezit iemand heeft. */
   bezit: Bezit[];
   betaalrekening: string;
@@ -108,6 +109,7 @@ export const leegFormulier: Formulier = {
   partnerInkomen: leegInkomen,
   langLaag: "",
   studieMedisch: "",
+  partnerStudieMedisch: "",
   bezit: [],
   betaalrekening: "",
   spaarrekening: "",
@@ -161,15 +163,17 @@ export const vraagWerkNaastBijstand = (f: Formulier) =>
   f.bijstand === "ja" && kinderen(f).some((k, i) => vraagOpvang(k) && naarOpvang(infoVan(f, i)));
 /**
  * Welke uitkering iemand krijgt, telt alleen voor de studietoeslag: met Wajong krijgt u die niet (art. 36b Pw).
- * Daarom komt de vraag alleen bij de aanvrager, met studiefinanciering en een uitkering van UWV.
+ * Daarom komt de vraag alleen bij wie studiefinanciering en een uitkering van UWV heeft: de aanvrager of de partner.
  */
-export const vraagUitkering = (v: InkomenVelden, partner: boolean) => !partner && v.soorten.includes("uwv") && v.soorten.includes("studiefinanciering");
+export const vraagUitkering = (v: InkomenVelden, _partner: boolean) => v.soorten.includes("uwv") && v.soorten.includes("studiefinanciering");
 export const bedragSoorten = (v: InkomenVelden, aow = true): Bedragsoort[] =>
   v.soorten.filter((s): s is Bedragsoort => s !== "geen" && (aow || !ALLEEN_AOW.includes(s)));
 const studeert = (f: Formulier) => vraagInkomen(f) && f.inkomen.soorten.includes("studiefinanciering");
 /** Alleen voor de individuele inkomenstoeslag: vanaf 23 jaar, en de aanvrager en de partner hebben nog niet de AOW-leeftijd. */
 export const vraagLangLaag = (f: Formulier) => (leeftijd(f.geboren) ?? 0) >= 23 && !metAow(f) && !studeert(f);
 export const vraagStudie = studeert;
+/** Studietoeslag is een recht van de student zelf (art. 36b Pw): ook voor een partner met studiefinanciering. */
+export const vraagStudiePartner = (f: Formulier) => vraagInkomen(f) && f.partner === "ja" && f.partnerInkomen.soorten.includes("studiefinanciering");
 export const vraagHuur = (f: Formulier) => f.woont === "huur";
 /** Voor de huurtoeslag: hoeveel andere mensen en hun inkomen. Alleen bij een huurwoning. */
 /** Hoeveel andere mensen er wonen, en hoeveel van hen 27 jaar of ouder zijn. Voor de bijstand en de huurtoeslag. */
@@ -261,6 +265,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
     }
     if (vraagLangLaag(f) && !f.langLaag) fouten.langLaag = kies;
     if (vraagStudie(f) && !f.studieMedisch) fouten.studieMedisch = kies;
+    if (vraagStudiePartner(f) && !f.partnerStudieMedisch) fouten.partnerStudieMedisch = kies;
   }
   if (stap === 3) {
     if (f.bezit.length === 0) fouten.bezit = "Kies minstens één antwoord.";
@@ -320,6 +325,7 @@ export function naarInvoer(f: Formulier): CheckInvoer {
     bijstand,
     langLaagInkomen: vraagLangLaag(f) ? f.langLaag || undefined : undefined,
     studieMedisch: vraagStudie(f) ? f.studieMedisch || undefined : undefined,
+    partnerStudieMedisch: vraagStudiePartner(f) ? f.partnerStudieMedisch || undefined : undefined,
     wonen: f.woont || "huur",
     kaleHuurPerMaand: vraagHuur(f) ? getal(f.kaleHuur) : undefined,
     andereBewoners: metAnderen(f),
@@ -385,7 +391,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
     if (v.soorten.includes("geen")) return inkomen.push([naam, "geen"]);
     const delen = bedragSoorten(v, aowVan(partner ? f.partnerGeboren : f.geboren)).map((s) => `${kleineLetter(SOORTEN.find(([w]) => w === s)![1])} ${euroTekst(v.bedragen[s] ?? "")}`);
     inkomen.push([naam, `${delen.join(", ")} per maand`]);
-    if (vraagUitkering(v, partner) && v.uitkering) inkomen.push(["Uitkering", UITKERINGEN.find(([w]) => w === v.uitkering)![1]]);
+    if (vraagUitkering(v, partner) && v.uitkering) inkomen.push([partner ? "Uitkering partner" : "Uitkering", UITKERINGEN.find(([w]) => w === v.uitkering)![1]]);
   };
   if (vraagWerkNaastBijstand(f) && f.werktNaastBijstand) inkomen.push(["Werk naast de bijstand", f.werktNaastBijstand]);
   if (vraagInkomen(f)) {
@@ -394,6 +400,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
   }
   if (vraagLangLaag(f) && f.langLaag) inkomen.push(["5 jaar of langer inkomen op bijstandsniveau", f.langLaag === "onbekend" ? "weet ik niet" : f.langLaag]);
   if (vraagStudie(f) && f.studieMedisch) inkomen.push(["Door ziekte of handicap niet werken naast de studie", f.studieMedisch]);
+  if (vraagStudiePartner(f) && f.partnerStudieMedisch) inkomen.push(["Partner: door ziekte of handicap niet werken naast de studie", f.partnerStudieMedisch]);
 
   const geld: [string, string][] = [];
   if (f.bezit.includes("niets") || f.bezit.length === 0) geld.push(["Geld en bezit", "niets van dit"]);

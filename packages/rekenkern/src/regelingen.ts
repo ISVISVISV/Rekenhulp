@@ -13,7 +13,7 @@ import { Lezer, standaardRegels, type RegelSet } from "./regels.ts";
 import { probeer, type MogelijkeUitslag } from "./regelingen/basis.ts";
 import { maakContext, type Context } from "./regelingen/context.ts";
 import { metMeenemen } from "./regelingen/meenemen.ts";
-import { bijstand, bijzondereBijstand, alleenverdieners, gemeentepolis, iit, kwijtschelding, ovpas, smi, studietoeslag } from "./regelingen/gemeente.ts";
+import { bijstand, bijzondereBijstand, alleenverdieners, gemeentepolis, iit, kwijtschelding, ovpas, smi, studietoeslag, studietoeslagPartner } from "./regelingen/gemeente.ts";
 import { goedeBuur, stadsbank, voedselbank } from "./regelingen/hulp.ts";
 import { kindtegoed, laptop, sleutelpas, volwassenenfonds, witgoed } from "./regelingen/sleutelpas.ts";
 import { aio, kinderbijslag } from "./regelingen/svb.ts";
@@ -48,6 +48,7 @@ const REGELINGEN: ((c: Context) => MogelijkeUitslag)[] = [
   iit,
   alleenverdieners,
   studietoeslag,
+  studietoeslagPartner,
   kwijtschelding,
   goedeBuur,
   bijzondereBijstand,

@@ -157,26 +157,36 @@ export function alleenverdieners(c: Context): MogelijkeUitslag {
 
 /** Studietoeslag (art. 36b Pw): studiefinanciering, en door ziekte of handicap niet kunnen werken naast de studie. */
 export function studietoeslag(c: Context): MogelijkeUitslag {
-  const { l, invoer } = c;
-  if (!c.studeert) return undefined;
-  const a = invoer.aanvrager.leeftijd;
+  return c.studeert ? studietoeslagVoor(c, c.invoer.aanvrager, c.invoer.studieMedisch, false) : undefined;
+}
+
+/** Studietoeslag voor een partner met studiefinanciering: art. 36b Pw geeft het recht aan de student zelf. */
+export function studietoeslagPartner(c: Context): MogelijkeUitslag {
+  const p = c.invoer.partner;
+  return c.paar && p && heeft(p, "studiefinanciering") ? studietoeslagVoor(c, p, c.invoer.partnerStudieMedisch, true) : undefined;
+}
+
+function studietoeslagVoor(c: Context, p: CheckPersoon, medisch: "ja" | "nee" | undefined, partner: boolean): MogelijkeUitslag {
+  const { l } = c;
+  const a = p.leeftijd;
   const id = a >= 21 ? "pw.studietoeslag.21" : a === 20 ? "pw.studietoeslag.20" : a === 19 ? "pw.studietoeslag.19" : "pw.studietoeslag.18";
   const basis = {
-    id: "studietoeslag",
-    naam: "Studietoeslag",
+    id: partner ? "studietoeslag-partner" : "studietoeslag",
+    naam: partner ? "Studietoeslag voor uw partner" : "Studietoeslag",
     groep: "gemeente" as const,
     bedrag: `minstens ${euro(l.bedrag(id))} per maand`,
     wat: "Dit is voor studenten met studiefinanciering. Zij kunnen door ziekte of een handicap niet werken naast hun studie.",
     aanvragen: { tekst: "Meer informatie en aanvragen", url: URL.studietoeslag },
     bronnen: [CITATEN.pw36b, ...bron(l, id)],
   };
-  if (invoer.aanvrager.uitkering === "wajong") return { ...basis, kans: "nee", waarom: "U krijgt een Wajong-uitkering. Met een Wajong-uitkering kunt u geen studietoeslag krijgen." };
-  if (invoer.studieMedisch === "nee")
-    return { ...basis, kans: "nee", waarom: "U kunt naast uw studie werken. Studietoeslag is alleen voor studenten die dat door ziekte of een handicap niet kunnen." };
+  const wie = partner ? "Uw partner krijgt" : "U krijgt";
+  if (p.uitkering === "wajong") return { ...basis, kans: "nee", waarom: `${wie} een Wajong-uitkering. Met een Wajong-uitkering ${partner ? "kan uw partner" : "kunt u"} geen studietoeslag krijgen.` };
+  if (medisch === "nee")
+    return { ...basis, kans: "nee", waarom: `${partner ? "Uw partner kan" : "U kunt"} naast de studie werken. Studietoeslag is alleen voor studenten die dat door ziekte of een handicap niet kunnen.` };
   return {
     ...basis,
     kans: "ja",
-    waarom: "U krijgt studiefinanciering. U kunt door ziekte of een handicap niet werken naast uw studie. De gemeente vraagt meestal een arts om advies.",
+    waarom: `${wie} studiefinanciering. ${partner ? "Uw partner kan" : "U kunt"} door ziekte of een handicap niet werken naast de studie. De gemeente vraagt meestal een arts om advies.`,
   };
 }
 

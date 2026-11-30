@@ -22,7 +22,8 @@ export function nettoInkomen(l: Lezer, p: CheckPersoon): Bedrag {
 
 const LEIDEN = "https://gemeente.leiden.nl/inwoners-en-ondernemers/uitkering-en-inkomen/hulp-bij-laag-inkomen";
 export const URL = {
-  sleutelpas: `${LEIDEN}/hulp-bij-kosten-schoolgaande-kinderen/`,
+  // De site van de Sleutelpas, waarnaar de beleidsregels zelf verwijzen (art. 2.3 en 3.4, CVDR770178).
+  sleutelpas: "https://sleutelpas.nl/voor-minima",
   sportCultuur: `${LEIDEN}/hulp-bij-kosten-sport-en-cultuur/`,
   gemeentepolis: `${LEIDEN}/collectieve-aanvullende-zorgverzekering/`,
   ov: `${LEIDEN}/gratis-openbaar-vervoer/`,

@@ -29,7 +29,7 @@ Totaal binnen	€ 3.164	€ 3.637
 U houdt over	€ 3.164	€ 3.637
 U vulde € 15,50 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
 Uw partner: u vulde € 420 bruto per maand in. In de tabel staat het netto loon: na belasting en premies, met vakantiegeld, verdeeld over 12 maanden.
-Kindgebonden budget blijft gelijk, omdat uw inkomen onder de grens blijft waarboven die daalt.
+Kindgebonden budget blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
 Zorgtoeslag en huurtoeslag dalen, omdat uw inkomen stijgt.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten
@@ -355,7 +355,7 @@ Totaal binnen	€ 3.085	€ 3.637
 U houdt over	€ 3.085	€ 3.637
 U vulde € 15,50 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
 Uw partner: u vulde € 420 bruto per maand in. In de tabel staat het netto loon: na belasting en premies, met vakantiegeld, verdeeld over 12 maanden.
-Kindgebonden budget blijft gelijk, omdat uw inkomen onder de grens blijft waarboven die daalt.
+Kindgebonden budget blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
 Zorgtoeslag en huurtoeslag dalen, omdat uw inkomen stijgt.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten
