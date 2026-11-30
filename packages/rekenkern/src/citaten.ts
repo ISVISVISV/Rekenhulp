@@ -169,6 +169,19 @@ export const CITATEN = {
     tekst:
       "Het steunpunt van de Belastingdienst in Stadskantoor Leiden (Bargelaan 190) is iedere vrijdag geopend van 9.00 tot 16.00 uur. U kunt langskomen voor persoonlijke hulp of (video)bellen. Maak wel eerst een afspraak via de website van de Belastingdienst.",
   },
+  uwvBellen: {
+    titel: "UWV, Bellen met UWV",
+    url: "https://www.uwv.nl/nl/contact/telefoonnummer",
+    versie: "geraadpleegd op 30 november 2026",
+    tekst:
+      "U kunt voor de meeste vragen bellen met 088 898 92 94 (lokaal tarief - belkosten zijn afhankelijk van uw telefoonaanbieder). […] Wij zijn op werkdagen bereikbaar tussen 8.00 en 17.00 uur.",
+  },
+  svbContact: {
+    titel: "SVB, Contact opnemen",
+    url: "https://www.svb.nl/nl/contact",
+    versie: "geraadpleegd op 30 november 2026",
+    tekst: "Heeft u een vraag of wilt u een wijziging doorgeven? Kies hoe u contact met ons opneemt.",
+  },
   toeslagenBellen: {
     titel: "Dienst Toeslagen, Bellen met Dienst Toeslagen",
     url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact-met-dienst-toeslagen/content/bellen",

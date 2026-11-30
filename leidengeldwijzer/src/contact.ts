@@ -1,6 +1,6 @@
 /**
  * Spreekuren en telefoonnummers voor de afdruk. Elke regel komt uit een officiële bron (CITATEN in de rekenkern):
- * goedeBuurTijden, stadsbank, toeslagenBellen en steunpuntBelastingdienst. Controleer ze als de bron verandert.
+ * goedeBuurTijden, stadsbank, toeslagenBellen, steunpuntBelastingdienst, uwvBellen en svbContact. Controleer ze als de bron verandert.
  */
 export const GOEDE_BUUR = {
   naam: "Goede Buur Spreekuur",
@@ -21,16 +21,28 @@ export const GOEDE_BUUR = {
   bellen: "Tijdens de spreekuren kunt u de vrijwilligers bellen of appen: 06 – 21 42 76 37.",
 };
 
-export const CONTACT: { naam: string; regels: string[] }[] = [
+/** groep: alleen op de afdruk als er een regeling van die organisatie is die iemand misschien of waarschijnlijk krijgt. */
+export const CONTACT: { naam: string; regels: string[]; groep?: "toeslagen" | "uwv" | "svb" }[] = [
   { naam: "Gemeente Leiden", regels: ["Bel 14 071. U kunt bellen van maandag tot en met vrijdag, van 9.00 tot 17.00 uur."] },
   { naam: "Stadsbank Leiden", regels: ["Heeft u schulden? Of maakt u zich zorgen over geld? Bel 14 071 en kies 1."] },
   {
     naam: "Dienst Toeslagen",
+    groep: "toeslagen",
     regels: [
       "Bel 0800 - 0543. Dit nummer is gratis.",
       "U kunt bellen van maandag tot en met donderdag, van 8.00 tot 20.00 uur. Op vrijdag kan het van 8.00 tot 17.00 uur.",
       "U kunt ook langskomen. Het steunpunt van de Belastingdienst is in het Stadskantoor, Bargelaan 190. Het is open op vrijdag, van 9.00 tot 16.00 uur.",
       "Maak eerst een afspraak: www.belastingdienst.nl/langskomen.",
     ],
+  },
+  {
+    naam: "UWV",
+    groep: "uwv",
+    regels: ["Bel 088 898 92 94. U betaalt uw gewone belkosten.", "U kunt bellen van maandag tot en met vrijdag, van 8.00 tot 17.00 uur."],
+  },
+  {
+    naam: "SVB",
+    groep: "svb",
+    regels: ["Heeft u een vraag aan de SVB? Kijk op www.svb.nl/nl/contact."],
   },
 ];
