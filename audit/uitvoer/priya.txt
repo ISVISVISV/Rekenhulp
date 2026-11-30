@@ -153,10 +153,10 @@ Mag u houden: vrijlating maand 1 t/⁠m 6: 25% van het netto loon, maximaal €�
 Bijstand: € 1.419,46 − (€ 1.652,75 − € 289,00) = € 55,71
 Gebruikte regels
 Bijstandsnorm alleenstaande (ouder), 21 jaar tot AOW-leeftijd, netto incl. vakantietoeslag (art. 21 a Pw): € 1.419,46 per maand (Rijksoverheid — Hoe wordt de hoogte van mijn bijstandsuitkering berekend?)
-Maximale duur vrijlating onder n (maanden, onder de AOW-leeftijd): 6 maanden (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Vrijlating onder n en r geldt niet voor wie jonger is dan deze leeftijd (art. 31 lid 5 Pw): 27 jaar (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Inkomstenvrijlating art. 31 lid 2 onder n Pw (deel van de netto inkomsten uit arbeid): 25% (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Maximaal vrij te laten inkomsten uit arbeid per maand (art. 31 lid 2 onder n Pw): € 289 per maand (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
+Maximale duur vrijlating onder n (maanden, onder de AOW-leeftijd): 6 maanden (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Zorgtoeslag
 Nu
 Partneralimentatie per jaar, zoals u die ontvangt (telt bruto mee)
@@ -424,8 +424,8 @@ Mag u houden: vanaf maand 7 geen vrijlating meer
 Bijstand: € 1.419,46 − € 1.652,75 is minder dan nul, dus geen bijstand
 Gebruikte regels
 Bijstandsnorm alleenstaande (ouder), 21 jaar tot AOW-leeftijd, netto incl. vakantietoeslag (art. 21 a Pw): € 1.419,46 per maand (Rijksoverheid — Hoe wordt de hoogte van mijn bijstandsuitkering berekend?)
-Maximale duur vrijlating onder n (maanden, onder de AOW-leeftijd): 6 maanden (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Vrijlating onder n en r geldt niet voor wie jonger is dan deze leeftijd (art. 31 lid 5 Pw): 27 jaar (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
+Maximale duur vrijlating onder n (maanden, onder de AOW-leeftijd): 6 maanden (Participatiewet art. 31 lid 2 onder n, r en y en lid 5 (wetten.overheid.nl, versie 1 juli 2026, bedrag per 1 juli 2026))
 Zorgtoeslag
 Nu
 Partneralimentatie per jaar, zoals u die ontvangt (telt bruto mee)

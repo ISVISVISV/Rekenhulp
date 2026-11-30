@@ -51,6 +51,9 @@ describe("controles zonder externe bron", () => {
     expect(m[0].tekst).not.toContain("`b`");
     expect(aflopendeRegels(params, "2026-10-01", 45)).toHaveLength(0);
   });
+  it("geen melding voor een regel die met de wet vervalt (vervalt: true)", () => {
+    expect(aflopendeRegels([{ ...p("c", "2026-01-01", "2026-12-31"), vervalt: true }], "2026-11-20", 45)).toHaveLength(0);
+  });
   it("halfjaarlijkse lijst de hele maand juni en december, één sleutel per maand", () => {
     const params = [p("x", "2026-01-01", null, "onbevestigd")];
     expect(halfjaarlijks(params, "2026-12-03", [6, 12])[0].sleutel).toBe("halfjaar:2026-12");

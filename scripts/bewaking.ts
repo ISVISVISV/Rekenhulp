@@ -169,7 +169,8 @@ export function aflopendeRegels(params: RuweParameter[], datum: string, dagen: n
   const perEinde = new Map<string, string[]>();
   for (const [id, lijst] of perId) {
     const laatste = [...lijst].sort((a, b) => (a.geldig_van < b.geldig_van ? -1 : 1)).at(-1)!;
-    if (laatste.geldig_tot && laatste.geldig_tot <= grens) {
+    // Een regel die met de wet vervalt, heeft geen opvolger nodig.
+    if (laatste.geldig_tot && laatste.geldig_tot <= grens && !laatste.vervalt) {
       perEinde.set(laatste.geldig_tot, [...(perEinde.get(laatste.geldig_tot) ?? []), id]);
     }
   }

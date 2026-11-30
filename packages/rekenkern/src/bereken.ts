@@ -366,7 +366,8 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       // Een medische urenbeperking of overgangsrecht van de partner vraagt de rekenhulp niet: dan de gewone regel.
       // In beide kolommen dezelfde periode: het einde van de vrijlating van de partner komt niet door het nieuwe werk.
       const partnerFase: Fase = invoer.vrijlatingFase === "start" ? "start" : "geen";
-      const duurEerste = l.aantal(regimeOp(l.datum).id === "pw34a" ? "pw.bijverdien.duur" : "pw.vrijlating_n.duur").toString();
+      // Alleen lezen als de tekst het gebruikt: anders komt de parameter onterecht bij de gebruikte regels.
+      const duurEerste = () => l.aantal(regimeOp(l.datum).id === "pw34a" ? "pw.bijverdien.duur" : "pw.vrijlating_n.duur").toString();
       const vPartner =
         !partner.isZero() && invoer.partner?.werktKort
           ? vrijlating(l, {
@@ -383,13 +384,13 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       if (vPartner && vPartner.bedrag.gt(0)) {
         stap(`Mag uw partner houden: ${vPartner.uitleg.charAt(0).toLowerCase()}${vPartner.uitleg.slice(1)}`, vPartner.bedrag);
         aanname(
-          `Uw partner werkt korter dan ${duurEerste} maanden naast de bijstand. Daarom mag uw partner ook een deel van het loon houden. De rekenhulp neemt aan dat die ${duurEerste} maanden tegelijk lopen met de eerste periode van uw nieuwe werk.`,
+          `Uw partner werkt korter dan ${duurEerste()} maanden naast de bijstand. Daarom mag uw partner ook een deel van het loon houden. De rekenhulp neemt aan dat die ${duurEerste()} maanden tegelijk lopen met de eerste periode van uw nieuwe werk.`,
         );
       } else if (!partner.isZero()) {
         aanname(
           invoer.partner?.werktKort
             ? "Voor het loon van uw partner is in deze periode geen vrijlating meegerekend."
-            : `Uw partner werkt ${duurEerste} maanden of langer naast de bijstand. Daarom is voor het loon van uw partner geen vrijlating meegerekend.`,
+            : `Uw partner werkt ${duurEerste()} maanden of langer naast de bijstand. Daarom is voor het loon van uw partner geen vrijlating meegerekend.`,
         );
       }
       v1.aannames.forEach(aanname);
