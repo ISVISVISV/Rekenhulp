@@ -29,12 +29,12 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Onderwerp | 2026 | 2027 |
 | --- | --- | --- |
 | Bijstandsnorm | geverifieerd | ontbrekend |
-| Kostendelersnorm | geverifieerd | geverifieerd |
+| Kostendelersnorm | geverifieerd | onbevestigd |
 | Inkomstenvrijlating (art. 31) | geverifieerd | – |
 | Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
-| Vakantietoeslag bijstand | geverifieerd | geverifieerd |
+| Vakantietoeslag bijstand | geverifieerd | onbevestigd |
 | Niet-rechthebbende partner | geverifieerd | – |
 | Vermogen bijstand | geverifieerd | ontbrekend |
 | Studietoeslag | geverifieerd | ontbrekend |
