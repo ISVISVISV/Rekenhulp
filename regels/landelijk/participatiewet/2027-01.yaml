@@ -71,7 +71,10 @@ parameters:
     eenheid: jaren
     waarde: { soort: aantal, aantal: "27" }
     status: geverifieerd
-    bron: *pw2027
+    bron: &pw22a2027
+      titel: Participatiewet art. 19a en 22a (wetten.overheid.nl, versie 1 januari 2027)
+      url: https://wetten.overheid.nl/BWBR0015703/2027-01-01
+      geraadpleegd_op: 2026-11-30
     citaat: &c22a2027
       kop: "Participatiewet, art. 19a lid 1 en art. 22a lid 1 (versie 1 januari 2027)"
       tekst: "Art. 19a lid 1: In deze paragraaf wordt onder kostendelende medebewoner verstaan de persoon van 27 jaar of ouder die in dezelfde woning als de belanghebbende zijn hoofdverblijf heeft […] Art. 22a lid 1: Indien de belanghebbende van 21 jaar of ouder een of meer kostendelende medebewoners heeft, is de norm per kalendermaand voor de belanghebbende: (40% + A x 30%) / A x B. Hierbij staat: A voor het aantal kostendelende medebewoners plus de belanghebbende en zijn echtgenoot van 21 jaar of ouder indien hij gehuwd is; en B voor de norm, bedoeld in artikel: a. 21, onderdeel b, indien de belanghebbende jonger dan de pensioengerechtigde leeftijd is […]"
@@ -81,14 +84,14 @@ parameters:
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.40" }
     status: geverifieerd
-    bron: *pw2027
+    bron: *pw22a2027
     citaat: *c22a2027
   - id: pw.kostendeler.per_persoon
     omschrijving: Deel per persoon in de kostendelersformule (art. 22a lid 1 Pw)
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.30" }
     status: geverifieerd
-    bron: *pw2027
+    bron: *pw22a2027
     citaat: *c22a2027
   - id: pw.vakantietoeslag
     omschrijving: Vakantietoeslag als deel van de algemene bijstand. De normen van art. 21 zijn inclusief deze toeslag (art. 19 lid 3 Pw).
