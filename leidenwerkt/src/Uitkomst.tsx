@@ -828,7 +828,7 @@ function TabelNoten({ f, r, uren }: { f: Formulier; r: Resultaat; uren: number }
     const namen = gelijk.map((id) => r.werk.posten.find((p) => p.id === id)!.label.toLowerCase());
     const lijst = namen.length > 1 ? `${namen.slice(0, -1).join(", ")} en ${namen[namen.length - 1]}` : namen[0];
     noten.push(
-      `${lijst.charAt(0).toUpperCase() + lijst.slice(1)} ${gelijk.length > 1 ? "blijven" : "blijft"} gelijk, omdat uw inkomen onder de grens blijft waarboven ${gelijk.length > 1 ? "ze dalen" : "die daalt"}.`,
+      `${lijst.charAt(0).toUpperCase() + lijst.slice(1)} ${gelijk.length > 1 ? "blijven" : "blijft"} gelijk. Uw inkomen blijft onder de grens. Pas boven die grens ${gelijk.length > 1 ? "worden ze" : "wordt die"} lager.`,
     );
   }
   const lager = ["zorgtoeslag", "huurtoeslag", "kgb"].filter((id) => {

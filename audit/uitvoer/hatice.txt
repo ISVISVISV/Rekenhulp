@@ -28,7 +28,7 @@ Kinderbijslag	€ 142	€ 142
 Totaal binnen	€ 2.747	€ 3.215
 U houdt over	€ 2.747	€ 3.215
 U vulde € 15 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten
 

@@ -40,7 +40,7 @@ Zorgtoeslag	€ 129	€ 129
 Totaal binnen	€ 1.548	€ 1.759
 U houdt over	€ 1.548	€ 1.759
 U vulde € 15 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag blijft gelijk, omdat uw inkomen onder de grens blijft waarboven die daalt.
+Zorgtoeslag blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
 Huurtoeslag staat er niet in: voor een kamer of een woning waar u de keuken, wc of douche deelt, krijgt u meestal geen huurtoeslag.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten in maand 1 t/⁠m 6
@@ -233,7 +233,7 @@ Zorgtoeslag	€ 129	€ 129
 Totaal binnen	€ 1.548	€ 1.675
 U houdt over	€ 1.548	€ 1.675
 U vulde € 15 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag blijft gelijk, omdat uw inkomen onder de grens blijft waarboven die daalt.
+Zorgtoeslag blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
 Huurtoeslag staat er niet in: voor een kamer of een woning waar u de keuken, wc of douche deelt, krijgt u meestal geen huurtoeslag.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten vanaf maand 7

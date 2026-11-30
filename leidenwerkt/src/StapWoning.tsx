@@ -71,8 +71,8 @@ export function StapWoning({ f, zet, fouten }: StapProps) {
           ["huur", "In een huurwoning met een eigen voordeur, keuken, wc en douche"],
           ["kamer", "Op een kamer, of in een woning waar ik de keuken, wc of douche deel"],
           ["koop", "In een koopwoning"],
-          ["kostgeld", `Bij iemand anders in huis${f.leefvorm === "paar" ? " (niet bij uw partner)" : ""}, en ik betaal kostgeld of huur`],
-          ["inwonend", `Bij iemand anders in huis${f.leefvorm === "paar" ? " (niet bij uw partner)" : ""}, en ik betaal niets voor mijn woonruimte`],
+          ["kostgeld", `Bij iemand anders in huis${f.leefvorm === "paar" ? " (niet mijn partner)" : ""}. Ik betaal kostgeld of huur.`],
+          ["inwonend", `Bij iemand anders in huis${f.leefvorm === "paar" ? " (niet mijn partner)" : ""}. Ik betaal niets voor mijn woonruimte.`],
           ["dakloos", "Ik heb geen vaste woonplek"],
           ["instelling", "In een instelling of woonvorm waar ik zorg of begeleiding krijg"],
         ]}

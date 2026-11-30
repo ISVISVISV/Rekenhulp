@@ -167,6 +167,13 @@ describe("geld en bezit", () => {
   it("kindgebonden budget alleen met kinderbijslag (art. 2 lid 1 Wkb)", () => {
     expect(kans(invoer({ kinderen: [{ leeftijd: 8 }], kinderbijslag: false }), "kgb")).toBe("nee");
   });
+  it("studietoeslag ook voor een partner met studiefinanciering (art. 36b Pw)", () => {
+    const stel = (medisch: "ja" | "nee") =>
+      invoer({ aanvrager: { leeftijd: 30, inkomen: { loon: 1500 } }, partner: { leeftijd: 22, inkomen: { studiefinanciering: 300 } }, partnerStudieMedisch: medisch });
+    expect(kans(stel("ja"), "studietoeslag-partner")).toBe("ja");
+    expect(kans(stel("nee"), "studietoeslag-partner")).toBe("nee");
+    expect(kans(stel("ja"), "studietoeslag")).toBeUndefined();
+  });
   it("Kindtegoed niet in een instelling: het staat op de gratis Sleutelpas", () => {
     expect(kans(invoer({ wonen: "instelling", kinderen: [{ leeftijd: 8 }], kinderbijslag: true }), "kindtegoed")).toBe("nee");
   });

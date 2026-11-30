@@ -44,6 +44,8 @@ export interface CheckInvoer {
   langLaagInkomen?: JaNeeOnbekend;
   /** Studiefinanciering, en door ziekte of handicap niet kunnen werken naast de studie. */
   studieMedisch?: "ja" | "nee";
+  /** Alleen als de partner studiefinanciering heeft. */
+  partnerStudieMedisch?: "ja" | "nee";
   wonen: Woonsoort;
   kaleHuurPerMaand?: number;
   /** Andere mensen in huis, naast partner en kinderen. */

@@ -122,7 +122,7 @@ function zonderCitaten(invoer: Invoer, regels: RegelSet): Omit<VrijlatingUitleg,
           {
             fase: "later",
             naam: `Vanaf maand ${duur + 1}`,
-            regel: `Geen vrijlating meer, tenzij de gemeente die verlengt omdat meer uren werken voor u niet mogelijk is. ${DAARNA}`,
+            regel: `Daarna geen vrijlating meer. Kunt u niet meer uren werken? Dan kan de gemeente de vrijlating verlengen. ${DAARNA}`,
           },
         ],
         medisch,
@@ -132,7 +132,7 @@ function zonderCitaten(invoer: Invoer, regels: RegelSet): Omit<VrijlatingUitleg,
 
     // Regime tot en met 2026: art. 31 lid 2 onder n, r en y Pw.
     // Art. 31 lid 2 y geldt "tenzij onderdeel n van toepassing is"; onderdeel r geldt alleen als y niet van toepassing is.
-    const medisch = `Heeft u een medische urenbeperking? Dan krijgt u na de eerste ${l.aantal("pw.vrijlating_n.duur").toString()} maanden (of als u jonger bent dan 27 jaar meteen) een andere vrijlating: ${pct(l.breuk("pw.vrijlating_y.percentage"))} van uw netto loon, tot ${tot(l.bedrag("pw.vrijlating_y.maximum"))} per maand, zonder einddatum. U krijgt nooit twee vrijlatingen tegelijk.`;
+    const medisch = `Heeft u een medische urenbeperking? Dan krijgt u na ${l.aantal("pw.vrijlating_n.duur").toString()} maanden een andere vrijlating. Bent u jonger dan 27? Dan krijgt u die meteen. U houdt ${pct(l.breuk("pw.vrijlating_y.percentage"))} van uw netto loon, tot ${tot(l.bedrag("pw.vrijlating_y.maximum"))} per maand. Dat stopt niet. U krijgt nooit twee vrijlatingen tegelijk.`;
     const bron = "Participatiewet art. 31 lid 2 onder n, r en y, en lid 5.";
     const minLeeftijd = l.aantal("pw.vrijlating.minimumleeftijd");
     const yRegel = () =>

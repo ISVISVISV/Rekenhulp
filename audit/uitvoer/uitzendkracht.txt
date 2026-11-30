@@ -39,7 +39,7 @@ Huurtoeslag	€ 450	€ 444
 Totaal binnen	€ 1.998	€ 2.281
 U houdt over	€ 1.998	€ 2.281
 U vulde € 1.100 netto per 4 weken in. In de tabel staat het netto loon, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag blijft gelijk, omdat uw inkomen onder de grens blijft waarboven die daalt.
+Zorgtoeslag blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
 Huurtoeslag daalt, omdat uw inkomen stijgt.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten in maand 1 t/⁠m 6
@@ -286,7 +286,7 @@ Huurtoeslag	€ 450	€ 450
 Totaal binnen	€ 1.998	€ 1.998
 U houdt over	€ 1.998	€ 1.998
 U vulde € 1.100 netto per 4 weken in. In de tabel staat het netto loon, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag en huurtoeslag blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag en huurtoeslag blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten vanaf maand 7
 
@@ -516,7 +516,7 @@ Huurtoeslag	€ 450	€ 450
 Totaal binnen	€ 1.998	€ 2.367
 U houdt over	€ 1.998	€ 2.367
 U vulde € 1.100 netto per 4 weken in, bij 20 uur per week. Bij 28 uur is dat ongeveer € 1.529 netto per 4 weken. In de tabel staat het netto loon, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag en huurtoeslag blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag en huurtoeslag blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten
 

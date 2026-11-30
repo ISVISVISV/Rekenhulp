@@ -108,8 +108,8 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
           <>
             <p>
               Bijvoorbeeld partneralimentatie, een uitkering (zoals WW of Wajong) of een pensioen. Kinderalimentatie vult u hierna in, bij de kinderen. De gemeente vult uw inkomen aan tot de
-              bijstandsnorm. Met ander inkomen krijgt u dus minder bijstand. Kinderbijslag, kindgebonden budget en toeslagen telt u niet mee;
-              die rekent de rekenhulp zelf.
+              bijstandsnorm. Met ander inkomen krijgt u dus minder bijstand. Kinderbijslag, kindgebonden budget en toeslagen telt u niet mee.
+              Die rekent de rekenhulp zelf uit.
             </p>
             <p className="bron-blok">
               Bron: <Bron citaat={CITATEN.pw32} />, <Bron citaat={CITATEN.alimentatie} />

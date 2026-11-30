@@ -50,7 +50,7 @@ Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
 U houdt over	€ 2.569	€ 2.906
 U vulde € 1.300 netto per maand in. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten in maand 1 t/⁠m 6
@@ -428,7 +428,7 @@ Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
 U houdt over	€ 2.569	€ 2.868
 U vulde € 1.300 netto per maand in. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten vanaf maand 7
@@ -789,7 +789,7 @@ Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
 U houdt over	€ 2.569	€ 3.328
 U vulde € 1.300 netto per maand in, bij 24 uur per week. Bij 32 uur is dat ongeveer € 1.723 netto per maand. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
-Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk, omdat uw inkomen onder de grens blijft waarboven ze dalen.
+Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
 Vaste lasten zoals huur, kostgeld en zorgpremie staan niet in de tabel, want die betaalt u met en zonder werk.
 Goed om te weten

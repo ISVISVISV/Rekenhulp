@@ -37,6 +37,7 @@ Werkwijze voor de beheerder (Ian Vriend) en twee AI-assistenten: assistent 1 en 
 - **Vooraf vragen** bij alles wat een gebruiker anders ziet: een vraag, een tekst, een uitkomst of de vormgeving. Bij vormgeving eerst een afbeelding. Ook vooraf vragen bij werk dat niet gevraagd is, en eerst [docs/PLANNING.md](docs/PLANNING.md) en [docs/BESLUITEN.md](docs/BESLUITEN.md) lezen.
 - **Besluiten:** een keuze die het hele project raakt, komt in [docs/BESLUITEN.md](docs/BESLUITEN.md). Kleinere keuzes staan in de pull request en de CHANGELOG.
 - **Gesprekken** met de beheerder in het Nederlands.
+- **Volgende stap.** Elke assistent sluit een beurt af met een korte, concrete instructie voor de beheerder: wat die nu kan doen.
 
 ## Twee assistenten
 

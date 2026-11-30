@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
 import { Bron, Datum, Keuze, Kopvlak, Vangnet, Veld, Vinkjes } from "@rekenhulp/ui";
-import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
+import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
 import { Icoon } from "./iconen.tsx";
 import { Overzicht } from "./Overzicht.tsx";
 import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
@@ -14,6 +14,7 @@ export function App() {
   const [f, setF] = useState<Formulier>(leegFormulier);
   const [stap, setStap] = useState(0);
   const [fouten, setFouten] = useState<Fouten>({});
+  const [wissen, setWissen] = useState(false);
   const kop = useRef<HTMLHeadingElement>(null);
   const nuFout = stap > 0 && stap < STAPPEN.length ? controleer(f, stap) : {};
   const zichtbareFouten: Fouten = Object.fromEntries(Object.entries(fouten).filter(([id]) => id in nuFout));
@@ -145,6 +146,30 @@ export function App() {
               >
                 {stap === 4 ? "Gegevens aanpassen" : "Vorige stap"}
               </button>
+              {!wissen ? (
+                <button type="button" className="stilleknop" onClick={() => setWissen(true)}>
+                  Opnieuw beginnen
+                </button>
+              ) : (
+                <div className="wissen" role="group" aria-label="Opnieuw beginnen">
+                  <p>Alles wat u heeft ingevuld wordt gewist. Weet u het zeker?</p>
+                  <button
+                    type="button"
+                    className="hoofdknop"
+                    onClick={() => {
+                      setF(leegFormulier);
+                      setFouten({});
+                      setWissen(false);
+                      naarStap(0);
+                    }}
+                  >
+                    Ja, alles wissen
+                  </button>
+                  <button type="button" className="tweedeknop" onClick={() => setWissen(false)}>
+                    Nee, ga terug
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </main>
@@ -615,6 +640,16 @@ function StapInkomen({ f, zet, fouten }: StapProps) {
           waarde={f.studieMedisch}
           onChange={(v) => zet("studieMedisch", v)}
           fout={fouten.studieMedisch}
+          opties={JA_NEE}
+        />
+      )}
+      {vraagStudiePartner(f) && (
+        <Keuze
+          naam="partnerStudieMedisch"
+          legend={VRAAG.partnerStudieMedisch}
+          waarde={f.partnerStudieMedisch}
+          onChange={(v) => zet("partnerStudieMedisch", v)}
+          fout={fouten.partnerStudieMedisch}
           opties={JA_NEE}
         />
       )}

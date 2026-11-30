@@ -66,8 +66,8 @@ export const woonOpties = (paar: boolean): [Woonsoort, string][] => [
   ["huur", "In een huurwoning met een eigen voordeur, keuken, wc en douche"],
   ["kamer", "Op een kamer, of in een woning waar ik de keuken, wc of douche deel"],
   ["koop", "In een koopwoning"],
-  ["kostgeld", `Bij iemand anders in huis${paar ? " (niet bij uw partner)" : ""}, en ik betaal kostgeld of huur`],
-  ["inwonend", `Bij iemand anders in huis${paar ? " (niet bij uw partner)" : ""}, en ik betaal niets voor mijn woonruimte`],
+  ["kostgeld", `Bij iemand anders in huis${paar ? " (niet mijn partner)" : ""}. Ik betaal kostgeld of huur.`],
+  ["inwonend", `Bij iemand anders in huis${paar ? " (niet mijn partner)" : ""}. Ik betaal niets voor mijn woonruimte.`],
   ["dakloos", "Ik heb geen vaste woonplek"],
   ["instelling", "In een instelling of woonvorm waar ik zorg of begeleiding krijg"],
 ];
@@ -115,6 +115,7 @@ export const VRAAG = {
   soorten: (partner: boolean) => (partner ? "Wat voor inkomen heeft uw partner?" : "Wat voor inkomen heeft u?"),
   uitkering: (partner: boolean) => (partner ? "Welke uitkering krijgt uw partner?" : "Welke uitkering krijgt u?"),
   studieMedisch: "Kunt u door ziekte of een handicap niet werken naast uw studie?",
+  partnerStudieMedisch: "Kan uw partner door ziekte of een handicap niet werken naast de studie?",
   langLaag: "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?",
   bezit: (paar: boolean) => (paar ? "Wat hebben u en uw partner samen?" : "Wat heeft u?"),
   betaal: (paar: boolean) => (paar ? "Hoeveel geld staat er op de betaalrekening van u en uw partner samen?" : "Hoeveel geld staat er op uw betaalrekening?"),
