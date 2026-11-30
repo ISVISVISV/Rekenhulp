@@ -70,33 +70,42 @@ parameters:
     omschrijving: Minimumleeftijd van een huisgenoot om als kostendelende medebewoner mee te tellen (art. 19a Pw)
     eenheid: jaren
     waarde: { soort: aantal, aantal: "27" }
-    status: onbevestigd
-    bron: *pw2027
-    notitie: Overgenomen van de versie per 1 juli 2026; de versie per 1 januari 2027 is op dit artikel nog niet nagelezen.
+    status: geverifieerd
+    bron: &pw22a2027
+      titel: Participatiewet art. 19a en 22a (wetten.overheid.nl, versie 1 januari 2027)
+      url: https://wetten.overheid.nl/BWBR0015703/2027-01-01
+      geraadpleegd_op: 2026-11-30
+    citaat: &c22a2027
+      kop: "Participatiewet, art. 19a lid 1 en art. 22a lid 1 (versie 1 januari 2027)"
+      tekst: "Art. 19a lid 1: In deze paragraaf wordt onder kostendelende medebewoner verstaan de persoon van 27 jaar of ouder die in dezelfde woning als de belanghebbende zijn hoofdverblijf heeft […] Art. 22a lid 1: Indien de belanghebbende van 21 jaar of ouder een of meer kostendelende medebewoners heeft, is de norm per kalendermaand voor de belanghebbende: (40% + A x 30%) / A x B. Hierbij staat: A voor het aantal kostendelende medebewoners plus de belanghebbende en zijn echtgenoot van 21 jaar of ouder indien hij gehuwd is; en B voor de norm, bedoeld in artikel: a. 21, onderdeel b, indien de belanghebbende jonger dan de pensioengerechtigde leeftijd is […]"
+      versie: "toekomstige tekst vanaf 1 januari 2027, geraadpleegd op 30 november 2026. De formule staat als afbeelding in de wettekst."
   - id: pw.kostendeler.basis
     omschrijving: Vast deel in de kostendelersformule (art. 22a lid 1 Pw)
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.40" }
-    status: onbevestigd
-    bron: *pw2027
-    notitie: Overgenomen van de versie per 1 juli 2026; de versie per 1 januari 2027 is op dit artikel nog niet nagelezen.
+    status: geverifieerd
+    bron: *pw22a2027
+    citaat: *c22a2027
   - id: pw.kostendeler.per_persoon
     omschrijving: Deel per persoon in de kostendelersformule (art. 22a lid 1 Pw)
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.30" }
-    status: onbevestigd
-    bron: *pw2027
-    notitie: Overgenomen van de versie per 1 juli 2026; de versie per 1 januari 2027 is op dit artikel nog niet nagelezen.
+    status: geverifieerd
+    bron: *pw22a2027
+    citaat: *c22a2027
   - id: pw.vakantietoeslag
     omschrijving: Vakantietoeslag als deel van de algemene bijstand. De normen van art. 21 zijn inclusief deze toeslag (art. 19 lid 3 Pw).
     eenheid: breuk
     waarde: { soort: percentage, breuk: "0.05" }
-    status: onbevestigd
+    status: geverifieerd
     bron:
       titel: Participatiewet art. 19 lid 3 (wetten.overheid.nl, versie 2027-01-01)
       url: https://wetten.overheid.nl/BWBR0015703/2027-01-01
-      geraadpleegd_op: 2026-11-08
-    notitie: Overgenomen van 2026; de versie per 1 januari 2027 is op dit punt nog niet nagelezen.
+      geraadpleegd_op: 2026-11-30
+    citaat:
+      kop: "Participatiewet, art. 19 lid 3 (versie 1 januari 2027)"
+      tekst: "In de algemene bijstand is een vakantietoeslag begrepen ter hoogte van 4,8 procent [Red: per 1 januari 2009: 5 procent] van die bijstand."
+      versie: "toekomstige tekst vanaf 1 januari 2027, geraadpleegd op 30 november 2026"
   - id: pw.norm.inrichting.alleenstaande
     omschrijving: Norm bij verblijf in een inrichting, alleenstaande (ouder), netto incl. vakantietoeslag (art. 23 lid 1 a Pw)
     eenheid: euro_per_maand
