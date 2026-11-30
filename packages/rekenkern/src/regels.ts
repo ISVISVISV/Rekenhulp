@@ -44,6 +44,8 @@ export interface RuweParameter {
   bron?: Bron;
   citaat?: BronCitaat;
   notitie?: string;
+  /** De regel vervalt na geldig_tot (de wet schaft hem af). Dan is er geen opvolger nodig. */
+  vervalt?: true;
   geldig_van: string;
   geldig_tot: string | null;
 }
@@ -135,7 +137,7 @@ export class RegelSet {
     for (const [id, lijst] of this.perId) {
       const laatste = lijst[lijst.length - 1];
       const p = this.zoek(id, datum);
-      const verlopen = !!laatste.geldig_tot && laatste.geldig_tot < datum;
+      const verlopen = !!laatste.geldig_tot && laatste.geldig_tot < datum && !laatste.vervalt;
       if (verlopen || (p && p.status === "ontbrekend" && lijst.some((x) => x.status !== "ontbrekend"))) {
         const bekend = [...lijst].reverse().find((x) => x.status !== "ontbrekend");
         uit.push({ id, omschrijving: laatste.omschrijving, laatsteDag: verlopen ? laatste.geldig_tot : (bekend?.geldig_tot ?? null) });

@@ -80,6 +80,8 @@ const Parameter = z
     bron: Bron.optional(),
     citaat: Citaat.optional(),
     notitie: z.string().optional(),
+    /** De regel vervalt met de wet na geldig_tot: dat is geen ontbrekend gegeven (RegelSet.onbekendOp). */
+    vervalt: z.literal(true).optional(),
   })
   .superRefine((p, ctx) => {
     if (p.status !== "ontbrekend" && !p.waarde) {
