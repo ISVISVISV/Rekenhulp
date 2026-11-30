@@ -44,6 +44,7 @@ export function App() {
         }
       }
       setFouten({});
+      setWissen(false);
       setStap(doel);
     };
     window.addEventListener("popstate", bijTerug);
@@ -51,6 +52,7 @@ export function App() {
   }, []);
 
   const naarStap = (doel: number) => {
+    setWissen(false);
     if (doel > stap) history.pushState({ stap: doel }, "");
     else if (doel < stap) history.go(doel - stap);
     setStap(doel);
@@ -659,6 +661,11 @@ function StapInkomen({ f, zet, fouten }: StapProps) {
         <Keuze
           naam="partnerStudieMedisch"
           legend={VRAAG.partnerStudieMedisch}
+          hint={
+            <p className="bron-blok">
+              Bron: <Bron citaat={CITATEN.pw36b} />
+            </p>
+          }
           waarde={f.partnerStudieMedisch}
           onChange={(v) => zet("partnerStudieMedisch", v)}
           fout={fouten.partnerStudieMedisch}
@@ -687,7 +694,11 @@ function StapGeld({ f, zet, fouten }: StapProps) {
       <Vinkjes
         naam="bezit"
         legend={VRAAG.bezit(paar)}
-        toelichting="U kunt meer antwoorden kiezen."
+        toelichting={
+          minderjarigen(f) > 0
+            ? "U kunt meer antwoorden kiezen. Heeft uw kind jonger dan 18 jaar spaargeld? Tel dat mee. Dat geldt voor de bijstand en voor de toeslagen."
+            : "U kunt meer antwoorden kiezen."
+        }
         opties={BEZIT}
         alleen="niets"
         waarde={f.bezit}

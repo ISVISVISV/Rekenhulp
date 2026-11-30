@@ -391,7 +391,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
     if (v.soorten.includes("geen")) return inkomen.push([naam, "geen"]);
     const delen = bedragSoorten(v, aowVan(partner ? f.partnerGeboren : f.geboren)).map((s) => `${kleineLetter(SOORTEN.find(([w]) => w === s)![1])} ${euroTekst(v.bedragen[s] ?? "")}`);
     inkomen.push([naam, `${delen.join(", ")} per maand`]);
-    if (vraagUitkering(v, partner) && v.uitkering) inkomen.push(["Uitkering", UITKERINGEN.find(([w]) => w === v.uitkering)![1]]);
+    if (vraagUitkering(v, partner) && v.uitkering) inkomen.push([partner ? "Uitkering partner" : "Uitkering", UITKERINGEN.find(([w]) => w === v.uitkering)![1]]);
   };
   if (vraagWerkNaastBijstand(f) && f.werktNaastBijstand) inkomen.push(["Werk naast de bijstand", f.werktNaastBijstand]);
   if (vraagInkomen(f)) {

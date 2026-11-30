@@ -180,7 +180,7 @@ function studietoeslagVoor(c: Context, p: CheckPersoon, medisch: "ja" | "nee" | 
     bronnen: [CITATEN.pw36b, ...bron(l, id)],
   };
   const wie = partner ? "Uw partner krijgt" : "U krijgt";
-  if (p.uitkering === "wajong") return { ...basis, kans: "nee", waarom: `${wie} een Wajong-uitkering. Met een Wajong-uitkering kan ${partner ? "uw partner" : "u"} geen studietoeslag krijgen.` };
+  if (p.uitkering === "wajong") return { ...basis, kans: "nee", waarom: `${wie} een Wajong-uitkering. Met een Wajong-uitkering ${partner ? "kan uw partner" : "kunt u"} geen studietoeslag krijgen.` };
   if (medisch === "nee")
     return { ...basis, kans: "nee", waarom: `${partner ? "Uw partner kan" : "U kunt"} naast de studie werken. Studietoeslag is alleen voor studenten die dat door ziekte of een handicap niet kunnen.` };
   return {

@@ -173,6 +173,7 @@ describe("geld en bezit", () => {
     expect(kans(stel("ja"), "studietoeslag-partner")).toBe("ja");
     expect(kans(stel("nee"), "studietoeslag-partner")).toBe("nee");
     expect(kans(stel("ja"), "studietoeslag")).toBeUndefined();
+    expect(uitslag(checkRegelingen(stel("ja")), "studietoeslag-partner")?.meenemen?.lijst.length).toBeGreaterThan(0);
   });
   it("Kindtegoed niet in een instelling: het staat op de gratis Sleutelpas", () => {
     expect(kans(invoer({ wonen: "instelling", kinderen: [{ leeftijd: 8 }], kinderbijslag: true }), "kindtegoed")).toBe("nee");
