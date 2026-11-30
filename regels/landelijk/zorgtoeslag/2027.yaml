@@ -39,21 +39,21 @@ parameters:
     omschrijving: Zorgtoeslag 2027, hoogste vermogen op 1 januari 2027 zonder toeslagpartner
     eenheid: euro
     waarde: { soort: bedrag, bedrag: "119122" }
-    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    notitie: De vermogensgrenzen voor zorgtoeslag gaan in 2027 omlaag (Wet vereenvoudiging partnerbegrip toeslagen, Stb. 2026, 326, art. IV; bedragen in Stcrt. 2026, 40523).
     status: geverifieerd
     bron: &ztvermogen
-      titel: Dienst Toeslagen, Vanaf 2027 lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget (15 oktober 2026)
-      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/berichten/nieuws/toeslagen/lagere-vermogensgrenzen-zorgtoeslag-kindgebonden-budget-vanaf-1-januari-2027
-      geraadpleegd_op: 2026-11-29
+      titel: Regeling wijziging bedrag vermogenstoets zorgtoeslag met ingang van 1 januari 2027 (Stcrt. 2026, 40523)
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-40523.html
+      geraadpleegd_op: 2026-11-30
     citaat: &cztvermogen
-      kop: "Dienst Toeslagen, lagere vermogensgrenzen vanaf 2027"
-      tekst: "Voor 2027 gelden er lagere vermogensgrenzen voor zorgtoeslag en kindgebonden budget. Hebt u spaargeld, beleggingen of ander vermogen? Dan mag u met uw toeslagpartner maximaal € 158.748 aan vermogen hebben. Hebt u geen toeslagpartner? Dan mag u maximaal € 119.122 aan vermogen hebben."
-      versie: "15 oktober 2026"
+      kop: "Staatscourant 2026, 40523, artikel I en toelichting"
+      tekst: "In artikel 3, eerste lid, van de Wet op de zorgtoeslag, wordt het eerste bedrag vervangen door ‘€ 119.122’ en wordt het tweede bedrag vervangen door ‘€ 158.748’. […] Een verzekerde met een rendementsgrondslag voor box 3 van de inkomstenbelasting hoger dan € 119.122,- heeft geen recht op de zorgtoeslag. Verzekerde partners met een gezamenlijke rendementsgrondslag hoger dan € 158.748,- hebben ook geen recht op zorgtoeslag."
+      versie: "regeling van 12 november 2026, in werking met ingang van 1 januari 2027"
   - id: zt.vermogen.met_partner
     omschrijving: Zorgtoeslag 2027, hoogste vermogen op 1 januari 2027 met toeslagpartner, samen
     eenheid: euro
     waarde: { soort: bedrag, bedrag: "158748" }
-    notitie: De vermogensgrenzen voor zorgtoeslag en kindgebonden budget gaan in 2027 omlaag (bericht van Dienst Toeslagen van 15 oktober 2026).
+    notitie: De vermogensgrenzen voor zorgtoeslag gaan in 2027 omlaag (Wet vereenvoudiging partnerbegrip toeslagen, Stb. 2026, 326, art. IV; bedragen in Stcrt. 2026, 40523).
     status: geverifieerd
     bron: *ztvermogen
     citaat: *cztvermogen

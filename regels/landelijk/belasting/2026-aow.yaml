@@ -12,14 +12,14 @@ parameters:
         - { vanaf: "38883", tot: "78426", percentage: "0.3756" }
         - { vanaf: "78426", tot: null, percentage: "0.4950" }
     status: geverifieerd
-    bron: &bd2026
-      titel: Belastingdienst — Voorlopige aanslag 2026, gebruikte tarieven en heffingskortingen
-      url: https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen
-      geraadpleegd_op: 2026-11-23
+    bron: &box1aow
+      titel: "Belastingdienst — Box 1: uitleg en tarieven"
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/boxen_en_tarieven/box_1/box_1
+      geraadpleegd_op: 2026-11-30
     citaat: &tarieven
-      kop: "Belastingdienst, Voorlopige aanslag 2026: gebruikte tarieven en heffingskortingen"
-      tekst: "Als u in 2026 de AOW-leeftijd hebt, betaalt u in box 1 (werk en woning) een lager tarief over de 1e belastingschijf. Dat komt omdat u dan geen AOW-premie meer betaalt. Tabel tarieven box 1: als u bent geboren op of na 1 januari 1946 Schijf Belastbaar inkomen Percentage 1 tot en met € 38.883 17,85% 2 meer dan € 38.883 tot en met € 78.426 37,56% 3 meer dan € 78.426 49,50% Tabel tarieven box 1: als u bent geboren vóór 1 januari 1946 Schijf Belastbaar inkomen Percentage 1 tot en met € 41.123 17,85% 2 vanaf € 41.123 tot en met € 78.426 37,56% 3 vanaf € 78.426 49,50%"
-      versie: "geraadpleegd op 23 november 2026"
+      kop: "Belastingdienst, Box 1: uitleg en tarieven"
+      tekst: "Bent u in 2026 67 jaar of ouder? Dan hebt u de AOW-leeftijd bereikt. […] Geboren voor 1 januari 1946 Schijf Belastbaar inkomen Percentage 1 t/m € 41.123 17,85% 2 Meer dan € 41.123 t/m € 78.426 37,56% 3 Meer dan € 78.426 49,50% AOW-leeftijd voor 2026 bereikt, geboren op of na 1 januari 1946 Schijf Belastbaar inkomen Percentage 1 t/m € 38.883 17,85% 2 Meer dan € 38.883 t/m € 78.426 37,56% 3 Meer dan € 78.426 49,50%"
+      versie: "geraadpleegd op 30 november 2026"
   - id: ib.box1.schijven.aow_voor_1946
     omschrijving: Tarieven box 1 met de AOW-leeftijd, geboren vóór 1 januari 1946
     eenheid: tabel
@@ -30,7 +30,7 @@ parameters:
         - { vanaf: "41123", tot: "78426", percentage: "0.3756" }
         - { vanaf: "78426", tot: null, percentage: "0.4950" }
     status: geverifieerd
-    bron: *bd2026
+    bron: *box1aow
     citaat: *tarieven
   - id: ib.ahk.aow
     omschrijving: Algemene heffingskorting als iemand het hele jaar de AOW-leeftijd heeft (bedrag = basis + percentage × (inkomen − vanaf))
