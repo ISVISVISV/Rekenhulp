@@ -5,7 +5,7 @@
  *
  * Op papier is er geen venster: dan staat bij elke regeling de hele uitleg, met wat iemand heeft ingevuld.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { checkRegelingen, type Kans, type Uitslag } from "@rekenhulp/rekenkern";
 import { Bron, NieuwTabblad, websiteVan } from "@rekenhulp/ui";
 import { ingevuld, naarInvoer, rekendatum, vandaag, type Formulier } from "./formulier.ts";
@@ -49,7 +49,7 @@ function blokVan(u: Uitslag, pasInGroep: boolean): Blok {
 const leesbareDatum = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 
 export function Overzicht({ f }: { f: Formulier }) {
-  const uitslagen = checkRegelingen(naarInvoer(f));
+  const uitslagen = useMemo(() => checkRegelingen(naarInvoer(f)), [f]);
   const [open, setOpen] = useState<Uitslag | null>(null);
   const venster = useRef<HTMLDialogElement>(null);
 
@@ -200,7 +200,7 @@ export function Overzicht({ f }: { f: Formulier }) {
   );
 }
 
-/** Een regeling als tegel. De uitleg staat er onzichtbaar bij: voor de afdruk. */
+/** Een regeling als tegel. De uitleg staat er onzichtbaar bij; de audit leest die tekst (scripts/audit-leidengeldwijzer.ts). */
 function Tegel({ u, onOpen }: { u: Uitslag; onOpen: () => void }) {
   return (
     <li className={`regeling ${u.kans}`} data-id={u.id}>

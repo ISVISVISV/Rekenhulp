@@ -25,12 +25,13 @@ function Sleutels() {
   );
 }
 
-export function Kopvlak({ tool, groot = false, breed = false, children }: { tool: string; groot?: boolean; breed?: boolean; children?: ReactNode }) {
+/** `start`: de link naar de startpagina. Een los HTML-bestand (offline) heeft geen map erboven: dan het volledige adres. */
+export function Kopvlak({ tool, groot = false, breed = false, start = "../", children }: { tool: string; groot?: boolean; breed?: boolean; start?: string; children?: ReactNode }) {
   return (
     <header className={`kopvlak${groot ? " groot" : ""}${breed ? " breed" : ""}`}>
       <div className="kopvlak-binnen">
         <div className="kopvlak-rij">
-          <a className="kopvlak-merk" href="../">
+          <a className="kopvlak-merk" href={start}>
             <Sleutels />
             Rekenhulp voor Leidenaren
           </a>

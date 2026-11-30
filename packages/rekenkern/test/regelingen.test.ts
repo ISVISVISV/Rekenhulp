@@ -169,6 +169,10 @@ describe("geld en bezit", () => {
   });
   it("Kindtegoed niet in een instelling: het staat op de gratis Sleutelpas", () => {
     expect(kans(invoer({ wonen: "instelling", kinderen: [{ leeftijd: 8 }], kinderbijslag: true }), "kindtegoed")).toBe("nee");
+    // Ook met een inkomen boven 130%: dan geen zin over een schuldregeling.
+    const hoog = checkRegelingen(invoer({ wonen: "instelling", aanvrager: { leeftijd: 40, inkomen: { loon: 3000 } }, kinderen: [{ leeftijd: 8 }], kinderbijslag: true }));
+    expect(uitslag(hoog, "kindtegoed")?.kans).toBe("nee");
+    expect(uitslag(hoog, "kindtegoed")?.waarom).not.toContain("schuldregeling");
   });
   it("toeslagen: boven € 59.357 geen bedrag, want inkomen uit vermogen telt mee", () => {
     const u = uitslag(checkRegelingen(invoer({ vermogen: geld(60000) })), "zorgtoeslag")!;

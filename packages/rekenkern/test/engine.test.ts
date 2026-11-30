@@ -338,3 +338,12 @@ describe("Netto loon met de urenschuif", () => {
     expect(bruto / brutoBijIngevuld).toBeCloseTo(40 / 24, 6);
   });
 });
+
+describe("ontbrekende regels laten de berekening niet vastlopen", () => {
+  it("zonder belastingschijven en vakantietoeslag: geen fout, wel posten zonder bedrag", async () => {
+    const { RegelSet, ruweParameters } = await import("../src/index.ts");
+    const zonder = new RegelSet(ruweParameters.filter((p) => p.id !== "ib.box1.schijven" && p.id !== "pw.vakantietoeslag"));
+    const r = bereken(basis({ partneralimentatiePerMaand: 300, nieuwWerk: { brutoMaandloon: 1000, urenPerWeek: 16 } }), zonder);
+    expect(r.nietMeegenomen.map((n) => n.id)).toContain("bijstand");
+  });
+});
