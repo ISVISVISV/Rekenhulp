@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
-import { Bron, Datum, Keuze, Kopvlak, TOESLAGPARTNER, Vangnet, Veld, Vinkjes } from "@rekenhulp/ui";
+import { Bron, Datum, Keuze, Kopvlak, Printknop, TOESLAGPARTNER, Vangnet, Veld, Vinkjes } from "@rekenhulp/ui";
 import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, vraagToeslagpartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
-import { Icoon } from "./iconen.tsx";
 import { Overzicht } from "./Overzicht.tsx";
 import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
 
@@ -84,9 +83,7 @@ export function App() {
               Dit overzicht is een schatting. Leidengeldwijzer gebruikt alleen wat u heeft ingevuld. Leidengeldwijzer bewaart niets. Wilt u het
               overzicht houden? Druk het dan af. Of sla het op als pdf.
             </p>
-            <button type="button" className="tweedeknop printknop" onClick={() => window.print()}>
-              <Icoon naam="print" /> Afdrukken of opslaan als pdf
-            </button>
+            <Printknop />
           </>
         )}
       </Kopvlak>
@@ -145,7 +142,7 @@ export function App() {
           {stap > 0 && (
             <div className="knoppen">
               {stap < 4 && (
-                <button type="button" className="hoofdknop" onClick={verder}>
+                <button type="button" className="hoofdknop verder" onClick={verder}>
                   {stap === 3 ? "Bekijk het overzicht" : "Volgende stap"}
                 </button>
               )}
@@ -224,7 +221,7 @@ function Start({ onStart }: { onStart: () => void }) {
         <li>hoeveel geld en bezit u ongeveer heeft</li>
       </ul>
       <p>Leidengeldwijzer is voor inwoners van Leiden van 18 jaar of ouder.</p>
-      <button type="button" className="hoofdknop" onClick={onStart}>
+      <button type="button" className="hoofdknop verder" onClick={onStart}>
         Begin de check
       </button>
     </section>

@@ -11,8 +11,9 @@
   --inkt: #101920;
   --inkt-zacht: #4c545c;
   --lijn: #d0d3d7;
-  --leiden: #b3101c;
-  --leiden-tekst: #a50f1a;
+  /* Warm rood, zoals het rode vlak en gemeente.leiden.nl (#d62410). Wit op #bd1e0e: 6,3 : 1. */
+  --leiden: #bd1e0e;
+  --leiden-tekst: #a8190c;
   --op-leiden: #ffffff;
   --leiden-zacht: #f6e3e3;
   --positief: #1f6b45;
@@ -316,7 +317,7 @@ input[type="text"] {
   width: 8rem;
   padding: 0.55rem 0.7rem;
   border: 2px solid var(--inkt);
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--veld);
   color: var(--inkt);
 }
@@ -433,7 +434,7 @@ button {
   background: var(--leiden);
   color: var(--op-leiden);
   border: 0;
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 0.75rem 1.4rem;
   font-weight: 700;
 }
@@ -442,11 +443,33 @@ button {
   filter: brightness(0.9);
 }
 
+/* Knop die verder gaat: een pijl, die bij aanwijzen een stukje opschuift. */
+.hoofdknop.verder::after {
+  content: "→" / "";
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.15s;
+}
+
+.hoofdknop.verder:hover::after {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hoofdknop.verder::after {
+    transition: none;
+  }
+}
+
+.tweedeknop:hover {
+  background: var(--vlak);
+}
+
 .tweedeknop {
   background: transparent;
   color: var(--inkt);
   border: 2px solid var(--inkt);
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 0.65rem 1.2rem;
 }
 
@@ -802,7 +825,7 @@ details.uitleg summary {
     --inkt: #000;
     --inkt-zacht: #3a3a3a;
     --lijn: #bbb;
-    --leiden-tekst: #a50f1a;
+    --leiden-tekst: #a8190c;
     --positief: #1f6b45;
     --positief-zacht: #e0eee5;
     --let-op: #8a4b00;
@@ -1540,4 +1563,40 @@ main.over-rand {
     border: 0;
     box-shadow: none;
   }
+}
+
+/* Afdrukknop met printer (beide tools). */
+.printknop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.printknop .icoon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Bevestiging van "Opnieuw beginnen": een eigen vlak onder de knoppen. */
+.wissen {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--vlak);
+  border: 1px solid var(--lijn);
+  border-radius: 8px;
+}
+
+.wissen p {
+  flex-basis: 100%;
+  margin: 0;
+  font-weight: 700;
+}
+
+.wissen .tweedeknop:hover {
+  background: var(--veld);
 }

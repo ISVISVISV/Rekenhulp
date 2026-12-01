@@ -105,13 +105,6 @@ const PADEN: Record<string, ReactNode> = {
   kruis: <path d="M6 6l12 12M18 6L6 18" />,
   vink: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   vraagteken: <path d="M9 9a3 3 0 1 1 4.2 2.75c-.7.32-1.2 1-1.2 1.8V14M12 18h.01" />,
-  print: (
-    <>
-      <path d="M6 9V3h12v6" />
-      <rect x="3" y="9" width="18" height="8" rx="2" />
-      <path d="M6 14h12v7H6z" />
-    </>
-  ),
 };
 
 /** Welk icoon bij welke regeling hoort. */
