@@ -230,7 +230,7 @@ function Start({ onStart }: { onStart: () => void }) {
         <li>krijgt u of uw partner een uitkering, alimentatie of ander inkomen? Dan het bedrag per maand</li>
         <li>uw kale huur of kostgeld per maand</li>
         <li>wonen er volwassenen bij u, of kinderen van 18 jaar of ouder? Dan hun inkomen per jaar</li>
-        <li>gaat uw kind naar de opvang terwijl u werkt? Dan het aantal uren per week, en de prijs per uur als u die weet</li>
+        <li>gaat uw kind naar de opvang? Dan het aantal uren per week en de prijs per uur</li>
       </ul>
       <p>Leidenwerkt is voor inwoners van Leiden van 21 jaar tot de AOW-leeftijd met algemene bijstand. Ook als u geen vast adres heeft.</p>
       <button type="button" className="hoofdknop" onClick={onStart}>
