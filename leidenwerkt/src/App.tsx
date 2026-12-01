@@ -3,7 +3,7 @@
  * Elke stap staat in een eigen bestand: StapHuishouden, StapWoning en StapWerk.
  */
 import { useEffect, useRef, useState } from "react";
-import { Kopvlak, Vangnet, Voortgang } from "@rekenhulp/ui";
+import { Kopvlak, Printknop, Vangnet, Voortgang } from "@rekenhulp/ui";
 import { controleer, leegFormulier, schuifSleutel, type Fouten, type Formulier } from "./formulier.ts";
 import { StapHuishouden } from "./StapHuishouden.tsx";
 import { StapWerk } from "./StapWerk.tsx";
@@ -81,7 +81,7 @@ export function App() {
         {stap === 0 && (
           <>
             <h1>Wat houdt u over als u gaat werken?</h1>
-            <p className="kopvlak-tekst">Het duurt ongeveer vijf minuten.</p>
+            <p className="kopvlak-tekst">Het duurt ongeveer 5 minuten.</p>
           </>
         )}
         {stap === 4 && (
@@ -93,9 +93,7 @@ export function App() {
               Dit is een schatting. Leidenwerkt gebruikt alleen wat u heeft ingevuld. Leidenwerkt bewaart niets. Wilt u de uitkomst houden? Druk hem
               dan af. Of sla hem op als pdf.
             </p>
-            <button type="button" className="tweedeknop" onClick={() => window.print()}>
-              Afdrukken of opslaan als pdf
-            </button>
+            <Printknop />
           </>
         )}
       </Kopvlak>
@@ -152,7 +150,7 @@ export function App() {
           {stap > 0 && (
             <div className="knoppen">
               {stap < 4 && (
-                <button type="button" className="hoofdknop" onClick={verder}>
+                <button type="button" className="hoofdknop verder" onClick={verder}>
                   {stap === 3 ? "Bereken wat ik overhoud" : "Volgende stap"}
                 </button>
               )}
@@ -188,9 +186,6 @@ export function App() {
         </main>
 
         <footer className="voet">
-          {stap === 0 && (
-            <p>Deze rekenhulp is voor inwoners van Leiden van 21 jaar tot de AOW-leeftijd met algemene bijstand, ook als u geen vast adres heeft.</p>
-          )}
           <p>
             Wat u op deze website invult, blijft op uw eigen telefoon of computer. Het wordt niet verstuurd en niet bewaard. Sluit u de pagina,
             dan is alles weg.
@@ -224,9 +219,10 @@ function Start({ onStart }: { onStart: () => void }) {
         <li>krijgt u of uw partner een uitkering, alimentatie of ander inkomen? Dan het bedrag per maand</li>
         <li>uw kale huur of kostgeld per maand</li>
         <li>wonen er volwassenen bij u, of kinderen van 18 jaar of ouder? Dan hun inkomen per jaar</li>
-        <li>Gaat uw kind naar de opvang terwijl u werkt? Vul dan in hoeveel uur per week dit is. Weet u de prijs per uur? Vul die dan ook in.</li>
+        <li>gaat uw kind naar de opvang? Dan het aantal uren per week en de prijs per uur</li>
       </ul>
-      <button type="button" className="hoofdknop" onClick={onStart}>
+      <p>Leidenwerkt is voor inwoners van Leiden van 21 jaar tot de AOW-leeftijd met algemene bijstand. Ook als u geen vast adres heeft.</p>
+      <button type="button" className="hoofdknop verder" onClick={onStart}>
         Begin met rekenen
       </button>
     </section>
