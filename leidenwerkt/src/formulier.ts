@@ -19,7 +19,7 @@ export type Woonsituatie = "huur" | "koop" | "inwonend" | "kostgeld" | "dakloos"
 
 /** Geboortedatum zoals ingevuld, als tekst: dag-maand-jaar, bijvoorbeeld "14-03-1990". */
 export { getal, leeftijdOp, type Geboortedatum } from "@rekenhulp/ui/invoer";
-import { getal, isoDatum, leeftijdOp, legeDatum, type Geboortedatum } from "@rekenhulp/ui/invoer";
+import { datumFout, getal, leeftijdOp, legeDatum, type Geboortedatum } from "@rekenhulp/ui/invoer";
 
 export interface KindVeld {
   geboren: Geboortedatum;
@@ -251,9 +251,8 @@ export function controleer(f: Formulier, stap: number): Fouten {
     if (!f.beantwoord.heeftAnderInkomen) fouten.heeftAnderInkomen = kies;
     if (f.kinderen.length > 0 && !f.beantwoord.krijgtKinderalimentatie) fouten.krijgtKinderalimentatie = kies;
     const geboren = (veld: string, g: Geboortedatum, min: number, maxi: number, melding: string) => {
-      if (!g.trim()) fouten[veld] = "Vul dit in.";
-      else if (!isoDatum(g)) fouten[veld] = `Vul een datum in die bestaat, met dag, maand en jaar. Bijvoorbeeld ${veld.startsWith("kind") ? "14-03-2018" : "14-03-1990"}.`;
-      else if (isoDatum(g)! > vandaag()) fouten[veld] = "Deze datum ligt in de toekomst. Vul de geboortedatum in.";
+      const fout = datumFout(g, vandaag(), veld.startsWith("kind"));
+      if (fout) fouten[veld] = fout;
       else {
         const leeftijd = leeftijdOp(g, vandaag())!;
         if (leeftijd < min || leeftijd > maxi) fouten[veld] = melding;
