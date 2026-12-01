@@ -445,7 +445,7 @@ button {
 
 /* Knop die verder gaat: een pijl, die bij aanwijzen een stukje opschuift. */
 .hoofdknop.verder::after {
-  content: "→";
+  content: "→" / "";
   display: inline-block;
   margin-left: 0.5rem;
   transition: transform 0.15s;
