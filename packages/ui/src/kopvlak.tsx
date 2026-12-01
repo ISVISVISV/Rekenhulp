@@ -14,7 +14,7 @@ import { ThemaKnop } from "./thema.tsx";
  */
 function Sleutels() {
   return (
-    <svg viewBox="8 8 50 46" width="26" height="24" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <svg viewBox="8 12 48 44" width="26" height="24" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <circle cx="46" cy="46" r="7" />
       <path d="M41 41L15 15M15 15l-4 4M21 21l-4 4" />
       <circle cx="18" cy="46" r="7" />
