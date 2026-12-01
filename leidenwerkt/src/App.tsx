@@ -3,7 +3,7 @@
  * Elke stap staat in een eigen bestand: StapHuishouden, StapWoning en StapWerk.
  */
 import { useEffect, useRef, useState } from "react";
-import { Kopvlak, Vangnet } from "@rekenhulp/ui";
+import { Kopvlak, Vangnet, Voortgang } from "@rekenhulp/ui";
 import { controleer, leegFormulier, schuifSleutel, type Fouten, type Formulier } from "./formulier.ts";
 import { StapHuishouden } from "./StapHuishouden.tsx";
 import { StapWerk } from "./StapWerk.tsx";
@@ -103,19 +103,7 @@ export function App() {
 
           {stap > 0 && stap < 4 && (
             <>
-              <ol className="voortgang" aria-label="Voortgang">
-                {STAPPEN.map((naam, i) => (
-                  <li
-                    key={naam}
-                    aria-current={i + 1 === stap ? "step" : undefined}
-                    className={i + 1 < stap || stap === STAPPEN.length ? "klaar" : undefined}
-                  >
-                    <span className="nummer">{i + 1}</span>
-                    <span className="naam">{naam}</span>
-                    {i + 1 < stap && <span className="sr"> (klaar)</span>}
-                  </li>
-                ))}
-              </ol>
+              <Voortgang stappen={STAPPEN} stap={stap} naarStap={naarStap} />
               <h1 ref={kop} tabIndex={-1}>
                 {STAPPEN[stap - 1]}
               </h1>
