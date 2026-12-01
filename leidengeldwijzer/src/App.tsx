@@ -550,7 +550,7 @@ function laagUitlegMetBedrag(f: Formulier): string {
   const grens = sociaalMinimum(l, f.partner === "ja", f.woont || "huur", kostendelers);
   const basis = "Dat betekent: uw inkomen was niet hoger dan de bijstand. Ook als u geen bijstand kreeg.";
   if (!grens) return basis;
-  return `${basis} Voor uw huishouden is dat nu ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee.`;
+  return `${basis} Voor uw huishouden is dat nu ongeveer ${euro(grens, true)} netto per maand. Dat is zonder vakantiegeld. Kijk dus ook naar uw inkomen per maand zonder vakantiegeld.`;
 }
 
 const nettoHint =

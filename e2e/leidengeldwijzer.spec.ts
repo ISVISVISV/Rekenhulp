@@ -229,7 +229,7 @@ test("huisgenoten met een bekend inkomen: Leidengeldwijzer rekent de huurtoeslag
   await kies(page, "Krijgt u bijstand van de gemeente?", "Nee");
   await page.getByRole("group", { name: "Wat voor inkomen heeft u?" }).getByLabel("Loon uit werk").check();
   await page.getByLabel("Hoeveel loon krijgt u netto per maand?").fill("1100");
-  await expect(page.getByRole("group", { name: "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?" })).toContainText("netto per maand. Vakantiegeld telt niet mee.");
+  await expect(page.getByRole("group", { name: "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?" })).toContainText("netto per maand. Dat is zonder vakantiegeld. Kijk dus ook naar uw inkomen per maand zonder vakantiegeld.");
   await kies(page, "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?", "Nee");
   await page.getByRole("button", { name: "Volgende stap" }).click();
   await page.getByRole("group", { name: "Wat heeft u?" }).getByLabel("Niets van dit").check();
