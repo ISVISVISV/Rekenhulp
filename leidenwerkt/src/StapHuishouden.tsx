@@ -1,6 +1,6 @@
 /** Stap 1 van Leidenwerkt: uw huishouden. U, uw partner, het inkomen naast werk, de kinderen en de opvang. */
 import { CITATEN, Lezer, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
-import { Bron, Datum, Keuze, TOESLAGPARTNER, Veld } from "@rekenhulp/ui";
+import { Bron, Datum, Keuze, PartnerUitleg, TOESLAGPARTNER, Veld } from "@rekenhulp/ui";
 import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vraagToeslagpartner, vrijlatingMaanden, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
@@ -20,26 +20,7 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
         naam="partner"
         legend="Woont u samen met een partner?"
         hint={
-          <>
-            <p className="hint-kop">Wie is uw partner?</p>
-            <p>Uw partner is uw man of vrouw.</p>
-            <p>
-              Woont u samen met iemand en zorgt u voor elkaar? Dan is die persoon ook uw partner. U doet dan bijvoorbeeld samen boodschappen. Of
-              u betaalt samen de rekeningen. U hoeft niet verliefd op elkaar te zijn.
-            </p>
-            <p className="hint-kop">Wie is geen partner?</p>
-            <p>De volgende mensen zijn geen partner:</p>
-            <ul>
-              <li>uw vader of moeder</li>
-              <li>uw kind</li>
-              <li>de partner van uw vader of moeder</li>
-              <li>iemand die bij u woont omdat u hulp nodig heeft</li>
-              <li>iemand die bij u woont omdat hij of zij zelf hulp nodig heeft</li>
-            </ul>
-            <p className="bron-blok">
-              Bron: <Bron citaat={CITATEN.pw3} />
-            </p>
-          </>
+          <PartnerUitleg />
         }
         waarde={f.beantwoord.partner ? f.leefvorm === "paar" ? "ja" : "nee" : ""}
         onChange={metAntwoord("partner", (v) => zet("leefvorm", v === "ja" ? "paar" : f.kinderen.length > 0 ? "alleenstaande_ouder" : "alleenstaande"))}
