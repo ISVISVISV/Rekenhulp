@@ -139,6 +139,48 @@ export function Uitkomst({
         stoptVanaf={meerPeriodes && rVolgende && bijstandVan(rVolgende) === "0.00" ? stopmoment(volgendeNaam) : undefined}
       />
 
+      {/* De schuif direct onder het antwoord: zo blijft het antwoord in beeld tijdens het schuiven. */}
+      <div className="bediening">
+        <label htmlFor="urenschuif">
+          {extra ? "Uren extra werk per week" : "Uren per week"}: <output htmlFor="urenschuif">{uren}</output>
+        </label>
+        <input
+          id="urenschuif"
+          type="range"
+          min={minUren}
+          max={maxUren}
+          aria-valuetext={urenTekst(uren)}
+          step={1}
+          value={uren}
+          aria-describedby={grensUren !== undefined ? "urengrens" : undefined}
+          onChange={(e) => setUren(Number(e.target.value))}
+        />
+        {grensUren !== undefined && (
+          <p className="urengrens" id="urengrens">
+            {grensUren === null
+              ? `Ook bij ${urenTekst(maxUren)} vult de bijstand uw loon nog aan.`
+              : `${metVrijlating ? "Zonder vrijlating heeft u" : "U heeft"} vanaf ${urenTekst(grensUren)} geen bijstand meer nodig.${
+                  uren < grensUren
+                    ? ""
+                    : heeftBijstand
+                      ? " Met dit werk krijgt u in deze periode nog bijstand, omdat u een deel van uw loon mag houden."
+                      : ""
+                }`}
+          </p>
+        )}
+        {meerPeriodes && (
+          <fieldset className="keuze compact">
+            <legend>Voor welke maanden wilt u de uitkomst zien?</legend>
+            {periodes.map((p) => (
+              <label className="optie" key={p.fase}>
+                <input type="radio" name="fase" checked={fase === p.fase} onChange={() => setFase(p.fase)} />
+                <span>{tm(p.naam)}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+      </div>
+
       {r.signalen.some((s) => s.actie) && (
         <nav className="te-doen" aria-labelledby="te-doen">
           <h2 id="te-doen">Wat u nu kunt doen:</h2>
@@ -182,46 +224,6 @@ export function Uitkomst({
         </div>
       </section>
 
-      <div className="bediening">
-        <label htmlFor="urenschuif">
-          {extra ? "Uren extra werk per week" : "Uren per week"}: <output htmlFor="urenschuif">{uren}</output>
-        </label>
-        <input
-          id="urenschuif"
-          type="range"
-          min={minUren}
-          max={maxUren}
-          aria-valuetext={urenTekst(uren)}
-          step={1}
-          value={uren}
-          aria-describedby={grensUren !== undefined ? "urengrens" : undefined}
-          onChange={(e) => setUren(Number(e.target.value))}
-        />
-        {grensUren !== undefined && (
-          <p className="urengrens" id="urengrens">
-            {grensUren === null
-              ? `Ook bij ${urenTekst(maxUren)} vult de bijstand uw loon nog aan.`
-              : `${metVrijlating ? "Zonder vrijlating heeft u" : "U heeft"} vanaf ${urenTekst(grensUren)} geen bijstand meer nodig.${
-                  uren < grensUren
-                    ? ""
-                    : heeftBijstand
-                      ? " Met dit werk krijgt u in deze periode nog bijstand, omdat u een deel van uw loon mag houden."
-                      : ""
-                }`}
-          </p>
-        )}
-        {meerPeriodes && (
-          <fieldset className="keuze compact">
-            <legend>Voor welke maanden wilt u de uitkomst zien?</legend>
-            {periodes.map((p) => (
-              <label className="optie" key={p.fase}>
-                <input type="radio" name="fase" checked={fase === p.fase} onChange={() => setFase(p.fase)} />
-                <span>{tm(p.naam)}</span>
-              </label>
-            ))}
-          </fieldset>
-        )}
-      </div>
 
       {f.werktNu && meerPeriodes && fase !== periodes[0].fase && (
         <p className="klein">

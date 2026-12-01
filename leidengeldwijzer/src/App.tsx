@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
-import { Bron, Datum, Keuze, Kopvlak, Printknop, TOESLAGPARTNER, Vangnet, Veld, Vinkjes } from "@rekenhulp/ui";
+import { Bron, Datum, Keuze, Kopvlak, Printknop, TOESLAGPARTNER, Vangnet, Voortgang, Veld, Vinkjes } from "@rekenhulp/ui";
 import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, vraagToeslagpartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
 import { Overzicht } from "./Overzicht.tsx";
 import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
@@ -50,7 +50,9 @@ export function App() {
     return () => window.removeEventListener("popstate", bijTerug);
   }, []);
 
+  // Bij elke stapwissel (ook via de voortgang): oude fouten weg en de vraag "Opnieuw beginnen" dicht.
   const naarStap = (doel: number) => {
+    setFouten({});
     setWissen(false);
     if (doel > stap) history.pushState({ stap: doel }, "");
     else if (doel < stap) history.go(doel - stap);
@@ -94,15 +96,7 @@ export function App() {
 
           {stap > 0 && stap < 4 && (
             <>
-              <ol className="voortgang" aria-label="Voortgang">
-                {STAPPEN.map((naam, i) => (
-                  <li key={naam} aria-current={i + 1 === stap ? "step" : undefined} className={i + 1 < stap || stap === STAPPEN.length ? "klaar" : undefined}>
-                    <span className="nummer">{i + 1}</span>
-                    <span className="naam">{naam}</span>
-                    {i + 1 < stap && <span className="sr"> (klaar)</span>}
-                  </li>
-                ))}
-              </ol>
+              <Voortgang stappen={STAPPEN} stap={stap} naarStap={naarStap} />
               <h1 ref={kop} tabIndex={-1}>
                 {STAPPEN[stap - 1]}
               </h1>

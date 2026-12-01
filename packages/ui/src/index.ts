@@ -7,3 +7,4 @@ export { NieuwTabblad, websiteVan } from "./nieuwtabblad.tsx";
 export { Vangnet } from "./vangnet.tsx";
 export { TOESLAGPARTNER } from "./toeslagpartner.ts";
 export { Printknop } from "./printknop.tsx";
+export { Voortgang } from "./voortgang.tsx";

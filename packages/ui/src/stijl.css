@@ -262,6 +262,31 @@ a {
   font-weight: 700;
 }
 
+/* Een afgeronde stap is een knop: dezelfde vorm als de andere stappen, maar met een onderstreepte naam. */
+.voortgang .stap-terug {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  /* Klikvlak minstens 24 × 24 pixels, ook als alleen het nummer te zien is (WCAG 2.5.8). */
+  min-height: 28px;
+  padding: 0 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.voortgang .stap-terug .naam {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.voortgang .stap-terug:hover .naam {
+  color: var(--inkt);
+}
+
 .voortgang .nummer {
   font-weight: 700;
 }
@@ -272,6 +297,11 @@ a {
   }
   .voortgang li[aria-current="step"] .naam {
     display: inline;
+  }
+  /* Op een smal scherm is alleen het nummer te zien: dan is het nummer onderstreept, zodat het een knop is. */
+  .voortgang .stap-terug .nummer {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 }
 

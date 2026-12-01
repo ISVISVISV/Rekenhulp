@@ -12,9 +12,6 @@ De eerste 12 maanden samen: € 1.734 meer
 
 U houdt € 304 bijstand per maand naast uw loon.
 
-Wat u nu kunt doen:
-Meld uw werk bij de gemeente
-Geef uw nieuwe inkomen door aan Dienst Toeslagen
 Uren per week: 20
 
 Zonder vrijlating heeft u vanaf 21 uur per week geen bijstand meer nodig.
@@ -22,6 +19,9 @@ Zonder vrijlating heeft u vanaf 21 uur per week geen bijstand meer nodig.
 Voor welke maanden wilt u de uitkomst zien?
 Maand 1 t/⁠m 6
 Vanaf maand 7
+Wat u nu kunt doen:
+Meld uw werk bij de gemeente
+Geef uw nieuwe inkomen door aan Dienst Toeslagen
 
 Maand 1 t/⁠m 6 na de start van uw werk. U mag dan 25% van uw netto loon houden naast de bijstand, tot € 289 per maand. Het deel dat u mag houden, heet de vrijlating. De gemeente beslist of die voor u geldt.
 
@@ -259,9 +259,6 @@ De eerste 12 maanden samen: € 1.734 meer
 
 U houdt € 15 bijstand per maand naast uw loon.
 
-Wat u nu kunt doen:
-Meld uw werk bij de gemeente
-Geef uw nieuwe inkomen door aan Dienst Toeslagen
 Uren per week: 20
 
 Zonder vrijlating heeft u vanaf 21 uur per week geen bijstand meer nodig.
@@ -269,6 +266,9 @@ Zonder vrijlating heeft u vanaf 21 uur per week geen bijstand meer nodig.
 Voor welke maanden wilt u de uitkomst zien?
 Maand 1 t/⁠m 6
 Vanaf maand 7
+Wat u nu kunt doen:
+Meld uw werk bij de gemeente
+Geef uw nieuwe inkomen door aan Dienst Toeslagen
 
 Vanaf maand 7 na de start van uw werk. Geen vrijlating meer. Verdient u minder dan de bijstandsnorm, dan krijgt u samen evenveel loon en bijstand als zonder werk: de bijstand vult uw loon aan tot de norm. Kosten die u zelf voor het werk maakt, gaan daar nog af. Verdient u de norm of meer, dan stopt de bijstand en houdt u uw hele netto loon. Daarin zit ook de arbeidskorting: korting op de belasting omdat u werkt.
 
@@ -498,13 +498,13 @@ Bij 32 uur per week.
 
 Uw bijstand van € 1.419 per maand stopt. Met dit werk heeft u genoeg inkomen om geen bijstand meer nodig te hebben.
 
-Wat u nu kunt doen:
-Meld uw werk bij de gemeente
-Geef uw nieuwe inkomen door aan Dienst Toeslagen
 Uren per week: 32
 
 U heeft vanaf 21 uur per week geen bijstand meer nodig.
 
+Wat u nu kunt doen:
+Meld uw werk bij de gemeente
+Geef uw nieuwe inkomen door aan Dienst Toeslagen
 Zo is het bedrag opgebouwd
 Per maand	Nu	Met dit werk
 Wat er binnenkomt

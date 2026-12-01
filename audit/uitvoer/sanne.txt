@@ -12,11 +12,6 @@ De eerste 12 maanden samen: € 3.816 meer
 
 In deze periode houdt u nog € 25 bijstand per maand, door de vrijlating. Vanaf maand 7 stopt uw bijstand.
 
-Wat u nu kunt doen:
-Meld uw werk bij de gemeente
-Geef uw nieuwe inkomen door aan Dienst Toeslagen
-Vraag kinderopvangtoeslag aan
-Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
 Uren per week: 24
 
 Zonder vrijlating heeft u vanaf 20 uur per week geen bijstand meer nodig. Met dit werk krijgt u in deze periode nog bijstand, omdat u een deel van uw loon mag houden.
@@ -24,6 +19,11 @@ Zonder vrijlating heeft u vanaf 20 uur per week geen bijstand meer nodig. Met di
 Voor welke maanden wilt u de uitkomst zien?
 Maand 1 t/⁠m 6
 Vanaf maand 7
+Wat u nu kunt doen:
+Meld uw werk bij de gemeente
+Geef uw nieuwe inkomen door aan Dienst Toeslagen
+Vraag kinderopvangtoeslag aan
+Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
 
 Maand 1 t/⁠m 6 na de start van uw werk. U mag dan 25% van uw netto loon houden naast de bijstand, tot € 289 per maand. Het deel dat u mag houden, heet de vrijlating. De gemeente beslist of die voor u geldt.
 
@@ -397,11 +397,6 @@ De eerste 12 maanden samen: € 3.816 meer
 
 Uw bijstand van € 1.140 per maand stopt. Met dit werk heeft u genoeg inkomen om geen bijstand meer nodig te hebben.
 
-Wat u nu kunt doen:
-Meld uw werk bij de gemeente
-Geef uw nieuwe inkomen door aan Dienst Toeslagen
-Vraag kinderopvangtoeslag aan
-Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
 Uren per week: 24
 
 Zonder vrijlating heeft u vanaf 20 uur per week geen bijstand meer nodig.
@@ -409,6 +404,11 @@ Zonder vrijlating heeft u vanaf 20 uur per week geen bijstand meer nodig.
 Voor welke maanden wilt u de uitkomst zien?
 Maand 1 t/⁠m 6
 Vanaf maand 7
+Wat u nu kunt doen:
+Meld uw werk bij de gemeente
+Geef uw nieuwe inkomen door aan Dienst Toeslagen
+Vraag kinderopvangtoeslag aan
+Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
 Zo is het bedrag opgebouwd
 Per maand	Nu	Met dit werk
 Wat er binnenkomt
@@ -761,15 +761,15 @@ Bij 32 uur per week.
 
 Uw bijstand van € 1.140 per maand stopt. Met dit werk heeft u genoeg inkomen om geen bijstand meer nodig te hebben.
 
+Uren per week: 32
+
+U heeft vanaf 20 uur per week geen bijstand meer nodig.
+
 Wat u nu kunt doen:
 Meld uw werk bij de gemeente
 Geef uw nieuwe inkomen door aan Dienst Toeslagen
 Vraag kinderopvangtoeslag aan
 Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
-Uren per week: 32
-
-U heeft vanaf 20 uur per week geen bijstand meer nodig.
-
 Zo is het bedrag opgebouwd
 Per maand	Nu	Met dit werk
 Wat er binnenkomt

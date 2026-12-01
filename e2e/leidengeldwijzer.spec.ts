@@ -161,6 +161,25 @@ test("met bijstand: geen vragen over het inkomen, wel de Sleutelpas vanzelf", as
   await expect(page.locator('.groep.misschien .regeling[data-id="iit"]')).toBeVisible();
 });
 
+test("een afgeronde stap in de voortgang brengt u terug naar die stap", async ({ page }) => {
+  await page.goto(ADRES);
+  await page.getByRole("button", { name: "Begin de check" }).click();
+  await page.getByLabel("Uw geboortedatum", { exact: true }).fill(jaar(45));
+  await kies(page, "Woont u samen met een partner?", "Nee");
+  await kies(page, "Heeft u kinderen die bij u wonen?", "Nee");
+  await kies(page, "Waar woont u?", "In een koopwoning");
+  await kies(page, "Woont er nog iemand anders bij u?", "Nee");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Uw inkomen" })).toBeVisible();
+  // De huidige en latere stappen zijn geen knop.
+  await expect(page.getByRole("button", { name: /Terug naar stap 2/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Terug naar stap 1: Uw huishouden" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Uw huishouden" })).toBeVisible();
+  // Wat u had ingevuld, staat er nog.
+  await expect(page.getByRole("group", { name: "Waar woont u?" }).getByLabel("In een koopwoning")).toBeChecked();
+  await geenToegankelijkheidsfouten(page);
+});
+
 test("met de AOW-leeftijd en weinig AOW: de AIO-aanvulling, en de SVB staat op de afdruk", async ({ page }) => {
   await page.goto(ADRES);
   await page.getByRole("button", { name: "Begin de check" }).click();
