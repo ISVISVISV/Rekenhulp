@@ -51,7 +51,9 @@ export function App() {
     return () => window.removeEventListener("popstate", bijTerug);
   }, []);
 
+  // Bij elke stapwissel (ook via de voortgang): oude fouten weg en de vraag "Opnieuw beginnen" dicht.
   const naarStap = (doel: number) => {
+    setFouten({});
     setWissen(false);
     if (doel > stap) history.pushState({ stap: doel }, "");
     else if (doel < stap) history.go(doel - stap);
