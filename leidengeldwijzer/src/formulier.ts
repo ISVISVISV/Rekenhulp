@@ -16,7 +16,7 @@ import {
   type Uitkeringssoort,
   type Woonsoort,
 } from "@rekenhulp/rekenkern";
-import { getal, isoDatum, leeftijdOp, type Geboortedatum } from "@rekenhulp/ui/invoer";
+import { datumFout, getal, isoDatum, leeftijdOp, type Geboortedatum } from "@rekenhulp/ui/invoer";
 import { SOORTEN, UITKERINGEN, woonOpties } from "./teksten.ts";
 
 export type JaNee = "" | "ja" | "nee";
@@ -215,9 +215,8 @@ export function controleer(f: Formulier, stap: number): Fouten {
     else if (Number.isNaN(n) || n < 0 || n > maxi) fouten[veld] = melding;
   };
   const datum = (veld: string, g: Geboortedatum, min: number, maxi: number, melding: string, kind = false) => {
-    if (!g.trim()) fouten[veld] = "Vul dit in.";
-    else if (!isoDatum(g)) fouten[veld] = `Vul dag, maand en jaar in. Bijvoorbeeld ${kind ? "14-03-2018" : "14-03-1990"}.`;
-    else if (isoDatum(g)! > vandaag()) fouten[veld] = "Deze datum ligt in de toekomst. Vul de geboortedatum in.";
+    const fout = datumFout(g, vandaag(), kind);
+    if (fout) fouten[veld] = fout;
     else {
       const l = leeftijd(g)!;
       if (l < min || l > maxi) fouten[veld] = melding;
