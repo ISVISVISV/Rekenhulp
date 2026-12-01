@@ -40,10 +40,12 @@ export function isoDatum(g: Geboortedatum): string | undefined {
   const delen = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(g.trim());
   if (!delen) return undefined;
   const [d, m, j] = [Number(delen[1]), Number(delen[2]), Number(delen[3])];
-  const datum = new Date(j, m - 1, d);
+  // setFullYear, niet new Date(j, …): dat maakt van de jaren 0 tot en met 99 de jaren 1900 tot en met 1999.
+  const datum = new Date(0);
+  datum.setFullYear(j, m - 1, d);
   if (datum.getFullYear() !== j || datum.getMonth() !== m - 1 || datum.getDate() !== d) return undefined;
   const p = (n: number) => String(n).padStart(2, "0");
-  return `${j}-${p(m)}-${p(d)}`;
+  return `${String(j).padStart(4, "0")}-${p(m)}-${p(d)}`;
 }
 
 /**

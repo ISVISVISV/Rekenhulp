@@ -18,5 +18,8 @@ describe("datumFout: de melding zegt wat er mis is", () => {
     expect(datumFout("13-12-1300", NU, true)).toBe("Kijk of het jaar klopt.");
     expect(datumFout("01-12-1906", NU)).toBeUndefined();
   });
+  it("een jaar met een nul vooraan (tikfout): het jaar is fout", () => {
+    for (const d of ["14-03-0050", "14-03-0199", "14-03-0999", "29-02-0004"]) expect(datumFout(d, NU)).toBe("Kijk of het jaar klopt.");
+  });
   it("een goede datum", () => expect(datumFout("14-03-1990", NU)).toBeUndefined());
 });
