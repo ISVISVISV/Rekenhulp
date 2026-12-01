@@ -632,7 +632,7 @@ describe("bij elke uitslag staat waarom", () => {
 
   it("'Uw inkomen is niet hoger dan de grens' bij misschien: er staat altijd een tweede reden", () => {
     for (const u of alle.filter((x) => x.kans === "misschien" && /Uw inkomen is niet hoger dan de grens/.test(x.waarom))) {
-      const rest = u.waarom.replace(/Uw inkomen is niet hoger dan de grens\.( De grens voor uw huishouden is ongeveer € [\d.]+ netto per maand\. Vakantiegeld telt niet mee\.)?/, "").trim();
+      const rest = u.waarom.replace(/Uw inkomen is niet hoger dan de grens\.( De grens voor uw huishouden is ongeveer € [\d.]+ netto per maand\. Dat is zonder vakantiegeld\. Kijk dus ook naar uw inkomen per maand zonder vakantiegeld\.)?/, "").trim();
       expect(rest.length, `${u.id}: ${u.waarom}`).toBeGreaterThan(20);
     }
   });

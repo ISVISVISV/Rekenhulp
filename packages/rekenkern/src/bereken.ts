@@ -1008,8 +1008,8 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
   const netBoven = (grens: Bedrag) => euro(grens, true) === euro(D(centen(inkomenWerk)), true);
   const regelingZin = (wat: string, boven: boolean, grens: Bedrag) =>
     boven
-      ? `Met dit inkomen krijgt u ${wat} niet meer. ${netBoven(grens) ? `De grens is ${euro(grens)} netto per maand. Uw inkomen ligt daar net boven.` : `De grens is ongeveer ${euro(grens, true)} netto per maand.`} Vakantiegeld telt niet mee. Dat zit niet in de bedragen hierboven.`
-      : `Met dit inkomen kunt u ${wat} nog krijgen. De grens is ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee.`;
+      ? `Met dit inkomen krijgt u ${wat} niet meer. ${netBoven(grens) ? `De grens is ${euro(grens)} netto per maand. Uw inkomen ligt daar net boven.` : `De grens is ongeveer ${euro(grens, true)} netto per maand.`} Dat is zonder vakantiegeld, net als uw inkomen hierboven.`
+      : `Met dit inkomen kunt u ${wat} nog krijgen. De grens is ongeveer ${euro(grens, true)} netto per maand. Dat is zonder vakantiegeld, net als uw inkomen hierboven.`;
   // Welk inkomen telt voor de Leidse regelingen (Sleutelpas, Kindtegoed, Gemeentepolis, zwemabonnement,
   // Sport en cultuur)? Praktijk van de gemeente Leiden, bevestigd door klantmanagers (13 november 2026): de gemeente
   // toetst aan de norm van de klant. Zolang iemand bijstand krijgt, vult die aan tot de norm; ander inkomen gaat er

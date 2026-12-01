@@ -67,7 +67,7 @@ export function maakContext(l: Lezer, invoer: CheckInvoer) {
   /** De zin over de grens. Hoort bij de bronnen van grensBronnen. */
   const grensZin = (t: Toets) =>
     t.grens
-      ? ` De grens voor uw huishouden is ongeveer ${heel(t.grens)} netto per maand. Vakantiegeld telt niet mee.${
+      ? ` De grens voor uw huishouden is ongeveer ${heel(t.grens)} netto per maand. Dat is zonder vakantiegeld. Kijk dus ook naar uw inkomen per maand zonder vakantiegeld.${
           t.kd && kostendelers > 0 ? " Er wonen meer volwassenen bij u. Daarom is deze grens lager." : ""
         }`
       : "";
