@@ -8,19 +8,17 @@ import type { ReactNode } from "react";
 import { SKYLINE } from "./skyline.ts";
 import { ThemaKnop } from "./thema.tsx";
 
-/** Twee gekruiste sleutels, zoals in het wapen van Leiden. Eigen tekening. */
+/**
+ * Het teken van de rekenhulpen: twee gekruiste sleutels, zoals in het wapen van Leiden. De rechter sleutel gaat na het
+ * kruispunt over in een stijgende lijn. Eigen tekening; hetzelfde als het icoon in het tabblad (index.html).
+ */
 function Sleutels() {
-  const sleutel = (
-    <>
-      <circle cx="0" cy="13" r="5.5" fill="none" strokeWidth="3.2" />
-      <path d="M0 7.5V-17" strokeWidth="3.2" strokeLinecap="round" fill="none" />
-      <path d="M0-16.5h-6v4h3M0-10.5h-5" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </>
-  );
   return (
-    <svg viewBox="-21 -22 42 44" width="24" height="25" stroke="currentColor" aria-hidden="true" focusable="false">
-      <g transform="rotate(-40)">{sleutel}</g>
-      <g transform="scale(-1 1) rotate(-40)">{sleutel}</g>
+    <svg viewBox="8 8 50 46" width="26" height="24" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="46" cy="46" r="7" />
+      <path d="M41 41L15 15M15 15l-4 4M21 21l-4 4" />
+      <circle cx="18" cy="46" r="7" />
+      <path d="M23 41L37 27l4 5 11-12M44 20h9v9" />
     </svg>
   );
 }
