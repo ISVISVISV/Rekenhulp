@@ -1,79 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  CITATEN,
-  Lezer,
-  euro,
-  sociaalMinimum,
-  standaardRegels,
-  type Opvangsoort,
-} from "@rekenhulp/rekenkern";
-import {
-  Bron,
-  Datum,
-  Keuze,
-  Kopvlak,
-  PartnerUitleg,
-  Printknop,
-  TOESLAGPARTNER,
-  Vangnet,
-  Voortgang,
-  Veld,
-  Vinkjes,
-} from "@rekenhulp/ui";
-import {
-  aowVan,
-  bedragId,
-  bedragSoorten,
-  metAow,
-  soortOpties,
-  bijIemandAnders,
-  controleer,
-  naarInvoer,
-  infoVan,
-  rekendatum,
-  vraagBewoners,
-  vraagWerkNaastBijstand,
-  vraagAantal,
-  vraagAnderen,
-  vraagInkomenKind,
-  vraagOpvang,
-  naarOpvang,
-  type KindInfo,
-  leegFormulier,
-  minderjarigen,
-  soortenId,
-  uitkeringId,
-  vraagHuur,
-  vraagUitkering,
-  vraagInkomen,
-  vraagLangLaag,
-  vraagStudie,
-  vraagStudiePartner,
-  vraagToeslagpartner,
-  type Fouten,
-  type Formulier,
-  type InkomenVelden,
-} from "./formulier.ts";
+import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
+import { Bron, Datum, Keuze, Kopvlak, PartnerUitleg, Printknop, TOESLAGPARTNER, Vangnet, Voortgang, Veld, Vinkjes } from "@rekenhulp/ui";
+import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, vraagToeslagpartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
 import { Overzicht } from "./Overzicht.tsx";
-import {
-  BEDRAGVRAAG,
-  BEZIT,
-  JA_NEE,
-  LANG_LAAG,
-  OPVANG_KEUZE,
-  OPVANGSOORTEN,
-  UITKERINGEN,
-  VRAAG,
-  woonOpties,
-} from "./teksten.ts";
+import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
 
 const STAPPEN = ["Uw huishouden", "Uw inkomen", "Geld en bezit", "Overzicht"];
 
-type StapProps = {
-  f: Formulier;
-  zet: <K extends keyof Formulier>(k: K, v: Formulier[K]) => void;
-  fouten: Fouten;
-};
+type StapProps = { f: Formulier; zet: <K extends keyof Formulier>(k: K, v: Formulier[K]) => void; fouten: Fouten };
 
 export function App() {
   const [f, setF] = useState<Formulier>(leegFormulier);
@@ -82,9 +16,7 @@ export function App() {
   const [wissen, setWissen] = useState(false);
   const kop = useRef<HTMLHeadingElement>(null);
   const nuFout = stap > 0 && stap < STAPPEN.length ? controleer(f, stap) : {};
-  const zichtbareFouten: Fouten = Object.fromEntries(
-    Object.entries(fouten).filter(([id]) => id in nuFout),
-  );
+  const zichtbareFouten: Fouten = Object.fromEntries(Object.entries(fouten).filter(([id]) => id in nuFout));
 
   // Een nieuwe stap begint bovenaan de pagina, ook als u ver naar beneden stond. Daarna gaat de focus naar de kop,
   // zonder te scrollen, zodat een schermlezer de nieuwe stap voorleest.
@@ -101,8 +33,7 @@ export function App() {
     history.scrollRestoration = "manual";
     history.replaceState({ stap: 0 }, "");
     const bijTerug = (e: PopStateEvent) => {
-      const doel =
-        typeof e.state?.stap === "number" ? (e.state.stap as number) : 0;
+      const doel = typeof e.state?.stap === "number" ? (e.state.stap as number) : 0;
       const nu = stand.current;
       // Vooruit kan alleen als de stappen ervoor goed zijn ingevuld (zoals in Leidenwerkt).
       for (let s = Math.max(nu.stap, 1); s < doel; s++) {
@@ -127,27 +58,18 @@ export function App() {
     else if (doel < stap) history.go(doel - stap);
     setStap(doel);
   };
-  const zet = <K extends keyof Formulier>(k: K, v: Formulier[K]) =>
-    setF((oud) => ({ ...oud, [k]: v }));
+  const zet = <K extends keyof Formulier>(k: K, v: Formulier[K]) => setF((oud) => ({ ...oud, [k]: v }));
   const verder = () => {
     const nieuw = controleer(f, stap);
     setFouten(nieuw);
     if (Object.keys(nieuw).length === 0) naarStap(stap + 1);
-    else
-      requestAnimationFrame(() =>
-        document.querySelector<HTMLElement>(".foutsamenvatting")?.focus(),
-      );
+    else requestAnimationFrame(() => document.querySelector<HTMLElement>(".foutsamenvatting")?.focus());
   };
 
   return (
     <>
       {/* De eerste pagina en het overzicht hebben een groot rood vlak met de kop. Bij de vragen is het vlak laag. */}
-      <Kopvlak
-        tool="Leidengeldwijzer"
-        groot={stap === 0 || stap === 4}
-        breed={stap === 4}
-        start={__LOS__ ? "https://isvisvisv.github.io/Rekenhulp/" : "../"}
-      >
+      <Kopvlak tool="Leidengeldwijzer" groot={stap === 0 || stap === 4} breed={stap === 4} start={__LOS__ ? "https://isvisvisv.github.io/Rekenhulp/" : "../"}>
         {stap === 0 && (
           <>
             <h1>Welke regelingen kunt u krijgen?</h1>
@@ -160,8 +82,7 @@ export function App() {
               {STAPPEN[3]}
             </h1>
             <p className="kopvlak-tekst">
-              Dit overzicht is een schatting. Leidengeldwijzer gebruikt alleen
-              wat u heeft ingevuld. Leidengeldwijzer bewaart niets. Wilt u het
+              Dit overzicht is een schatting. Leidengeldwijzer gebruikt alleen wat u heeft ingevuld. Leidengeldwijzer bewaart niets. Wilt u het
               overzicht houden? Druk het dan af. Of sla het op als pdf.
             </p>
             <Printknop />
@@ -170,11 +91,7 @@ export function App() {
       </Kopvlak>
 
       <div className={stap === 4 ? "pagina lgw breed" : "pagina lgw"}>
-        <main
-          className={
-            stap === 4 ? "over-rand" : stap === 0 ? "kaart over-rand" : "kaart"
-          }
-        >
+        <main className={stap === 4 ? "over-rand" : stap === 0 ? "kaart over-rand" : "kaart"}>
           {stap === 0 && <Start onStart={() => naarStap(1)} />}
 
           {stap > 0 && stap < 4 && (
@@ -183,45 +100,32 @@ export function App() {
               <h1 ref={kop} tabIndex={-1}>
                 {STAPPEN[stap - 1]}
               </h1>
-              {stap < STAPPEN.length &&
-                Object.keys(zichtbareFouten).length > 0 && (
-                  <div
-                    className="melding waarschuwing foutsamenvatting"
-                    role="alert"
-                    tabIndex={-1}
-                  >
-                    <p>
-                      {Object.keys(zichtbareFouten).length === 1
-                        ? "Eén vraag is nog niet goed ingevuld:"
-                        : `${Object.keys(zichtbareFouten).length} vragen zijn nog niet goed ingevuld:`}
-                    </p>
-                    <ul>
-                      {Object.entries(zichtbareFouten).map(([id, melding]) => (
-                        <li key={id}>
-                          <a
-                            href={`#${id}`}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              naarVraag(id);
-                            }}
-                          >
-                            {vraagVan(id) ? `${vraagVan(id)}: ` : ""}
-                            {melding}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+              {stap < STAPPEN.length && Object.keys(zichtbareFouten).length > 0 && (
+                <div className="melding waarschuwing foutsamenvatting" role="alert" tabIndex={-1}>
+                  <p>{Object.keys(zichtbareFouten).length === 1 ? "Eén vraag is nog niet goed ingevuld:" : `${Object.keys(zichtbareFouten).length} vragen zijn nog niet goed ingevuld:`}</p>
+                  <ul>
+                    {Object.entries(zichtbareFouten).map(([id, melding]) => (
+                      <li key={id}>
+                        <a
+                          href={`#${id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            naarVraag(id);
+                          }}
+                        >
+                          {vraagVan(id) ? `${vraagVan(id)}: ` : ""}
+                          {melding}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </>
           )}
 
-          {stap === 1 && (
-            <StapHuishouden f={f} zet={zet} fouten={zichtbareFouten} />
-          )}
-          {stap === 2 && (
-            <StapInkomen f={f} zet={zet} fouten={zichtbareFouten} />
-          )}
+          {stap === 1 && <StapHuishouden f={f} zet={zet} fouten={zichtbareFouten} />}
+          {stap === 2 && <StapInkomen f={f} zet={zet} fouten={zichtbareFouten} />}
           {stap === 3 && <StapGeld f={f} zet={zet} fouten={zichtbareFouten} />}
           {stap === 4 && (
             <Vangnet naam="Leidengeldwijzer">
@@ -232,11 +136,7 @@ export function App() {
           {stap > 0 && (
             <div className="knoppen">
               {stap < 4 && (
-                <button
-                  type="button"
-                  className="hoofdknop verder"
-                  onClick={verder}
-                >
+                <button type="button" className="hoofdknop verder" onClick={verder}>
                   {stap === 3 ? "Bekijk het overzicht" : "Volgende stap"}
                 </button>
               )}
@@ -251,22 +151,12 @@ export function App() {
                 {stap === 4 ? "Gegevens aanpassen" : "Vorige stap"}
               </button>
               {!wissen ? (
-                <button
-                  type="button"
-                  className="stilleknop"
-                  onClick={() => setWissen(true)}
-                >
+                <button type="button" className="stilleknop" onClick={() => setWissen(true)}>
                   Opnieuw beginnen
                 </button>
               ) : (
-                <div
-                  className="wissen"
-                  role="group"
-                  aria-label="Opnieuw beginnen"
-                >
-                  <p>
-                    Alles wat u heeft ingevuld wordt gewist. Weet u het zeker?
-                  </p>
+                <div className="wissen" role="group" aria-label="Opnieuw beginnen">
+                  <p>Alles wat u heeft ingevuld wordt gewist. Weet u het zeker?</p>
                   <button
                     type="button"
                     className="hoofdknop"
@@ -279,11 +169,7 @@ export function App() {
                   >
                     Ja, alles wissen
                   </button>
-                  <button
-                    type="button"
-                    className="tweedeknop"
-                    onClick={() => setWissen(false)}
-                  >
+                  <button type="button" className="tweedeknop" onClick={() => setWissen(false)}>
                     Nee, ga terug
                   </button>
                 </div>
@@ -294,23 +180,16 @@ export function App() {
 
         <footer className="voet">
           <p>
-            Wat u op deze website invult, blijft op uw eigen telefoon of
-            computer. Het wordt niet verstuurd en niet bewaard. Sluit u de
-            pagina, dan is alles weg.
+            Wat u op deze website invult, blijft op uw eigen telefoon of computer. Het wordt niet verstuurd en niet bewaard. Sluit u de pagina, dan
+            is alles weg.
           </p>
           <p>
-            Leidengeldwijzer geeft een schatting. Krijgt u een regeling echt?
-            Dat beslist de organisatie die de regeling geeft. Bijvoorbeeld de
-            gemeente Leiden of Dienst Toeslagen. Leidengeldwijzer is geen
-            product van de gemeente.
+            Leidengeldwijzer geeft een schatting. Krijgt u een regeling echt? Dat beslist de organisatie die de regeling geeft. Bijvoorbeeld de gemeente Leiden of Dienst Toeslagen. Leidengeldwijzer
+            is geen product van de gemeente.
           </p>
           <p>
-            Leidengeldwijzer is gemaakt door Ian Vriend, met hulp van AI.
-            Iedereen kan de{" "}
-            <a
-              href="https://github.com/ISVISVISV/Rekenhulp"
-              rel="noopener noreferrer"
-            >
+            Leidengeldwijzer is gemaakt door Ian Vriend, met hulp van AI. Iedereen kan de{" "}
+            <a href="https://github.com/ISVISVISV/Rekenhulp" rel="noopener noreferrer">
               broncode
             </a>{" "}
             bekijken en gebruiken (licentie EUPL-1.2). Versie {__VERSIE__}.
@@ -325,9 +204,8 @@ function Start({ onStart }: { onStart: () => void }) {
   return (
     <section className="start">
       <p className="inleiding">
-        Heeft u een laag inkomen? Dan kunt u misschien hulp krijgen van de
-        gemeente Leiden. U kunt misschien ook geld krijgen van Dienst Toeslagen.
-        Leidengeldwijzer laat zien welke regelingen er voor u zijn.
+        Heeft u een laag inkomen? Dan kunt u misschien hulp krijgen van de gemeente Leiden. U kunt misschien ook geld krijgen van Dienst
+        Toeslagen. Leidengeldwijzer laat zien welke regelingen er voor u zijn.
       </p>
       <p>U heeft nodig:</p>
       <ul>
@@ -350,17 +228,12 @@ function vraagVan(id: string): string {
   if (typeof document === "undefined") return "";
   const label = document.querySelector(`label[for="${id}"]`)?.textContent;
   if (label) return label.trim().replace(/[?:]$/, "");
-  const legend = document
-    .querySelector(`input[name="${id}"]`)
-    ?.closest("fieldset")
-    ?.querySelector("legend")?.textContent;
+  const legend = document.querySelector(`input[name="${id}"]`)?.closest("fieldset")?.querySelector("legend")?.textContent;
   return legend ? legend.trim().replace(/[?:]$/, "") : "";
 }
 
 function naarVraag(id: string) {
-  const doel =
-    document.getElementById(id) ??
-    document.querySelector<HTMLInputElement>(`input[name="${id}"]`);
+  const doel = document.getElementById(id) ?? document.querySelector<HTMLInputElement>(`input[name="${id}"]`);
   doel?.focus();
   doel?.scrollIntoView({ block: "center" });
 }
@@ -369,31 +242,20 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
   const paar = f.partner === "ja";
   return (
     <section>
-      <Datum
-        id="geboren"
-        legend={VRAAG.geboren}
-        eigen
-        waarde={f.geboren}
-        onChange={(v) => zet("geboren", v)}
-        fout={fouten.geboren}
-      />
+      <Datum id="geboren" legend={VRAAG.geboren} eigen waarde={f.geboren} onChange={(v) => zet("geboren", v)} fout={fouten.geboren} />
       <Keuze
         naam="partner"
         legend={VRAAG.partner}
-        hint={<PartnerUitleg />}
+        hint={
+          <PartnerUitleg />
+        }
         waarde={f.partner}
         onChange={(v) => zet("partner", v)}
         fout={fouten.partner}
         opties={JA_NEE}
       />
       {f.partner === "ja" && (
-        <Datum
-          id="partnerGeboren"
-          legend={VRAAG.partnerGeboren}
-          waarde={f.partnerGeboren}
-          onChange={(v) => zet("partnerGeboren", v)}
-          fout={fouten.partnerGeboren}
-        />
+        <Datum id="partnerGeboren" legend={VRAAG.partnerGeboren} waarde={f.partnerGeboren} onChange={(v) => zet("partnerGeboren", v)} fout={fouten.partnerGeboren} />
       )}
       {vraagToeslagpartner(f) && (
         <Keuze
@@ -413,64 +275,47 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
         naam="heeftKinderen"
         legend={VRAAG.heeftKinderen}
         hint="Tel ook kinderen van 18 jaar of ouder. Woont uw kind een deel van de week bij u? Tel het dan ook mee."
-        waarde={f.heeftKinderen}
-        onChange={(v) => zet("heeftKinderen", v)}
-        fout={fouten.heeftKinderen}
-        opties={JA_NEE}
-      />
+        waarde={f.heeftKinderen} onChange={(v) => zet("heeftKinderen", v)} fout={fouten.heeftKinderen} opties={JA_NEE} />
       {f.heeftKinderen === "ja" && (
         <>
           <div className="kinderen-kader">
-            {f.kinderen.map((k, i) => (
-              <div key={i} className="kind">
-                <Datum
-                  id={`kind${i}`}
-                  legend={VRAAG.kind(i, f.kinderen.length)}
-                  kind
-                  waarde={k}
-                  onChange={(v) =>
-                    zet(
-                      "kinderen",
-                      f.kinderen.map((x, j) => (i === j ? v : x)),
-                    )
-                  }
-                  fout={fouten[`kind${i}`]}
-                />
-                <KindVragen f={f} i={i} zet={zet} fouten={fouten} />
-                {f.kinderen.length > 1 && (
-                  <button
-                    type="button"
-                    className="stilleknop"
-                    onClick={() => {
-                      zet(
-                        "kinderen",
-                        f.kinderen.filter((_, j) => j !== i),
-                      );
-                      zet(
-                        "kindInfo",
-                        f.kindInfo.filter((_, j) => j !== i),
-                      );
-                    }}
-                  >
-                    Kind {i + 1} verwijderen
-                  </button>
-                )}
-              </div>
-            ))}
-            <button
-              type="button"
-              className="tweedeknop toevoegknop"
-              onClick={() => {
-                const nieuw = f.kinderen.length;
-                zet("kinderen", [...f.kinderen, ""]);
-                // De focus gaat naar de geboortedatum van het nieuwe kind, net als in Leidenwerkt.
-                requestAnimationFrame(() =>
-                  document.getElementById(`kind${nieuw}`)?.focus(),
-                );
-              }}
-            >
-              Kind toevoegen
-            </button>
+          {f.kinderen.map((k, i) => (
+            <div key={i} className="kind">
+              <Datum
+                id={`kind${i}`}
+                legend={VRAAG.kind(i, f.kinderen.length)}
+                kind
+                waarde={k}
+                onChange={(v) => zet("kinderen", f.kinderen.map((x, j) => (i === j ? v : x)))}
+                fout={fouten[`kind${i}`]}
+              />
+              <KindVragen f={f} i={i} zet={zet} fouten={fouten} />
+              {f.kinderen.length > 1 && (
+                <button
+                  type="button"
+                  className="stilleknop"
+                  onClick={() => {
+                    zet("kinderen", f.kinderen.filter((_, j) => j !== i));
+                    zet("kindInfo", f.kindInfo.filter((_, j) => j !== i));
+                  }}
+                >
+                  Kind {i + 1} verwijderen
+                </button>
+              )}
+            </div>
+          ))}
+          <button
+            type="button"
+            className="tweedeknop toevoegknop"
+            onClick={() => {
+              const nieuw = f.kinderen.length;
+              zet("kinderen", [...f.kinderen, ""]);
+              // De focus gaat naar de geboortedatum van het nieuwe kind, net als in Leidenwerkt.
+              requestAnimationFrame(() => document.getElementById(`kind${nieuw}`)?.focus());
+            }}
+          >
+            Kind toevoegen
+          </button>
           </div>
           {minderjarigen(f) > 0 && (
             <Keuze
@@ -478,10 +323,7 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
               legend={VRAAG.kinderbijslag}
               hint={
                 <>
-                  <p>
-                    Kinderbijslag krijgt u van de SVB voor kinderen jonger dan
-                    18 jaar.
-                  </p>
+                  <p>Kinderbijslag krijgt u van de SVB voor kinderen jonger dan 18 jaar.</p>
                   <p className="bron-blok">
                     Bron: <Bron citaat={CITATEN.kinderbijslagWie} />
                   </p>
@@ -503,20 +345,14 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
         hint={
           <>
             <p>
-              Huurt u, dan maakt het uit of u de keuken, wc of douche deelt met
-              mensen die niet bij uw huishouden horen. Huurtoeslag is er meestal
-              alleen voor een woning met een eigen voordeur, keuken, wc en
-              douche. Een flat of appartement telt ook, als u die niet met
-              anderen deelt.
+              Huurt u, dan maakt het uit of u de keuken, wc of douche deelt met mensen die niet bij uw huishouden horen. Huurtoeslag is er meestal
+              alleen voor een woning met een eigen voordeur, keuken, wc en douche. Een flat of appartement telt ook, als u die niet met anderen
+              deelt.
             </p>
+            <p>Woont u bij uw ouders, familie of vrienden? Kies dan een van de twee antwoorden die met "Bij iemand anders in huis" beginnen.</p>
             <p>
-              Woont u bij uw ouders, familie of vrienden? Kies dan een van de
-              twee antwoorden die met "Bij iemand anders in huis" beginnen.
-            </p>
-            <p>
-              Slaapt u in een daklozenopvang zonder begeleiding, of nu eens hier
-              en dan weer daar? Kies dan "Ik heb geen vaste woonplek". Dat geldt
-              ook als u geen adres heeft.
+              Slaapt u in een daklozenopvang zonder begeleiding, of nu eens hier en dan weer daar? Kies dan "Ik heb geen vaste woonplek". Dat
+              geldt ook als u geen adres heeft.
             </p>
             <p className="bron-blok">
               Bron: <Bron citaat={CITATEN.htZelfstandig} />
@@ -553,19 +389,7 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
       )}
       {vraagAantal(f) && (
         <>
-          <Veld
-            id="andereAantal"
-            soort="geheel"
-            label={
-              bijIemandAnders(f)
-                ? VRAAG.andereAantalBijIemand(paar, f.heeftKinderen === "ja")
-                : VRAAG.andereAantal
-            }
-            voorbeeld="bijv. 1"
-            waarde={f.andereAantal}
-            onChange={(v) => zet("andereAantal", v)}
-            fout={fouten.andereAantal}
-          />
+          <Veld id="andereAantal" soort="geheel" label={bijIemandAnders(f) ? VRAAG.andereAantalBijIemand(paar, f.heeftKinderen === "ja") : VRAAG.andereAantal} voorbeeld="bijv. 1" waarde={f.andereAantal} onChange={(v) => zet("andereAantal", v)} fout={fouten.andereAantal} />
           <Veld
             id="andereOuder"
             soort="geheel"
@@ -573,12 +397,9 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
             hint={
               <>
                 <p>
-                  Niet iedereen telt mee. De meeste studenten tellen niet mee.
-                  Ook niet: iemand die met een contract en tegen een gewone
-                  prijs een kamer van u huurt of bij u in de kost is, en die
-                  geen familie van u is. Huurt u zelf een kamer? Dan tellen
-                  andere kamerhuurders met een eigen contract en een gewone
-                  huurprijs ook niet mee. Twijfelt u? Vraag het de gemeente.
+                  Niet iedereen telt mee. De meeste studenten tellen niet mee. Ook niet: iemand die met een contract en tegen een gewone prijs een
+                  kamer van u huurt of bij u in de kost is, en die geen familie van u is. Huurt u zelf een kamer? Dan tellen andere kamerhuurders met
+                  een eigen contract en een gewone huurprijs ook niet mee. Twijfelt u? Vraag het de gemeente.
                 </p>
                 <p className="bron-blok">
                   Bron: <Bron citaat={CITATEN.kostendelerUitzonderingen} />
@@ -601,10 +422,8 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
               hint={
                 <>
                   <p>
-                    Dit inkomen telt mee voor de huurtoeslag. Tel uw partner en
-                    uw kinderen hier niet mee. Weet u het niet precies? Vul dan
-                    een schatting in. Heeft niemand inkomen? Vul dan 0 in. Weet
-                    u het niet? Kies dan "Ik weet dit inkomen niet".
+                    Dit inkomen telt mee voor de huurtoeslag. Tel uw partner en uw kinderen hier niet mee. Weet u het niet precies? Vul dan een
+                    schatting in. Heeft niemand inkomen? Vul dan 0 in. Weet u het niet? Kies dan "Ik weet dit inkomen niet".
                   </p>
                   <p className="bron-blok">
                     Bron: <Bron citaat={CITATEN.htMedebewoners} />
@@ -621,15 +440,12 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
             <p className="vraag-tekst">{VRAAG.andereInkomen}</p>
           )}
           <label className="vinkje">
-            <input
-              type="checkbox"
-              checked={f.andereOnbekend}
-              onChange={(e) => zet("andereOnbekend", e.target.checked)}
-            />
+            <input type="checkbox" checked={f.andereOnbekend} onChange={(e) => zet("andereOnbekend", e.target.checked)} />
             <span>Ik weet dit inkomen niet</span>
           </label>
         </>
       )}
+
     </section>
   );
 }
@@ -641,42 +457,18 @@ function KindVragen({ f, i, zet, fouten }: StapProps & { i: number }) {
   const zetInfo = (deel: Partial<KindInfo>) =>
     zet(
       "kindInfo",
-      f.kinderen.map((_, j) =>
-        j === i ? { ...infoVan(f, j), ...deel } : infoVan(f, j),
-      ),
+      f.kinderen.map((_, j) => (j === i ? { ...infoVan(f, j), ...deel } : infoVan(f, j))),
     );
   const welke = f.kinderen.length > 1 ? `kind ${i + 1}` : "uw kind";
   return (
     <>
       {vraagOpvang(k) && (
-        <Keuze
-          naam={`opvang${i}`}
-          legend={VRAAG.opvang}
-          waarde={info.opvang}
-          onChange={(v) => zetInfo({ opvang: v })}
-          fout={fouten[`opvang${i}`]}
-          opties={OPVANG_KEUZE}
-        />
+        <Keuze naam={`opvang${i}`} legend={VRAAG.opvang} waarde={info.opvang} onChange={(v) => zetInfo({ opvang: v })} fout={fouten[`opvang${i}`]} opties={OPVANG_KEUZE} />
       )}
       {vraagOpvang(k) && naarOpvang(info) && (
         <div className="opvang">
-          <Keuze
-            naam={`soort${i}`}
-            legend={VRAAG.soortOpvang}
-            waarde={info.soort}
-            onChange={(v) => zetInfo({ soort: v })}
-            fout={fouten[`soort${i}`]}
-            opties={OPVANGSOORTEN}
-          />
-          <Veld
-            id={`kind${i}uren`}
-            label={info.opvang === "straks" ? VRAAG.urenStraks : VRAAG.uren}
-            voorbeeld="bijv. 16"
-            waarde={info.uren}
-            onChange={(v) => zetInfo({ uren: v })}
-            fout={fouten[`kind${i}uren`]}
-            achtervoegsel="uur"
-          />
+          <Keuze naam={`soort${i}`} legend={VRAAG.soortOpvang} waarde={info.soort} onChange={(v) => zetInfo({ soort: v })} fout={fouten[`soort${i}`]} opties={OPVANGSOORTEN} />
+          <Veld id={`kind${i}uren`} label={info.opvang === "straks" ? VRAAG.urenStraks : VRAAG.uren} voorbeeld="bijv. 16" waarde={info.uren} onChange={(v) => zetInfo({ uren: v })} fout={fouten[`kind${i}uren`]} achtervoegsel="uur" />
           <Veld
             id={`kind${i}prijs`}
             label={VRAAG.prijs}
@@ -702,11 +494,8 @@ function KindVragen({ f, i, zet, fouten }: StapProps & { i: number }) {
               hint={
                 <>
                   <p>
-                    Dit inkomen telt mee voor de huurtoeslag. Kijk op de
-                    jaaropgave of de loonstrook van uw kind. Vul het hele bedrag
-                    in. Leidengeldwijzer trekt zelf af wat niet meetelt.
-                    Studiefinanciering telt niet mee. Heeft uw kind geen
-                    inkomen? Vul dan 0 in.
+                    Dit inkomen telt mee voor de huurtoeslag. Kijk op de jaaropgave of de loonstrook van uw kind. Vul het hele bedrag in.
+                    Leidengeldwijzer trekt zelf af wat niet meetelt. Studiefinanciering telt niet mee. Heeft uw kind geen inkomen? Vul dan 0 in.
                   </p>
                   <p className="bron-blok">
                     Bron: <Bron citaat={CITATEN.htInkomenKind} />
@@ -723,11 +512,7 @@ function KindVragen({ f, i, zet, fouten }: StapProps & { i: number }) {
             <p className="vraag-tekst">{VRAAG.inkomenKind(welke)}</p>
           )}
           <label className="vinkje">
-            <input
-              type="checkbox"
-              checked={info.inkomenOnbekend}
-              onChange={(e) => zetInfo({ inkomenOnbekend: e.target.checked })}
-            />
+            <input type="checkbox" checked={info.inkomenOnbekend} onChange={(e) => zetInfo({ inkomenOnbekend: e.target.checked })} />
             <span>Ik weet dit inkomen niet</span>
           </label>
         </>
@@ -739,10 +524,7 @@ function KindVragen({ f, i, zet, fouten }: StapProps & { i: number }) {
 /** Hoogste uurprijs voor de toeslag, als tekst ("11,23"), of leeg als die voor vandaag niet bekend is. Zoals in Leidenwerkt. */
 const maxPrijsTekst = (soort: Opvangsoort) => {
   try {
-    return new Lezer(standaardRegels, rekendatum().datum)
-      .bedrag(`kot.max_uurprijs.${soort}`)
-      .toFixed(2)
-      .replace(".", ",");
+    return new Lezer(standaardRegels, rekendatum().datum).bedrag(`kot.max_uurprijs.${soort}`).toFixed(2).replace(".", ",");
   } catch {
     return "";
   }
@@ -764,19 +546,9 @@ function laagUitleg(f: Formulier): string {
 function laagUitlegMetBedrag(f: Formulier): string {
   const invoer = naarInvoer(f);
   const l = new Lezer(standaardRegels, rekendatum().datum);
-  const kostendelers =
-    (invoer.kostendelers ?? 0) +
-    invoer.kinderen.filter((k) =>
-      l.aantal("pw.kostendeler.minimumleeftijd").lte(k.leeftijd),
-    ).length;
-  const grens = sociaalMinimum(
-    l,
-    f.partner === "ja",
-    f.woont || "huur",
-    kostendelers,
-  );
-  const basis =
-    "Dat betekent: uw inkomen was niet hoger dan de bijstand. Ook als u geen bijstand kreeg.";
+  const kostendelers = (invoer.kostendelers ?? 0) + invoer.kinderen.filter((k) => l.aantal("pw.kostendeler.minimumleeftijd").lte(k.leeftijd)).length;
+  const grens = sociaalMinimum(l, f.partner === "ja", f.woont || "huur", kostendelers);
+  const basis = "Dat betekent: uw inkomen was niet hoger dan de bijstand. Ook als u geen bijstand kreeg.";
   if (!grens) return basis;
   return `${basis} Voor uw huishouden is dat nu ongeveer ${euro(grens, true)} netto per maand. Vakantiegeld telt niet mee.`;
 }
@@ -784,19 +556,7 @@ function laagUitlegMetBedrag(f: Formulier): string {
 const nettoHint =
   "Netto is het bedrag dat u op uw bankrekening krijgt. Vul het bedrag in zonder vakantiegeld. Krijgt u elke maand een ander bedrag? Tel dan de laatste 3 maanden bij elkaar op. Deel dat door 3.";
 
-function InkomenBlok({
-  v,
-  partner,
-  aow,
-  onChange,
-  fouten,
-}: {
-  v: InkomenVelden;
-  partner: boolean;
-  aow: boolean;
-  onChange: (v: InkomenVelden) => void;
-  fouten: Fouten;
-}) {
+function InkomenBlok({ v, partner, aow, onChange, fouten }: { v: InkomenVelden; partner: boolean; aow: boolean; onChange: (v: InkomenVelden) => void; fouten: Fouten }) {
   return (
     <>
       {partner && <h2 className="deel">Inkomen van uw partner</h2>}
@@ -829,9 +589,7 @@ function InkomenBlok({
           voorbeeld="bijv. 1.400"
           voorvoegsel="€"
           waarde={v.bedragen[s] ?? ""}
-          onChange={(bedrag) =>
-            onChange({ ...v, bedragen: { ...v.bedragen, [s]: bedrag } })
-          }
+          onChange={(bedrag) => onChange({ ...v, bedragen: { ...v.bedragen, [s]: bedrag } })}
           fout={fouten[bedragId(partner, s)]}
         />
       ))}
@@ -864,22 +622,8 @@ function StapInkomen({ f, zet, fouten }: StapProps) {
       )}
       {vraagInkomen(f) && (
         <>
-          <InkomenBlok
-            v={f.inkomen}
-            partner={false}
-            aow={aowVan(f.geboren)}
-            onChange={(v) => zet("inkomen", v)}
-            fouten={fouten}
-          />
-          {paar && (
-            <InkomenBlok
-              v={f.partnerInkomen}
-              partner
-              aow={aowVan(f.partnerGeboren)}
-              onChange={(v) => zet("partnerInkomen", v)}
-              fouten={fouten}
-            />
-          )}
+          <InkomenBlok v={f.inkomen} partner={false} aow={aowVan(f.geboren)} onChange={(v) => zet("inkomen", v)} fouten={fouten} />
+          {paar && <InkomenBlok v={f.partnerInkomen} partner aow={aowVan(f.partnerGeboren)} onChange={(v) => zet("partnerInkomen", v)} fouten={fouten} />}
         </>
       )}
       {vraagStudie(f) && (
@@ -979,25 +723,11 @@ function StapGeld({ f, zet, fouten }: StapProps) {
                 voorbeeld="bijv. 3.000"
                 voorvoegsel="€"
                 waarde={w}
-                onChange={(v) =>
-                  zet(
-                    "voertuigen",
-                    f.voertuigen.map((x, j) => (i === j ? v : x)),
-                  )
-                }
+                onChange={(v) => zet("voertuigen", f.voertuigen.map((x, j) => (i === j ? v : x)))}
                 fout={fouten[`voertuig${i}`]}
               />
               {f.voertuigen.length > 1 && (
-                <button
-                  type="button"
-                  className="stilleknop"
-                  onClick={() =>
-                    zet(
-                      "voertuigen",
-                      f.voertuigen.filter((_, j) => j !== i),
-                    )
-                  }
-                >
+                <button type="button" className="stilleknop" onClick={() => zet("voertuigen", f.voertuigen.filter((_, j) => j !== i))}>
                   Auto, motor of scooter {i + 1} weghalen
                 </button>
               )}
@@ -1009,9 +739,7 @@ function StapGeld({ f, zet, fouten }: StapProps) {
             onClick={() => {
               const nieuw = f.voertuigen.length;
               zet("voertuigen", [...f.voertuigen, ""]);
-              requestAnimationFrame(() =>
-                document.getElementById(`voertuig${nieuw}`)?.focus(),
-              );
+              requestAnimationFrame(() => document.getElementById(`voertuig${nieuw}`)?.focus());
             }}
           >
             Auto, motor of scooter toevoegen

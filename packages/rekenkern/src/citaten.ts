@@ -271,7 +271,7 @@ export const CITATEN = {
     url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/toeslagpartner",
     versie: "geraadpleegd op 1 december 2026",
     tekst:
-      "Uw toeslagpartner kan uw echtgenoot of geregistreerd partner zijn, of iemand anders die op uw adres staat ingeschreven. […] Bent u niet getrouwd en hebt u geen geregistreerd partner? Dan kan iemand die op uw adres staat ingeschreven uw toeslagpartner zijn. Dit is het geval als u en deze persoon allebei 18 jaar of ouder zijn en 1 van de volgende situaties geldt:",
+      "Uw toeslagpartner kan uw echtgenoot of geregistreerd partner zijn, of iemand anders die op uw adres staat ingeschreven. […] Bent u niet getrouwd en hebt u geen geregistreerd partner? Dan kan iemand die op uw adres staat ingeschreven uw toeslagpartner zijn. Dit is het geval als u en deze persoon allebei 18 jaar of ouder zijn en 1 van de volgende situaties geldt: […]",
   },
   pw3: {
     titel: "Participatiewet, art. 3: wie uw partner is voor de bijstand",
