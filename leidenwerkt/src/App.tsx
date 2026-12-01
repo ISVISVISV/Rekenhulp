@@ -78,7 +78,7 @@ export function App() {
         {stap === 0 && (
           <>
             <h1>Wat houdt u over als u gaat werken?</h1>
-            <p className="kopvlak-tekst">Het duurt ongeveer vijf minuten.</p>
+            <p className="kopvlak-tekst">Het duurt ongeveer 5 minuten.</p>
           </>
         )}
         {stap === 4 && (
@@ -197,9 +197,6 @@ export function App() {
         </main>
 
         <footer className="voet">
-          {stap === 0 && (
-            <p>Deze rekenhulp is voor inwoners van Leiden van 21 jaar tot de AOW-leeftijd met algemene bijstand, ook als u geen vast adres heeft.</p>
-          )}
           <p>
             Wat u op deze website invult, blijft op uw eigen telefoon of computer. Het wordt niet verstuurd en niet bewaard. Sluit u de pagina,
             dan is alles weg.
@@ -233,8 +230,9 @@ function Start({ onStart }: { onStart: () => void }) {
         <li>krijgt u of uw partner een uitkering, alimentatie of ander inkomen? Dan het bedrag per maand</li>
         <li>uw kale huur of kostgeld per maand</li>
         <li>wonen er volwassenen bij u, of kinderen van 18 jaar of ouder? Dan hun inkomen per jaar</li>
-        <li>Gaat uw kind naar de opvang terwijl u werkt? Vul dan in hoeveel uur per week dit is. Weet u de prijs per uur? Vul die dan ook in.</li>
+        <li>gaat uw kind naar de opvang terwijl u werkt? Dan het aantal uren per week, en de prijs per uur als u die weet</li>
       </ul>
+      <p>Leidenwerkt is voor inwoners van Leiden van 21 jaar tot de AOW-leeftijd met algemene bijstand. Ook als u geen vast adres heeft.</p>
       <button type="button" className="hoofdknop" onClick={onStart}>
         Begin met rekenen
       </button>
