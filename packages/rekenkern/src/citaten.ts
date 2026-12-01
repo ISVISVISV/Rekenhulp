@@ -266,8 +266,15 @@ export const CITATEN = {
     tekst:
       "De belanghebbende doet aan het college op verzoek of onverwijld uit eigen beweging mededeling van alle feiten en omstandigheden waarvan hem redelijkerwijs duidelijk moet zijn dat zij van invloed kunnen zijn op zijn arbeidsinschakeling of het recht op bijstand.",
   },
+  toeslagpartner: {
+    titel: "Dienst Toeslagen, Toeslagpartner voor de toeslagen",
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/toeslagpartner",
+    versie: "geraadpleegd op 1 december 2026",
+    tekst:
+      "Uw toeslagpartner kan uw echtgenoot of geregistreerd partner zijn, of iemand anders die op uw adres staat ingeschreven. […] Bent u niet getrouwd en hebt u geen geregistreerd partner? Dan kan iemand die op uw adres staat ingeschreven uw toeslagpartner zijn. Dit is het geval als u en deze persoon allebei 18 jaar of ouder zijn en 1 van de volgende situaties geldt:",
+  },
   pw3: {
-    titel: "Participatiewet, art. 3 lid 2 en 3",
+    titel: "Participatiewet, art. 3: wie uw partner is voor de bijstand",
     url: "https://wetten.overheid.nl/BWBR0015703/2026-07-01#Hoofdstuk1_Paragraaf1.1_Artikel3",
     versie: "geldend vanaf 1 juli 2026",
     tekst:
