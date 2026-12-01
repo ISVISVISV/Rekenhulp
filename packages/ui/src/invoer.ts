@@ -46,6 +46,22 @@ export function isoDatum(g: Geboortedatum): string | undefined {
   return `${j}-${p(m)}-${p(d)}`;
 }
 
+/**
+ * De foutmelding bij een geboortedatum, in beide tools gelijk. Undefined als de datum goed is.
+ * Daarna kijkt elke tool zelf of de leeftijd past (bijvoorbeeld 18 jaar of ouder).
+ * - Geen dag-maand-jaar: zeg hoe het moet.
+ * - Wel dag-maand-jaar, maar die datum bestaat niet (13-13-1990, 31-02-1990): zeg dat.
+ * - Ouder dan 120 jaar (13-12-1300): het jaar is fout, niet de leeftijd.
+ */
+export function datumFout(g: Geboortedatum, vandaag: string, kind = false): string | undefined {
+  if (!g.trim()) return "Vul dit in.";
+  if (!/^\d{1,2}-\d{1,2}-\d{4}$/.test(g.trim())) return `Vul dag, maand en jaar in. Bijvoorbeeld ${kind ? "14-03-2018" : "14-03-1990"}.`;
+  if (!isoDatum(g)) return "Deze datum bestaat niet. Kijk of de dag en de maand kloppen.";
+  if (isoDatum(g)! > vandaag) return "Deze datum ligt in de toekomst. Vul de geboortedatum in.";
+  if (leeftijdOp(g, vandaag)! > 120) return "Kijk of het jaar klopt.";
+  return undefined;
+}
+
 /** Leeftijd in hele jaren op een datum (JJJJ-MM-DD). Undefined bij een ongeldige of toekomstige geboortedatum. */
 export function leeftijdOp(g: Geboortedatum, datum: string): number | undefined {
   const geboren = isoDatum(g);

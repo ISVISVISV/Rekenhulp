@@ -161,6 +161,18 @@ test("met bijstand: geen vragen over het inkomen, wel de Sleutelpas vanzelf", as
   await expect(page.locator('.groep.misschien .regeling[data-id="iit"]')).toBeVisible();
 });
 
+test("een geboortedatum die niet bestaat of een fout jaar: de melding zegt wat er mis is", async ({ page }) => {
+  await page.goto(ADRES);
+  await page.getByRole("button", { name: "Begin de check" }).click();
+  const veld = page.getByLabel("Uw geboortedatum", { exact: true });
+  await veld.fill("13-13-1300");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await expect(page.locator(".foutmelding").getByText("Deze datum bestaat niet. Kijk of de dag en de maand kloppen.")).toBeVisible();
+  await veld.fill("13-12-1300");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  await expect(page.locator(".foutmelding").getByText("Kijk of het jaar klopt.")).toBeVisible();
+});
+
 test("een afgeronde stap in de voortgang brengt u terug naar die stap", async ({ page }) => {
   await page.goto(ADRES);
   await page.getByRole("button", { name: "Begin de check" }).click();

@@ -147,7 +147,7 @@ test("letters worden niet geaccepteerd, voorbeeldtekst staat in lege vakken, hui
   await zelf.pressSequentially("1a4b13x1984");
   await expect(zelf).toHaveValue("14-13-1984");
   await verder(page);
-  await expect(page.locator(".foutmelding").getByText("Vul een datum in die bestaat", { exact: false })).toBeVisible();
+  await expect(page.locator(".foutmelding").getByText("Deze datum bestaat niet", { exact: false })).toBeVisible();
   // Na een fout gaat de focus naar de samenvatting bovenaan; de melding is een link naar de vraag.
   await expect(page.locator(".foutsamenvatting")).toBeFocused();
   await page.locator(".foutsamenvatting a").first().click();
