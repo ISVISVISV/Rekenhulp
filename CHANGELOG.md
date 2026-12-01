@@ -4,7 +4,9 @@ Wat er per versie is veranderd. De opzet volgt [Keep a Changelog](https://keepac
 
 Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op de afdruk.
 
-## Nog niet uitgebracht
+## 0.9.0 – 1 december 2026
+
+Leidenwerkt 0.9.0 en Leidengeldwijzer 0.5.0.
 
 ### Leidengeldwijzer
 
@@ -20,6 +22,8 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 - Kinderopvangtoeslag: ook voor promovendi en onderzoekers (art. 1.6 lid 1 onder m Wko), onderaan de uitleg.
 - Studietoeslag ook voor een partner met studiefinanciering. Knop "Opnieuw beginnen"; klik buiten een venster sluit het.
 - Sleutelpas, Kindtegoed, laptop en koelkast of wasmachine volgens de regels van 2027. Geen leeftijdsgrens meer voor een kind.
+- Afdruk: contact van UWV en de SVB, als er een regeling van die organisatie is.
+- Overzicht: een rand om alle kaarten; lange woorden blijven binnen de tegel.
 
 ### Leidenwerkt
 
@@ -31,6 +35,8 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 - Bijverdienregeling 2027 (art. 34a Pw) ook voor een werkende partner.
 - Leidse grenzen zonder vakantiegeld. Ligt het inkomen net boven een grens, dan staat de grens er met centen en "Uw inkomen ligt daar net boven."
 - Sleutelpas en Kindtegoed: de uitzondering bij een schuldregeling.
+- Vanaf 2027: uniform verrekenen (Regeling Participatiewet, art. 7b en 7e): een vaste aftrek voor de WGA-premie, en vakantiegeld boven de vakantietoeslag gaat niet van de bijstand af.
+- De urenschuif staat direct onder het antwoord. Startkaart: "5 minuten" en voor wie de tool is. Afdrukknop met printer.
 
 ### Beide
 
@@ -39,7 +45,11 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 - Een nieuwe stap begint bovenaan de pagina.
 - Tekst 16 pixels op een computer, 18 op een telefoon; lager rood vlak op een laag scherm. Bewegende tekening in beide apps (niet bij "minder beweging").
 - Bronnen: geen "geraadpleegd op" op het scherm; links naar andere sites met ↗.
-- Startpagina: nieuwe teksten.
+- Startpagina: nieuwe teksten. De kaarten zeggen "Naar Leidengeldwijzer" en "Naar Leidenwerkt".
+- Nieuw teken: twee gekruiste sleutels, waarvan één een stijgende lijn is. Ook als icoon in het tabblad en op het beginscherm van een telefoon.
+- Warmer rood voor knoppen en rode tekst, passend bij het rode vlak. Pijl op knoppen die verder gaan; zachtere hoeken; een eigen vlak bij "Opnieuw beginnen".
+- Een afgeronde stap in de voortgang is een knop: daarmee gaat u terug naar die stap.
+- Geboortedatum: de melding zegt wat er mis is ("Deze datum bestaat niet", "Kijk of het jaar klopt"), ook bij kinderen.
 
 ### Regeldata en bewaking
 
