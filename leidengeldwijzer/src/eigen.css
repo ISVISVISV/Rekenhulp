@@ -93,18 +93,6 @@
 
 /* ---------- Overzicht ---------- */
 
-.printknop {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.printknop .icoon {
-  width: 20px;
-  height: 20px;
-}
-
 /*
  * Breed scherm: links de regelingen, rechts "Hulp nodig?". De koppen van beide kolommen staan op één rij,
  * zodat de blokken eronder op dezelfde hoogte beginnen. Daarvoor doen de groepen "ja" en "info" niet mee
@@ -123,13 +111,19 @@
 .groep.ja > .groep-kop,
 .groep.info > .groep-kop {
   padding: 1rem 1.25rem 0.25rem;
+  border: 1px solid var(--lijn);
+  border-bottom: 0;
   border-radius: 14px 14px 0 0;
   background: var(--veld);
+  /* Zelfde schaduw als de inhoud, maar alleen naar boven en opzij: zo loopt de schaduw door zonder knik. */
+  box-shadow: 0 -4px 30px rgb(16 25 32 / 0.06);
 }
 
 .groep.ja > .groep-inhoud,
 .groep.info > .groep-inhoud {
   padding: 0 1.25rem 1.25rem;
+  border: 1px solid var(--lijn);
+  border-top: 0;
   border-radius: 0 0 14px 14px;
   background: var(--veld);
   box-shadow: 0 10px 30px rgb(16 25 32 / 0.1);
