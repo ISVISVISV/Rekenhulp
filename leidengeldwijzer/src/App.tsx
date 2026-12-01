@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
-import { Bron, Datum, Keuze, Kopvlak, Printknop, TOESLAGPARTNER, Vangnet, Voortgang, Veld, Vinkjes } from "@rekenhulp/ui";
+import { Bron, Datum, Keuze, Kopvlak, PartnerUitleg, Printknop, TOESLAGPARTNER, Vangnet, Voortgang, Veld, Vinkjes } from "@rekenhulp/ui";
 import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, vraagToeslagpartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
 import { Overzicht } from "./Overzicht.tsx";
 import { BEDRAGVRAAG, BEZIT, JA_NEE, LANG_LAAG, OPVANG_KEUZE, OPVANGSOORTEN, UITKERINGEN, VRAAG, woonOpties } from "./teksten.ts";
@@ -247,26 +247,7 @@ function StapHuishouden({ f, zet, fouten }: StapProps) {
         naam="partner"
         legend={VRAAG.partner}
         hint={
-          <>
-            <p className="hint-kop">Wie is uw partner?</p>
-            <p>Uw partner is uw man of vrouw.</p>
-            <p>
-              Woont u samen met iemand en zorgt u voor elkaar? Dan is die persoon ook uw partner. U doet dan bijvoorbeeld samen boodschappen. Of u
-              betaalt samen de rekeningen. U hoeft niet verliefd op elkaar te zijn.
-            </p>
-            <p className="hint-kop">Wie is geen partner?</p>
-            <p>De volgende mensen zijn geen partner:</p>
-            <ul>
-              <li>uw vader of moeder</li>
-              <li>uw kind</li>
-              <li>de partner van uw vader of moeder</li>
-              <li>iemand die bij u woont omdat u hulp nodig heeft</li>
-              <li>iemand die bij u woont omdat hij of zij zelf hulp nodig heeft</li>
-            </ul>
-            <p className="bron-blok">
-              Bron: <Bron citaat={CITATEN.pw3} />
-            </p>
-          </>
+          <PartnerUitleg />
         }
         waarde={f.partner}
         onChange={(v) => zet("partner", v)}
