@@ -57,9 +57,9 @@ test("alleenstaande ouder met loon doorloopt de check en ziet een overzicht", as
 
   await expect(page.getByRole("heading", { level: 1, name: "Geld en bezit" })).toBeFocused();
   const bezit = page.getByRole("group", { name: "Wat heeft u?" });
-  await bezit.getByLabel("Geld op een spaarrekening").check();
+  await bezit.getByLabel("Geld op spaarrekeningen").check();
   await bezit.getByLabel("Een auto, motor of scooter").check();
-  await page.getByLabel("Hoeveel geld staat er op uw spaarrekening?").fill("2000");
+  await page.getByLabel("Hoeveel geld staat er op al uw spaarrekeningen samen?").fill("2000");
   await page.getByLabel("Hoeveel is uw auto, motor of scooter nu waard?").fill("3000");
   await page.getByRole("button", { name: "Auto, motor of scooter toevoegen" }).click();
   await page.getByLabel("Hoeveel is auto, motor of scooter 2 nu waard?").fill("1500");
@@ -296,8 +296,8 @@ test("na de jaarwissel zonder nieuwe bedragen: de oude regels, met een melding, 
   await page.getByLabel("Hoeveel loon krijgt u netto per maand?").fill("1300");
   await kies(page, "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?", "Nee");
   await page.getByRole("button", { name: "Volgende stap" }).click();
-  await page.getByRole("group", { name: "Wat heeft u?" }).getByLabel("Geld op een betaalrekening").check();
-  await page.getByLabel("Hoeveel geld staat er op uw betaalrekening?").fill("500");
+  await page.getByRole("group", { name: "Wat heeft u?" }).getByLabel("Geld op betaalrekeningen").check();
+  await page.getByLabel("Hoeveel geld staat er op al uw betaalrekeningen samen?").fill("500");
   await page.getByRole("button", { name: "Bekijk het overzicht" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Overzicht" })).toBeVisible();
   await expect(page.locator(".melding.waarschuwing")).toContainText("Let op: Leidengeldwijzer gebruikt de regels van");

@@ -73,8 +73,8 @@ export const woonOpties = (paar: boolean): [Woonsoort, string][] => [
 ];
 
 export const BEZIT: [Bezit, string][] = [
-  ["betaal", "Geld op een betaalrekening"],
-  ["spaar", "Geld op een spaarrekening"],
+  ["betaal", "Geld op betaalrekeningen"],
+  ["spaar", "Geld op spaarrekeningen"],
   ["voertuig", "Een auto, motor of scooter"],
   ["beleggingen", "Contant geld, aandelen of andere beleggingen"],
   ["spullen", "Spullen die veel geld waard zijn, zoals sieraden of een boot"],
@@ -118,8 +118,8 @@ export const VRAAG = {
   partnerStudieMedisch: "Kan uw partner door ziekte of een handicap niet werken naast de studie?",
   langLaag: "Heeft u al 5 jaar of langer een inkomen op bijstandsniveau?",
   bezit: (paar: boolean) => (paar ? "Wat hebben u en uw partner samen?" : "Wat heeft u?"),
-  betaal: (paar: boolean) => (paar ? "Hoeveel geld staat er op de betaalrekening van u en uw partner samen?" : "Hoeveel geld staat er op uw betaalrekening?"),
-  spaar: (paar: boolean) => (paar ? "Hoeveel geld staat er op de spaarrekening van u en uw partner samen?" : "Hoeveel geld staat er op uw spaarrekening?"),
+  betaal: (paar: boolean) => (paar ? "Hoeveel geld staat er op alle betaalrekeningen van u en uw partner samen?" : "Hoeveel geld staat er op al uw betaalrekeningen samen?"),
+  spaar: (paar: boolean) => (paar ? "Hoeveel geld staat er op alle spaarrekeningen van u en uw partner samen?" : "Hoeveel geld staat er op al uw spaarrekeningen samen?"),
   voertuig: (i: number, aantal: number) => (aantal > 1 ? `Hoeveel is auto, motor of scooter ${i + 1} nu waard?` : "Hoeveel is uw auto, motor of scooter nu waard?"),
   beleggingen: (paar: boolean) => (paar ? "Hoeveel contant geld en beleggingen hebben u en uw partner samen?" : "Hoeveel contant geld en beleggingen heeft u?"),
   spullen: "Hoeveel zijn deze spullen samen waard?",

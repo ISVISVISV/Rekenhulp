@@ -695,7 +695,7 @@ function StapGeld({ f, zet, fouten }: StapProps) {
         <Veld
           id="betaalrekening"
           label={VRAAG.betaal(paar)}
-          hint="Staat u rood? Vul dan 0 in. Tel het bedrag op bij uw schulden."
+          hint="Staat een rekening rood? Tel die rekening als € 0. Zet het minbedrag bij uw schulden."
           voorbeeld="bijv. 250"
           voorvoegsel="€"
           waarde={f.betaalrekening}
