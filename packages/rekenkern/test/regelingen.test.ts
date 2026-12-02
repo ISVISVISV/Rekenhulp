@@ -394,6 +394,23 @@ describe("kinderopvangtoeslag", () => {
     expect(u.bedrag).toMatch(/^ongeveer €\s\d+ per maand$/);
     expect(u.wat).toContain("U betaalt zelf ook een deel.");
   });
+  it("de uitleg noemt de kosten en de eigen bijdrage; die tellen met de toeslag op tot de kosten", () => {
+    const u = uitslag(checkRegelingen(invoer({ kinderen: [{ leeftijd: 3, opvang }], kinderbijslag: true })), "kot")!;
+    const m = u.waarom.match(/De opvang kost ongeveer €\s([\d.]+) per maand\. U betaalt zelf ongeveer €\s([\d.]+) per maand\./)!;
+    const getal = (t: string) => Number(t.replace(/\./g, ""));
+    expect(getal(m[1])).toBe(800);
+    expect(getal(u.bedrag!.match(/€\s([\d.]+)/)![1]) + getal(m[2])).toBe(800);
+  });
+  it("duurder dan de hoogste prijs, of meer dan 230 uur: dat deel betaalt u zelf", () => {
+    const u = uitslag(checkRegelingen(invoer({ kinderen: [{ leeftijd: 3, opvang: { soort: "dagopvang", urenPerMaand: 250, uurprijs: 15 } }], kinderbijslag: true })), "kot")!;
+    expect(u.waarom).toContain("De prijs per uur is hoger dan de hoogste prijs voor de toeslag. Het verschil betaalt u zelf.");
+    expect(u.waarom).toContain("Een kind gaat meer dan 230 uur per maand naar de opvang. Voor de uren daarboven krijgt u geen toeslag. Die uren betaalt u zelf.");
+  });
+  it("prijs per uur onbekend: kosten met de hoogste prijs, met een voorbehoud", () => {
+    const u = uitslag(checkRegelingen(invoer({ kinderen: [{ leeftijd: 3, opvang: { ...opvang, uurprijsGeschat: true } }], kinderbijslag: true })), "kot")!;
+    expect(u.waarom).toContain("Met de hoogste prijs voor de toeslag kost de opvang ongeveer");
+    expect(u.waarom).toContain("Is uw opvang duurder? Dan betaalt u het verschil zelf.");
+  });
   it("zonder werk of studie: waarschijnlijk niet, en de uitzondering (inburgering of traject naar werk) staat erbij", () => {
     const u = uitslag(checkRegelingen(invoer({ aanvrager: { leeftijd: 40, inkomen: { uwv: 1200 } }, kinderen: [{ leeftijd: 3, opvang }] })), "kot")!;
     expect(u.kans).toBe("nee");

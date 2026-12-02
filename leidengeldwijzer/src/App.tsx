@@ -599,6 +599,8 @@ function InkomenBlok({ v, partner, aow, onChange, fouten }: { v: InkomenVelden; 
 
 function StapInkomen({ f, zet, fouten }: StapProps) {
   const paar = f.partner === "ja";
+  // Vanaf 2027 geldt de eis dat de partner ook werkt of studeert alleen voor een toeslagpartner (art. 1.6 lid 3 Wko).
+  const metToeslagpartner = paar && !(vraagToeslagpartner(f) && f.toeslagpartner === "nee");
   return (
     <section>
       <Keuze
@@ -612,8 +614,8 @@ function StapInkomen({ f, zet, fouten }: StapProps) {
       {vraagWerkNaastBijstand(f) && (
         <Keuze
           naam="werktNaastBijstand"
-          legend={VRAAG.werktNaastBijstand(paar)}
-          hint="Dit is nodig voor de kinderopvangtoeslag."
+          legend={VRAAG.werktNaastBijstand(metToeslagpartner)}
+          hint={`Dit is nodig voor de kinderopvangtoeslag. Het gaat om werk of een erkende opleiding.${metToeslagpartner ? " De een mag werken en de ander mag studeren." : ""}`}
           waarde={f.werktNaastBijstand}
           onChange={(v) => zet("werktNaastBijstand", v)}
           fout={fouten.werktNaastBijstand}
