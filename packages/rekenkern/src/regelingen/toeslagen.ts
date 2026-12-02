@@ -1,7 +1,7 @@
 /** Landelijke toeslagen van Dienst Toeslagen, met de rekenkern van Leidenwerkt. De kinderbijslag staat bij de SVB. */
 import { CITATEN } from "../citaten.ts";
 import { D, NUL, max, type Bedrag } from "../geld.ts";
-import { huurtoeslag as huurtoeslagBerekenen, kindgebondenBudget, kinderopvangtoeslag, maandbedragToeslag, zorgtoeslag as zorgtoeslagBerekenen } from "../modules/toeslagen.ts";
+import { huurtoeslag as huurtoeslagBerekenen, kindgebondenBudget, kinderopvangtoeslag, MAX_UURPRIJS, maandbedragToeslag, zorgtoeslag as zorgtoeslagBerekenen } from "../modules/toeslagen.ts";
 import type { Kind } from "../types.ts";
 import type { CheckPersoon } from "./types.ts";
 import { URL, bron, heeft, heel, probeer, telbaarVermogen, toetsingsinkomen, toetsingsinkomenPerPersoon, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
@@ -204,10 +204,20 @@ export function kot(c: Context, z: ToeslagContext): MogelijkeUitslag {
   const bedrag = maandbedragToeslag(r.toeslagPerMaand);
   if (bedrag.lte(0)) return { ...basis, kans: "nee", waarom: "Met dit inkomen krijgt u waarschijnlijk geen kinderopvangtoeslag." };
   const geschat = opvang.some((k) => k.opvang!.uurprijsGeschat);
+  // Kosten en eigen bijdrage, zodat duidelijk is dat de toeslag niet alles vergoedt (art. 1.7 Wko). De eigen bijdrage is
+  // kosten min het getoonde (afgeronde) toeslagbedrag, zodat de bedragen bij elkaar optellen.
+  const kosten = D(r.kostenPerMaand.toFixed(0));
+  const eigen = max(NUL, kosten.minus(bedrag));
+  const maxUren = l.aantal("kot.max_uren_per_maand");
+  const teDuur = opvang.some((k) => !k.opvang!.uurprijsGeschat && D(k.opvang!.uurprijs).gt(l.bedrag(MAX_UURPRIJS[k.opvang!.soort])));
+  const teVeel = opvang.some((k) => D(k.opvang!.urenPerMaand).gt(maxUren));
+  const kostenZin = geschat
+    ? ` Met de hoogste prijs voor de toeslag kost de opvang ongeveer ${heel(kosten)} per maand. U betaalt dan zelf ongeveer ${heel(eigen)} per maand. Is uw opvang duurder? Dan betaalt u het verschil zelf.`
+    : ` De opvang kost ongeveer ${heel(kosten)} per maand. U betaalt zelf ongeveer ${heel(eigen)} per maand.`;
   return {
     ...basis,
     kans: "ja",
     bedrag: `ongeveer ${heel(bedrag)} per maand`,
-    waarom: `${metPartner ? "U en uw partner werken of studeren." : "U werkt of studeert."} Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen.${geschat ? " U weet de prijs per uur niet. Leidengeldwijzer rekent daarom met de hoogste prijs voor de toeslag." : ""}${eigenKind}`,
+    waarom: `${metPartner ? "U en uw partner werken of studeren." : "U werkt of studeert."} Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen.${geschat ? " U weet de prijs per uur niet." : ""}${kostenZin}${teDuur ? " De prijs per uur is hoger dan de hoogste prijs voor de toeslag. Het verschil betaalt u zelf." : ""}${teVeel ? ` Een kind gaat meer dan ${maxUren} uur per maand naar de opvang. Voor de uren daarboven krijgt u geen toeslag. Die uren betaalt u zelf.` : ""}${eigenKind}`,
   };
 }

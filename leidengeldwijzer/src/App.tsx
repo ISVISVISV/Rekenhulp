@@ -599,6 +599,8 @@ function InkomenBlok({ v, partner, aow, onChange, fouten }: { v: InkomenVelden; 
 
 function StapInkomen({ f, zet, fouten }: StapProps) {
   const paar = f.partner === "ja";
+  // Vanaf 2027 geldt de eis dat de partner ook werkt of studeert alleen voor een toeslagpartner (art. 1.6 lid 3 Wko).
+  const metToeslagpartner = paar && !(vraagToeslagpartner(f) && f.toeslagpartner === "nee");
   return (
     <section>
       <Keuze
@@ -612,8 +614,8 @@ function StapInkomen({ f, zet, fouten }: StapProps) {
       {vraagWerkNaastBijstand(f) && (
         <Keuze
           naam="werktNaastBijstand"
-          legend={VRAAG.werktNaastBijstand(paar)}
-          hint="Dit is nodig voor de kinderopvangtoeslag."
+          legend={VRAAG.werktNaastBijstand(metToeslagpartner)}
+          hint={`Dit is nodig voor de kinderopvangtoeslag. Het gaat om werk of een erkende opleiding.${metToeslagpartner ? " De een mag werken en de ander mag studeren." : ""}`}
           waarde={f.werktNaastBijstand}
           onChange={(v) => zet("werktNaastBijstand", v)}
           fout={fouten.werktNaastBijstand}
@@ -693,7 +695,7 @@ function StapGeld({ f, zet, fouten }: StapProps) {
         <Veld
           id="betaalrekening"
           label={VRAAG.betaal(paar)}
-          hint="Staat u rood? Vul dan 0 in. Tel het bedrag op bij uw schulden."
+          hint="Staat een rekening rood? Tel die rekening als € 0. Zet het minbedrag bij uw schulden."
           voorbeeld="bijv. 250"
           voorvoegsel="€"
           waarde={f.betaalrekening}

@@ -93,7 +93,7 @@ interface KotUitkomst {
   perKind: { leeftijd: number; uren: number; percentage: Bedrag; toeslag: Bedrag; kosten: Bedrag }[];
 }
 
-const MAX_UURPRIJS: Record<Opvangsoort, string> = {
+export const MAX_UURPRIJS: Record<Opvangsoort, string> = {
   dagopvang: "kot.max_uurprijs.dagopvang",
   bso: "kot.max_uurprijs.bso",
   gastouder: "kot.max_uurprijs.gastouder",
@@ -108,7 +108,10 @@ export function kinderopvangtoeslag(l: Lezer, toetsingsinkomen: Bedrag, kinderen
   const ti = heleEuros(max(NUL, toetsingsinkomen));
   const rij = [...tabel].reverse().find((r) => ti.gte(r.vanaf)) ?? tabel[0];
   const maxUren = l.aantal("kot.max_uren_per_maand");
-  const gesorteerd = [...metOpvang].sort((a, b) => b.opvang!.urenPerMaand - a.opvang!.urenPerMaand);
+  // Eerste kind: het kind met de meeste uren opvang; bij gelijke uren het kind met de hoogste kosten (art. 3 lid 2 en 3
+  // Besluit kinderopvangtoeslag). Het gaat om de werkelijke uren en kosten, niet om wat voor de toeslag meetelt.
+  const kostenVan = (k: Kind) => D(k.opvang!.urenPerMaand).times(k.opvang!.uurprijs);
+  const gesorteerd = [...metOpvang].sort((a, b) => b.opvang!.urenPerMaand - a.opvang!.urenPerMaand || kostenVan(b).cmp(kostenVan(a)));
   let toeslag = NUL;
   let kosten = NUL;
   const perKind = gesorteerd.map((k, i) => {

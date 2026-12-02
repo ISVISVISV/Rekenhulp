@@ -93,3 +93,22 @@ describe("Berekening kinderopvangtoeslag 2026 (Dienst Toeslagen, TG 080-1Z61FD)"
     expect(r.perKind[0].percentage.toFixed(2)).toBe("0.96");
   });
 });
+
+describe("kinderopvangtoeslag: eerste kind (art. 3 Besluit kinderopvangtoeslag)", () => {
+  it("bij gelijke uren is het kind met de hoogste kosten het eerste kind", () => {
+    const goedkoop = { leeftijd: 2, opvang: { soort: "dagopvang" as const, urenPerMaand: 100, uurprijs: 8 } };
+    const duur = { leeftijd: 3, opvang: { soort: "dagopvang" as const, urenPerMaand: 100, uurprijs: 10 } };
+    for (const kinderen of [[goedkoop, duur], [duur, goedkoop]]) {
+      const r = kinderopvangtoeslag(l(), D(120000), kinderen);
+      expect(r.perKind[0].kosten.toFixed(0)).toBe("1000");
+      expect(r.perKind[0].percentage.gt(r.perKind[1].percentage)).toBe(false);
+    }
+  });
+  it("het kind met de meeste uren is het eerste kind, ook als het goedkoper is", () => {
+    const r = kinderopvangtoeslag(l(), D(120000), [
+      { leeftijd: 3, opvang: { soort: "dagopvang", urenPerMaand: 80, uurprijs: 10 } },
+      { leeftijd: 2, opvang: { soort: "dagopvang", urenPerMaand: 100, uurprijs: 8 } },
+    ]);
+    expect(r.perKind[0].uren).toBe(100);
+  });
+});

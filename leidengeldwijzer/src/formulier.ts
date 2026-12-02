@@ -407,7 +407,7 @@ export function ingevuld(f: Formulier): { kop: string; regels: [string, string][
     inkomen.push([naam, `${delen.join(", ")} per maand`]);
     if (vraagUitkering(v, partner) && v.uitkering) inkomen.push([partner ? "Uitkering partner" : "Uitkering", UITKERINGEN.find(([w]) => w === v.uitkering)![1]]);
   };
-  if (vraagWerkNaastBijstand(f) && f.werktNaastBijstand) inkomen.push(["Werk naast de bijstand", f.werktNaastBijstand]);
+  if (vraagWerkNaastBijstand(f) && f.werktNaastBijstand) inkomen.push(["Werk of studie tijdens de bijstand", f.werktNaastBijstand]);
   if (vraagInkomen(f)) {
     persoon(f.inkomen, false);
     if (paar) persoon(f.partnerInkomen, true);
