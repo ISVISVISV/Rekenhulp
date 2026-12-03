@@ -23,3 +23,14 @@ it("een komma of punt met precies 3 cijfers erachter scheidt duizendtallen", () 
   expect(getal("1,5")).toBe(1.5);
 });
 
+
+it("Wat u heeft ingevuld: uren opvang per week ook per maand (× 52 / 12)", async () => {
+  const { ingevuld, leegFormulier } = await import("../../../leidenwerkt/src/formulier.ts");
+  const f = {
+    ...leegFormulier,
+    leefvorm: "alleenstaande_ouder",
+    kinderen: [{ ...leegFormulier.kinderen[0], geboren: "01-03-2022", opvang: true, soort: "dagopvang", uren: "16", uurprijs: "10,25" }],
+  } as unknown as typeof leegFormulier;
+  const regels = ingevuld(f).flatMap((b) => b.regels.map((r) => r[1]));
+  expect(regels.some((r) => r.includes("16 uur per week (ongeveer 69 uur per maand)"))).toBe(true);
+});

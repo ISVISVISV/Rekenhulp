@@ -4,6 +4,12 @@ Wat er per versie is veranderd. De opzet volgt [Keep a Changelog](https://keepac
 
 Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op de afdruk.
 
+## Nog niet uitgebracht
+
+### Leidenwerkt
+
+- Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.
+
 ## 0.9.0 – 1 december 2026
 
 Leidenwerkt 0.9.0 en Leidengeldwijzer 0.5.0.
