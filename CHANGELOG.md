@@ -9,6 +9,7 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 ### Leidenwerkt
 
 - Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting.
+- Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.
 
 ## 0.9.0 – 1 december 2026
 

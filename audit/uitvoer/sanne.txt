@@ -377,7 +377,7 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
-Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week × € 10,25.
+Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
 Ander inkomennee
 WONING
@@ -751,7 +751,7 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
-Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week × € 10,25.
+Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
 Ander inkomennee
 WONING
@@ -1119,7 +1119,7 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
-Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week × € 10,25.
+Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
 Ander inkomennee
 WONING
