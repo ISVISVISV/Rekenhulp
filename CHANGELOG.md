@@ -4,6 +4,12 @@ Wat er per versie is veranderd. De opzet volgt [Keep a Changelog](https://keepac
 
 Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op de afdruk.
 
+## Nog niet uitgebracht
+
+### Leidenwerkt
+
+- Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting.
+
 ## 0.9.0 – 1 december 2026
 
 Leidenwerkt 0.9.0 en Leidengeldwijzer 0.5.0.
