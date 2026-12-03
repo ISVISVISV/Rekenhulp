@@ -521,7 +521,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   }
   f.kinderen.forEach((k, i) => {
     const soort = k.soort ? OPVANG[k.soort] : "soort onbekend";
-    const opvang = k.opvang ? `. ${soort.charAt(0).toUpperCase()}${soort.slice(1)}, ${k.uren} uur per week${k.uurprijs ? ` × ${euroTekst(k.uurprijs)}` : ", prijs onbekend"}.` : "";
+    const opvang = k.opvang ? `. ${soort.charAt(0).toUpperCase()}${soort.slice(1)}, ${k.uren} uur per week (ongeveer ${Math.round(urenPerMaand(getal(k.uren) ?? 0))} uur per maand)${k.uurprijs ? ` × ${euroTekst(k.uurprijs)}` : ", prijs onbekend"}.` : "";
     huishouden.push([`Kind ${i + 1}`, `geboren ${datumTekst(k.geboren)}${opvang}`]);
   });
   if (f.kinderen.length > 0 && f.kinderalimentatieJa && getal(f.kinderalimentatie)) huishouden.push(["Kinderalimentatie", `${euroTekst(f.kinderalimentatie)} per maand`]);
