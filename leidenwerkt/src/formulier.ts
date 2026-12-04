@@ -251,10 +251,6 @@ export function controleer(f: Formulier, stap: number): Fouten {
   };
   if (stap === 1) {
     const kies = "Kies Ja of Nee.";
-    if (!f.beantwoord.partner) fouten.partner = kies;
-    if (!f.beantwoord.heeftKinderen) fouten.heeftKinderen = kies;
-    if (vraagToeslagpartner(f) && !f.beantwoord.toeslagpartner) fouten.toeslagpartner = kies;
-    if (f.kinderen.length > 0 && !f.beantwoord.krijgtKinderalimentatie) fouten.krijgtKinderalimentatie = kies;
     const geboren = (veld: string, g: Geboortedatum, min: number, maxi: number, melding: string) => {
       const fout = datumFout(g, vandaag(), veld.startsWith("kind"));
       if (fout) fouten[veld] = fout;
@@ -263,8 +259,12 @@ export function controleer(f: Formulier, stap: number): Fouten {
         if (leeftijd < min || leeftijd > maxi) fouten[veld] = melding;
       }
     };
+    // In de volgorde van de pagina, zodat de foutsamenvatting die volgorde ook heeft.
     geboren("geboren", f.geboren, 21, 66, "Deze rekenhulp werkt voor mensen van 21 tot 67 jaar.");
+    if (!f.beantwoord.partner) fouten.partner = kies;
     if (f.leefvorm === "paar") geboren("partnerGeboren", f.partnerGeboren, 21, 66, "Uw partner moet 21 tot 67 jaar zijn.");
+    if (vraagToeslagpartner(f) && !f.beantwoord.toeslagpartner) fouten.toeslagpartner = kies;
+    if (!f.beantwoord.heeftKinderen) fouten.heeftKinderen = kies;
     if (f.leefvorm === "alleenstaande_ouder" && f.kinderen.length === 0) fouten.kinderen = "Voeg minstens één kind toe.";
     f.kinderen.forEach((k, i) => {
       geboren(`kind${i}`, k.geboren, 0, 26, "Dit kind is 27 jaar of ouder. Haal het hier weg en vul het bij de volgende stap in, bij de andere bewoners.");
@@ -277,38 +277,39 @@ export function controleer(f: Formulier, stap: number): Fouten {
         moet(`kind${i}prijs`, k.uurprijs, 1, 30, "Vul een prijs per uur in, bijvoorbeeld 11,50. Weet u het niet? Laat het vak dan leeg.", false);
       }
     });
+    if (f.kinderen.length > 0 && !f.beantwoord.krijgtKinderalimentatie) fouten.krijgtKinderalimentatie = kies;
     if (f.kinderen.length > 0 && f.kinderalimentatieJa) moet("kinderalimentatie", f.kinderalimentatie, 1, 10000, "Vul een bedrag per maand in, bijvoorbeeld 250.");
   }
-  if (stap === 2 && metAnderen(f)) {
-    moet("kostendelers", f.kostendelers, 0, 10, "Vul een aantal van 0 tot 10 in.");
-    if (vraagJongeHuisgenoten(f)) moet("jongeHuisgenoten", f.jongeHuisgenoten, 0, 10, "Vul een aantal van 0 tot 10 in.");
-  }
-  if (stap === 2 && vraagInkomenAnderen(f)) {
-    if (!f.huisgenotenOnbekend) moet("huisgenotenInkomen", f.huisgenotenInkomen, 0, 500000, "Vul een bedrag per jaar in, bijvoorbeeld 25.000. Geen inkomen? Vul 0 in.");
-  }
   if (stap === 2) {
+    // In de volgorde van de pagina (StapWoning.tsx), zodat de foutsamenvatting die volgorde ook heeft.
+    if (!f.woont) fouten.woont = "Kies waar u woont.";
+    if (f.woont === "huur" || f.woont === "kostgeld") {
+      moet(
+        "kaleHuur",
+        f.kaleHuur,
+        1,
+        3000,
+        f.woont === "kostgeld"
+          ? "Vul in wat u per maand voor uw woonruimte betaalt, bijvoorbeeld 150."
+          : f.zelfstandig
+            ? "Vul de kale huur per maand in. Die staat in uw huurcontract of op het overzicht van de verhuurder."
+            : "Vul de huur per maand in, bijvoorbeeld 450.",
+      );
+    }
+    if (vraagBewoners(f) && !bijIemandAnders(f) && !f.beantwoord.andereBewoners) fouten.andereBewoners = "Kies Ja of Nee.";
+    if (metAnderen(f)) {
+      moet("kostendelers", f.kostendelers, 0, 10, "Vul een aantal van 0 tot 10 in.");
+      if (vraagJongeHuisgenoten(f)) moet("jongeHuisgenoten", f.jongeHuisgenoten, 0, 10, "Vul een aantal van 0 tot 10 in.");
+    }
+    if (vraagWoonlasten(f) && !f.beantwoord.woonlasten) fouten.woonlasten = "Kies Ja of Nee.";
+    if (vraagInkomenAnderen(f) && !f.huisgenotenOnbekend) {
+      moet("huisgenotenInkomen", f.huisgenotenInkomen, 0, 500000, "Vul een bedrag per jaar in, bijvoorbeeld 25.000. Geen inkomen? Vul 0 in.");
+    }
     f.kinderen.forEach((k, i) => {
       if (vraagInkomenKind(f, k) && !k.inkomenOnbekend) moet(`kind${i}inkomen`, k.inkomen, 0, 500000, "Vul een bedrag per jaar in, bijvoorbeeld 4.000. Geen inkomen? Vul 0 in.");
     });
   }
-  if (stap === 2 && !f.woont) fouten.woont = "Kies waar u woont.";
-  if (stap === 2 && vraagWoonlasten(f) && !f.beantwoord.woonlasten) fouten.woonlasten = "Kies Ja of Nee.";
-  if (stap === 2 && vraagBewoners(f) && !bijIemandAnders(f) && !f.beantwoord.andereBewoners) fouten.andereBewoners = "Kies Ja of Nee.";
-  if (stap === 2 && (f.woont === "huur" || f.woont === "kostgeld")) {
-    moet(
-      "kaleHuur",
-      f.kaleHuur,
-      1,
-      3000,
-      f.woont === "kostgeld"
-        ? "Vul in wat u per maand voor uw woonruimte betaalt, bijvoorbeeld 150."
-        : f.zelfstandig
-          ? "Vul de kale huur per maand in. Die staat in uw huurcontract of op het overzicht van de verhuurder."
-          : "Vul de huur per maand in, bijvoorbeeld 450.",
-    );
-  }
   if (stap === 3) {
-    if (!f.beantwoord.werktNu) fouten.werktNu = "Kies Ja of Nee.";
     const loonGrens = (per: LoonPerKeuze): [number, number, string] =>
       per === "uur"
         ? [1, 100, "Vul een bruto loon per uur in van € 1 tot € 100, bijvoorbeeld 15,00. Weet u uw loon per maand? Kies dat dan hierboven."]
@@ -323,30 +324,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
           : per === "nettovierweken"
             ? [50, 15000, "Vul uw netto loon per 4 weken in, bijvoorbeeld 1.400."]
           : [50, 15000, "Vul uw bruto loon per maand in, bijvoorbeeld 1.800."];
-    if (f.werktNu && !f.nuPer) fouten.nuper = "Kies welk bedrag u weet.";
-    if ((!f.werktNu || f.verandering === "ander" || f.verandering === "erbij") && !f.per) fouten.straksper = "Kies welk bedrag u weet.";
-    if (f.werktNu) {
-      if (f.nuPer) moet("nuLoon", f.nuLoon, ...loonGrens(f.nuPer));
-      moet("nuUren", f.nuUren, 1, 60, "Vul het aantal uren per week in, van 1 tot en met 60.");
-      heleUren("nuUren", f.nuUren);
-      if (!f.verandering) fouten.verandering = "Kies wat er verandert.";
-      if (!f.werktAl) fouten.werktAl = "Kies hoe lang u al werkt.";
-      if (heeftOpvang(f) && !f.opvangNu) fouten.opvangNu = "Kies of uw kind nu al naar de opvang gaat.";
-    }
-    if (f.werktNu && f.verandering === "meer") {
-      const nu = getal(f.nuUren) ?? 0;
-      moet("meerUren", f.meerUren, nu + 1, 60, `Vul in hoeveel uur u straks in totaal werkt: meer dan ${nu} en hoogstens 60.`);
-      heleUren("meerUren", f.meerUren);
-    } else if (!f.werktNu || f.verandering) {
-      if (f.per) moet("loon", f.loon, ...loonGrens(f.per));
-      moet("uren", f.uren, 1, 60, "Vul het aantal uren per week in, van 1 tot en met 60.");
-      heleUren("uren", f.uren);
-    }
-    if (f.werktNu && f.nuPer === "uur" && !f.nuAllIn) fouten.nuallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
-    if ((!f.werktNu || f.verandering === "ander" || f.verandering === "erbij") && f.per === "uur" && !f.allIn) {
-      fouten.straksallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
-    }
-    for (const v of ["reiskosten", "vergoeding", "overigeKosten"] as const) moet(v, f[v], 0, 2000, "Vul een bedrag per maand in, of laat het vak leeg.", false);
+    // In de volgorde van de pagina (besluit 47): partner, ander inkomen, dan het eigen werk.
     // Werk van de partner: hetzelfde loon als het eigen loon. Uren alleen bij een uurloon.
     const kies = "Kies Ja of Nee.";
     if (f.leefvorm === "paar" && !f.beantwoord.partnerWerkt) fouten.partnerWerkt = kies;
@@ -373,6 +351,31 @@ export function controleer(f: Formulier, stap: number): Fouten {
       if (vakken.every(([, t]) => (getal(t) ?? 0) === 0) && !vakken.some(([v]) => fouten[v]))
         fouten.anderInkomen = "Vul bij minstens één soort inkomen een bedrag in. Of kies Nee bij de vraag hierboven.";
     }
+    // Uw werk, van boven naar beneden zoals in StapWerk.tsx: werkt u nu, uw werk nu (uren, loon, vakantiegeld,
+    // hoe lang al, opvang nu), wat verandert er, en het werk straks (uren, loon, vakantiegeld).
+    if (!f.beantwoord.werktNu) fouten.werktNu = "Kies Ja of Nee.";
+    if (f.werktNu) {
+      moet("nuUren", f.nuUren, 1, 60, "Vul het aantal uren per week in, van 1 tot en met 60.");
+      heleUren("nuUren", f.nuUren);
+      if (!f.nuPer) fouten.nuper = "Kies welk bedrag u weet.";
+      else moet("nuLoon", f.nuLoon, ...loonGrens(f.nuPer));
+      if (f.nuPer === "uur" && !f.nuAllIn) fouten.nuallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
+      if (!f.werktAl) fouten.werktAl = "Kies hoe lang u al werkt.";
+      if (heeftOpvang(f) && !f.opvangNu) fouten.opvangNu = "Kies of uw kind nu al naar de opvang gaat.";
+      if (!f.verandering) fouten.verandering = "Kies wat er verandert.";
+    }
+    if (f.werktNu && f.verandering === "meer") {
+      const nu = getal(f.nuUren) ?? 0;
+      moet("meerUren", f.meerUren, nu + 1, 60, `Vul in hoeveel uur u straks in totaal werkt: meer dan ${nu} en hoogstens 60.`);
+      heleUren("meerUren", f.meerUren);
+    } else if (!f.werktNu || f.verandering) {
+      moet("uren", f.uren, 1, 60, "Vul het aantal uren per week in, van 1 tot en met 60.");
+      heleUren("uren", f.uren);
+      if (!f.per) fouten.straksper = "Kies welk bedrag u weet.";
+      else moet("loon", f.loon, ...loonGrens(f.per));
+      if (f.per === "uur" && !f.allIn) fouten.straksallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
+    }
+    for (const v of ["reiskosten", "vergoeding", "overigeKosten"] as const) moet(v, f[v], 0, 2000, "Vul een bedrag per maand in, of laat het vak leeg.", false);
   }
   return fouten;
 }
