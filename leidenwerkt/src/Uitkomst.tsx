@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Lezer, woonkorting, bereken, verschilEersteJaar, citaatVoorParameter, euro, vrijlatingUitleg, regimeOp, standaardRegels, D, type Fase, type Opvangsoort, type Post, type Resultaat } from "@rekenhulp/rekenkern";
 import { Bron, NieuwTabblad } from "@rekenhulp/ui";
 import { LOON_PER, OPVANG, euroTekst, getal, ingevuld, ingevuldLoon, maxUurprijs, naarInvoer, schuifStart, rekendatum, vasteFase, vandaag, vraagInkomenAnderen, vrijlatingMaanden, vraagInkomenKind, type Formulier } from "./formulier.ts";
+import { namenBijVrijlatingR, zonderPeriodesVoorVast } from "./periodekeuze.ts";
 
 const ONDERDELEN: [string, string][] = [
   ["pw.", "de bijstand"],
@@ -58,21 +59,23 @@ export function Uitkomst({
   // Werkt iemand al korter dan 6 maanden, dan is een deel van de eerste periode al voorbij. Hoeveel, weet de
   // rekenhulp niet; daarom geen "maand 1 t/m 6" en geen bedrag voor de eerste 12 maanden.
   const alBezig = f.werktNu && f.werktAl === "kort";
-  const periodes = useMemo(() => {
-    const samen = samenvoegen(uitleg.periodes, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
-    return alBezig
-      ? samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p))
-      : samen;
-  }, [uitleg, f, uren, datum, alBezig]);
   // Wie al 6 maanden of langer werkt, zit in de periode na de eerste vrijlating: de uitleg volgt de berekening.
   const vast = vasteFase(f);
+  const periodes = useMemo(() => {
+    const lijst = zonderPeriodesVoorVast(uitleg.periodes, vast);
+    const samen = samenvoegen(lijst, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
+    // Met het overgangsrecht van 2027 hebben de periodes al eigen namen ("Rest van uw 6 maanden", "Daarna").
+    if (alBezig && !f.overgang) return samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p));
+    return namenBijVrijlatingR(samen, vast, datum);
+  }, [uitleg, f, uren, datum, alBezig, vast]);
   // Op papier staan alle meldingen uitgeklapt.
   useEffect(() => {
     const open = () => document.querySelectorAll("details.signaal").forEach((d) => ((d as HTMLDetailsElement).open = true));
     window.addEventListener("beforeprint", open);
     return () => window.removeEventListener("beforeprint", open);
   }, []);
-  const wens = vast ?? gekozenFase;
+  // Bij een vaste fase begint de keuze daar. Zijn er daarna nog periodes, dan kan de gebruiker die kiezen.
+  const wens = periodes.some((p) => p.fase === gekozenFase) ? gekozenFase : (vast ?? gekozenFase);
   const fase = periodes.some((p) => p.fase === wens) ? wens : vast ? periodes[periodes.length - 1].fase : periodes[0].fase;
   const onbekend = useMemo(() => (teruggevallen ? onbekendeOnderdelen(vandaag()) : []), [teruggevallen]);
   const r = useMemo(() => bereken(naarInvoer(f, { uren, fase, datum })), [f, uren, fase, datum]);
@@ -96,7 +99,7 @@ export function Uitkomst({
   const bijstandStart = rStart.werk.posten.find((p) => p.id === "bijstand");
   const voordeelStart = D(rStart.werk.besteedbaarPerMaand).minus(zonder.werk.besteedbaarPerMaand);
   const meerPeriodes =
-    !vasteFase(f) && periodes.length > 1 && !!bijstandStart && bijstandStart.perMaand !== null && bijstandStart.perMaand !== "0.00";
+    periodes.length > 1 && !!bijstandStart && bijstandStart.perMaand !== null && bijstandStart.perMaand !== "0.00";
   const perioden = useMemo(
     () =>
       meerPeriodes
@@ -133,7 +136,7 @@ export function Uitkomst({
       <Antwoord
         r={r}
         urenTekst={urenTekst(uren)}
-        eersteJaar={alBezig ? undefined : eersteJaar.bedrag}
+        eersteJaar={alBezig || !!f.overgang || (vast && periodes.length > 1) ? undefined : eersteJaar.bedrag}
         perioden={perioden}
         periode={perioden ? gekozen.naam : undefined}
         stoptVanaf={meerPeriodes && rVolgende && bijstandVan(rVolgende) === "0.00" ? stopmoment(volgendeNaam) : undefined}
@@ -238,7 +241,7 @@ export function Uitkomst({
               {vast
                 ? `U werkt al ${vrijlatingMaanden()} maanden of langer naast de bijstand.`
                 : meerPeriodes
-                  ? gekozen.naam.includes("nadat u")
+                  ? gekozen.naam.includes("nadat u") || !/^(Maand|Vanaf maand) /.test(gekozen.naam)
                     ? `${tm(gekozen.naam)}.`
                     : `${tm(gekozen.naam)} ${f.werktNu ? "nadat u naast de bijstand bent gaan werken" : "na de start van uw werk"}.`
                   : `${tm(gekozen.naam)}.`}
