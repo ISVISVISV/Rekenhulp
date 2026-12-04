@@ -25,6 +25,11 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-test-results
+          path: test-results/
       # Audit met vaste personen en een vaste rekendatum (audit/README.md). Het rapport staat bij de run.
       # De uitvoer in de repository moet bij de code passen: zo is elke verandering in een uitkomst zichtbaar in de pull request.
       - name: Audit
