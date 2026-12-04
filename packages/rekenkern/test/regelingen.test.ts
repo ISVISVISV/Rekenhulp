@@ -736,18 +736,29 @@ describe("heffingskorting bij bijstand naast werk: Q = max(0, AHK − P) (Rekenr
     } as unknown as Invoer);
   const post = (r: ReturnType<typeof bereken>, s: "huidig" | "werk", id: string) => Number(r[s].posten.find((p) => p.id === id)?.perMaand ?? 0);
 
-  it("zonder loon ernaast: de volle AHK, zoals zonder werk", async () => {
+  it("zonder loon ernaast (P = 0): de volle AHK, zoals zonder werk", async () => {
     const { brutoUitNetto } = await import("../src/modules/belasting.js");
-    expect(brutoUitNetto(l, D(15000), { belastbaarJaar: D(0), benut: D(0) }).toString()).toBe(brutoUitNetto(l, D(15000)).toString());
+    expect(brutoUitNetto(l, D(15000), D(0)).toString()).toBe(brutoUitNetto(l, D(15000)).toString());
   });
-  it("de AHK gaat over de bijstand zelf: loon zonder benutte korting verandert niets", async () => {
+  it("is er korting op het loon benut, dan is er meer bruto nodig voor hetzelfde netto bedrag", async () => {
     const { brutoUitNetto } = await import("../src/modules/belasting.js");
-    // Bijstand en loon samen boven de afbouwgrens (€ 29.736 in 2026): toch de volle AHK over de bijstand.
-    expect(brutoUitNetto(l, D(20000), { belastbaarJaar: D(15000), benut: D(0) }).toString()).toBe(brutoUitNetto(l, D(20000)).toString());
+    expect(brutoUitNetto(l, D(6000), D(1000)).gt(brutoUitNetto(l, D(6000)))).toBe(true);
   });
-  it("is de AHK al op het loon benut, dan is er meer bruto nodig voor hetzelfde netto bedrag", async () => {
-    const { brutoUitNetto } = await import("../src/modules/belasting.js");
-    expect(brutoUitNetto(l, D(6000), { belastbaarJaar: D(20000), benut: D(10000) }).gt(brutoUitNetto(l, D(6000)))).toBe(true);
+  it("de AHK gaat over de uitkering zelf, met de afbouw: G − max(0, belasting(G) − max(0, AHK(G) − P)) = netto", async () => {
+    const { brutoUitNetto, progressief, stuksgewijs } = await import("../src/modules/belasting.js");
+    // Uitkering boven de afbouwgrens van de AHK (€ 29.736 in 2026), P = € 500.
+    const G = brutoUitNetto(l, D(26000), D(500));
+    const q = Math.max(0, Number(stuksgewijs(l.schijven("ib.ahk"), G)) - 500);
+    const netto = Number(G) - Math.max(0, Number(progressief(l.schijven("ib.box1.schijven"), G)) - q);
+    expect(Math.abs(netto - 26000)).toBeLessThan(0.01);
+  });
+  it("P omvat de arbeidskorting: bij € 35.000 en € 80.000 loon is Q nul (review assistent 2, #241)", async () => {
+    const { brutoUitNetto, nettoLoon, benutteKorting, stuksgewijs } = await import("../src/modules/belasting.js");
+    for (const loon of [35000, 80000]) {
+      const p = benutteKorting(nettoLoon(l, D(loon), D(0)));
+      expect(p.gte(stuksgewijs(l.schijven("ib.ahk"), D(0)))).toBe(true);
+      expect(brutoUitNetto(l, D(3600), p).toString()).toBe(brutoUitNetto(l, D(3600), D(1000000)).toString());
+    }
   });
   it("1, 4 en 16 uur vanaf maand 7: de huurtoeslag blijft gelijk, u houdt alleen de werkkosten minder over", () => {
     for (const uren of [1, 4, 16]) {

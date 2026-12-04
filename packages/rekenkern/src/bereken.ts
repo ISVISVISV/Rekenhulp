@@ -7,7 +7,7 @@
  */
 import { D, NUL, centen, euro, max, min, type Bedrag } from "./geld.ts";
 import { Lezer, OntbrekendeParameter, standaardRegels, type RegelSet } from "./regels.ts";
-import { nettoLoon, brutoUitNetto, brutoMaandUitNetto, stuksgewijs, progressief, benutteKorting, type LoonUitkomst, type LoonErnaast } from "./modules/belasting.ts";
+import { nettoLoon, brutoUitNetto, brutoMaandUitNetto, stuksgewijs, progressief, benutteKorting, type LoonUitkomst } from "./modules/belasting.ts";
 import { bijstandsnorm, aanvulling, woonkorting } from "./modules/bijstand.ts";
 import { vrijlating } from "./modules/vrijlating.ts";
 import { zorgtoeslag, kindgebondenBudget, huurtoeslag, kinderopvangtoeslag, maandbedragToeslag } from "./modules/toeslagen.ts";
@@ -179,10 +179,10 @@ function brutoJaarloon(w: Werk | undefined): Bedrag {
   return eigenBrutoJaarExcl(w).times(vg.plus(1)).plus(w?.bijbaan ? brutoJaarloon(w.bijbaan) : NUL);
 }
 
-/** Loon naast de bijstand met de heffingskorting die daarop al benut is (bedrag P). Zonder loon: undefined. */
-function loonErnaast(l: Lezer, w: Werk | undefined): LoonErnaast | undefined {
+/** Bedrag P: de loonheffingskorting die op het loon naast de bijstand al benut is. Zonder loon nul. */
+function loonErnaast(l: Lezer, w: Werk | undefined): Bedrag {
   const bruto = brutoJaarloon(w);
-  return bruto.isZero() ? undefined : benutteKorting(l, max(NUL, bruto.minus(pensioenJaar(w))));
+  return bruto.isZero() ? NUL : benutteKorting(nettoLoon(l, bruto, pensioenJaar(w)));
 }
 
 function pensioenJaar(w: Werk | undefined): Bedrag {
@@ -729,7 +729,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         // De korting gaat af van de belasting over het hele inkomen: loon, bijstand en ander inkomen samen.
         // Zelfde grondslag als het toetsingsinkomen: kinderalimentatie is onbelast, partneralimentatie telt bruto, en over
         // de bijstand gaat alleen de heffingskorting die op het loon nog niet benut is (Q = max(0, AHK − P)).
-        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), benutteKorting(l, loon.belastbaarJaar)).plus(partneralimentatie.times(12));
+        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), benutteKorting(loon)).plus(partneralimentatie.times(12));
         const totaal = loon.belastbaarJaar.plus(overig);
         const belasting = max(
           NUL,

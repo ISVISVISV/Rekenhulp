@@ -54,35 +54,29 @@ export function nettoLoon(l: Lezer, brutoJaar: Bedrag, pensioenJaar: Bedrag = NU
   };
 }
 
-/** Loon naast de uitkering: belastbaar jaarloon en de heffingskorting die de werkgever daarop al benut (bedrag P). */
-export interface LoonErnaast {
-  belastbaarJaar: Bedrag;
-  benut: Bedrag;
-}
-
 /**
- * Bedrag P: de algemene heffingskorting die op het loon al benut is, min(belasting, AHK) over het belastbare loon.
- * De arbeidskorting doet voor Q niet mee: zolang de belasting onder de AHK blijft, is P de belasting;
- * daarboven is P de AHK en Q nul.
+ * Bedrag P: de loonheffingskorting die op het loon al benut is (Rekenregels bijstandsuitkeringen 2024, § 3.3).
+ * Dat is de belasting over het loon min de ingehouden heffing: de algemene heffingskorting en de arbeidskorting
+ * samen, voor zover er belasting is om ze van af te trekken. De loonheffingskorting bestaat uit alle
+ * heffingskortingen (§ 3.2.3), dus ook de arbeidskorting.
  */
-export function benutteKorting(l: Lezer, belastbaarJaar: Bedrag): LoonErnaast {
-  const belasting = progressief(l.schijven("ib.box1.schijven"), belastbaarJaar);
-  return { belastbaarJaar, benut: min(belasting, stuksgewijs(l.schijven("ib.ahk"), belastbaarJaar)) };
+export function benutteKorting(r: LoonUitkomst): Bedrag {
+  return r.belasting.minus(r.heffing);
 }
 
 /**
  * Bruto jaarbedrag van een uitkering bij een gegeven netto jaarbedrag:
  * de bruto G waarvoor G − max(0, belasting(G) − Q) = netto.
- * Zonder loon is Q de AHK over G. Met loon ernaast is Q = max(0, AHK − P)
+ * Q = max(0, AHK − P), met P de korting die op loon ernaast al benut is (zonder loon nul)
  * (Rekenregels bijstandsuitkeringen 2024, § 3.2.3 en § 3.3). De AHK is die over de uitkering zelf: de gemeente
  * past de loonheffingskorting toe op het eigen loon (de bijstand), met de afbouw.
  * Gebruikt voor het toetsingsinkomen van toeslagen.
  */
-export function brutoUitNetto(l: Lezer, nettoJaar: Bedrag, loon?: LoonErnaast): Bedrag {
+export function brutoUitNetto(l: Lezer, nettoJaar: Bedrag, benut: Bedrag = NUL): Bedrag {
   if (nettoJaar.lte(0)) return NUL;
   const schijven = l.schijven("ib.box1.schijven");
   const ahk = l.schijven("ib.ahk");
-  const korting = (g: Bedrag) => (loon ? max(NUL, stuksgewijs(ahk, g).minus(loon.benut)) : stuksgewijs(ahk, g));
+  const korting = (g: Bedrag) => max(NUL, stuksgewijs(ahk, g).minus(benut));
   const netto = (g: Bedrag) => g.minus(max(NUL, progressief(schijven, g).minus(korting(g))));
   let laag = nettoJaar;
   let hoog = nettoJaar.times(3);

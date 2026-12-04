@@ -190,6 +190,7 @@ Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -238,6 +239,7 @@ Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -268,6 +270,7 @@ Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
@@ -508,6 +511,7 @@ Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -556,6 +560,7 @@ Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -586,6 +591,7 @@ Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))

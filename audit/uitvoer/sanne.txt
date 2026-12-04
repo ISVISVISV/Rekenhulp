@@ -215,6 +215,7 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -260,6 +261,7 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt meerpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 31.500 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, meerpersoons (art. 21 lid 2 Wht): 22% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kindgebonden budget
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -286,6 +288,7 @@ Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toes
 Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind): € 3.416 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner: € 29.736 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderbijslag
 Nu
 Kind van 4 jaar: € 298,40 per kwartaal, per maand
@@ -317,6 +320,7 @@ Kinderopvangtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Diens
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderopvangtoeslagtabel 2026 (bijlage I Besluit kinderopvangtoeslag, Stb. 2025, 233): zie de tabel in de bron (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximaal aantal opvanguren per kind per maand waarover toeslag wordt berekend: 230 uur per maand (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximum uurprijs dagopvang: € 11,23 per uur (Rijksoverheid — Bedragen kinderopvangtoeslag 2026)
@@ -599,6 +603,7 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -640,6 +645,7 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt meerpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 31.500 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, meerpersoons (art. 21 lid 2 Wht): 22% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kindgebonden budget
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -662,6 +668,7 @@ Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toes
 Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind): € 3.416 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner: € 29.736 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderbijslag
 Nu
 Kind van 4 jaar: € 298,40 per kwartaal, per maand
@@ -689,6 +696,7 @@ Kinderopvangtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Diens
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderopvangtoeslagtabel 2026 (bijlage I Besluit kinderopvangtoeslag, Stb. 2025, 233): zie de tabel in de bron (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximaal aantal opvanguren per kind per maand waarover toeslag wordt berekend: 230 uur per maand (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximum uurprijs dagopvang: € 11,23 per uur (Rijksoverheid — Bedragen kinderopvangtoeslag 2026)
@@ -964,6 +972,7 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -1005,6 +1014,7 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt meerpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 31.500 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, meerpersoons (art. 21 lid 2 Wht): 22% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kindgebonden budget
 Nu
 Kinderalimentatie telt niet mee voor de toeslagen
@@ -1027,6 +1037,7 @@ Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toes
 Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind): € 3.416 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner: € 29.736 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderbijslag
 Nu
 Kind van 4 jaar: € 298,40 per kwartaal, per maand
@@ -1054,6 +1065,7 @@ Kinderopvangtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Diens
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Kinderopvangtoeslagtabel 2026 (bijlage I Besluit kinderopvangtoeslag, Stb. 2025, 233): zie de tabel in de bron (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximaal aantal opvanguren per kind per maand waarover toeslag wordt berekend: 230 uur per maand (Dienst Toeslagen — Berekening kinderopvangtoeslag 2026 (TG 080-1Z61FD, januari 2026))
 Maximum uurprijs dagopvang: € 11,23 per uur (Rijksoverheid — Bedragen kinderopvangtoeslag 2026)
