@@ -396,7 +396,8 @@ export function heeftOpvang(f: Formulier): boolean {
 
 /** Wie al langer werkt dan de eerste vrijlating duurt (6 of 12 maanden), heeft de eerste vrijlating gehad: de app rekent dan met de periode daarna. */
 export function vasteFase(f: Formulier): "later" | undefined {
-  return f.werktNu && f.werktAl === "lang" ? "later" : undefined;
+  // Met het overgangsrecht van 2027 (art. 78ff Pw) kent de uitleg zelf al "Rest van uw periode" en "Daarna" (issue #256).
+  return f.werktNu && f.werktAl === "lang" && !f.overgang ? "later" : undefined;
 }
 
 export function naarInvoer(f: Formulier, opties: { uren?: number; fase: Invoer["vrijlatingFase"]; datum: string }): Invoer {

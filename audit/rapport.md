@@ -4,13 +4,13 @@ Gemaakt met `npm run audit` met rekendatum 2026-11-13. 19 personen uit audit/per
 
 | Controle | Aantal keer | Niet goed |
 | --- | --- | --- |
-| Tabel telt op | 180 | 0 |
-| Zin bovenaan past bij de tabel | 43 | 0 |
-| Geen ; in teksten | 43 | 0 |
-| Bedragen met een punt | 43 | 0 |
-| Afdruk zonder overlap | 43 | 0 |
-| Zin over de bijstand past bij de tabel | 43 | 0 |
-| Geen kapotte tekst | 43 | 0 |
+| Tabel telt op | 168 | 0 |
+| Zin bovenaan past bij de tabel | 40 | 0 |
+| Geen ; in teksten | 40 | 0 |
+| Bedragen met een punt | 40 | 0 |
+| Afdruk zonder overlap | 40 | 0 |
+| Zin over de bijstand past bij de tabel | 40 | 0 |
+| Geen kapotte tekst | 40 | 0 |
 | Inkomen en grens kloppen met elkaar | 99 | 0 |
 | Urenschuif verspringt niet met € 1 | 19 | 0 |
 | Omweg geeft dezelfde uitkomst | 16 | 0 |

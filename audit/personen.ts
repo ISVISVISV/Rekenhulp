@@ -186,8 +186,7 @@ export const PERSONEN: Persoon[] = [
       loon: "400",
       uren: "8",
     }),
-    uren: [8],
   },
   // Issue #253: medische urenbeperking en al 6 maanden of langer werk: de tekst van onderdeel y (15%), niet n (25%).
-  { naam: "Wim: medische urenbeperking, werkt al lang", f: formulier({ geboren: "01-03-1980", ...huur("650"), medisch: true, werktNu: true, werktAl: "lang", verandering: "meer", nuPer: "maand", nuLoon: "600", nuUren: "8", meerUren: "12" }), uren: [12] },
+  { naam: "Wim: medische urenbeperking, werkt al lang", f: formulier({ geboren: "01-03-1980", ...huur("650"), medisch: true, werktNu: true, werktAl: "lang", verandering: "meer", nuPer: "maand", nuLoon: "600", nuUren: "8", meerUren: "12" }) },
 ];

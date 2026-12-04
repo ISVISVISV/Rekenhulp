@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Lezer, woonkorting, bereken, verschilEersteJaar, citaatVoorParameter, euro, vrijlatingUitleg, regimeOp, standaardRegels, D, type Fase, type Opvangsoort, type Post, type Resultaat } from "@rekenhulp/rekenkern";
 import { Bron, NieuwTabblad } from "@rekenhulp/ui";
 import { LOON_PER, OPVANG, euroTekst, getal, ingevuld, ingevuldLoon, maxUurprijs, naarInvoer, schuifStart, rekendatum, vasteFase, vandaag, vraagInkomenAnderen, vrijlatingMaanden, vraagInkomenKind, type Formulier } from "./formulier.ts";
+import { namenBijVrijlatingR, zonderPeriodesVoorVast } from "./periodekeuze.ts";
 
 const ONDERDELEN: [string, string][] = [
   ["pw.", "de bijstand"],
@@ -61,26 +62,10 @@ export function Uitkomst({
   // Wie al 6 maanden of langer werkt, zit in de periode na de eerste vrijlating: de uitleg volgt de berekening.
   const vast = vasteFase(f);
   const periodes = useMemo(() => {
-    // Bij een vaste fase vallen de periodes ervóór weg. Anders rekent naarInvoer() "start" als "later" door, en
-    // verdwijnt "later" bij het samenvoegen (issue #253).
-    const lijst = vast ? uitleg.periodes.filter((p) => p.fase !== "start") : uitleg.periodes;
+    const lijst = zonderPeriodesVoorVast(uitleg.periodes, vast);
     const samen = samenvoegen(lijst, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
     if (alBezig) return samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p));
-    // Alleenstaande ouder die al 6 maanden of langer werkt: de vrijlating onder r duurt hoogstens 30 maanden.
-    // Hoeveel daarvan al voorbij is, of de vrijlating voor u geldt, weet de rekenhulp niet. Daarom twee periodes
-    // zonder maandnummers (besluit van de beheerder, 4 december 2026).
-    const r = vast && samen.length > 1 ? samen[0].naam.match(/^Maand (\d+) t\/m (\d+)$/) : null;
-    if (r) {
-      const duur = Number(r[2]) - Number(r[1]) + 1;
-      return samen.map((p, i) =>
-        i === 0
-          ? { ...p, naam: `Met vrijlating (hoogstens ${duur} maanden)` }
-          : i === 1
-            ? { ...p, naam: "Zonder vrijlating" }
-            : p,
-      );
-    }
-    return samen;
+    return namenBijVrijlatingR(samen, vast, datum);
   }, [uitleg, f, uren, datum, alBezig, vast]);
   // Op papier staan alle meldingen uitgeklapt.
   useEffect(() => {
