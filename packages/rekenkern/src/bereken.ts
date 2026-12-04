@@ -182,7 +182,7 @@ function brutoJaarloon(w: Werk | undefined): Bedrag {
 /** Loon naast de bijstand met de heffingskorting die daarop al benut is (bedrag P). Zonder loon: undefined. */
 function loonErnaast(l: Lezer, w: Werk | undefined): LoonErnaast | undefined {
   const bruto = brutoJaarloon(w);
-  return bruto.isZero() ? undefined : benutteKorting(nettoLoon(l, bruto, pensioenJaar(w)));
+  return bruto.isZero() ? undefined : benutteKorting(l, max(NUL, bruto.minus(pensioenJaar(w))));
 }
 
 function pensioenJaar(w: Werk | undefined): Bedrag {
@@ -729,7 +729,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         // De korting gaat af van de belasting over het hele inkomen: loon, bijstand en ander inkomen samen.
         // Zelfde grondslag als het toetsingsinkomen: kinderalimentatie is onbelast, partneralimentatie telt bruto, en over
         // de bijstand gaat alleen de heffingskorting die op het loon nog niet benut is (Q = max(0, AHK − P)).
-        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), benutteKorting(loon)).plus(partneralimentatie.times(12));
+        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), benutteKorting(l, loon.belastbaarJaar)).plus(partneralimentatie.times(12));
         const totaal = loon.belastbaarJaar.plus(overig);
         const belasting = max(
           NUL,

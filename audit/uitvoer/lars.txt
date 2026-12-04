@@ -153,7 +153,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 8 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.

@@ -160,7 +160,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -208,7 +207,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -396,7 +394,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -444,7 +441,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -637,7 +633,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -687,7 +682,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -875,7 +869,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -923,7 +916,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -1115,7 +1107,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -1163,7 +1154,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -1354,7 +1344,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -1398,7 +1387,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 8 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
@@ -1583,7 +1571,6 @@ Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Percentage van het toetsingsinkomen boven het drempelinkomen: 13,73% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Huurtoeslag
 Nu
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
@@ -1629,7 +1616,6 @@ Vergoeding van het deel van de huur tussen kwaliteitskortingsgrens en aftoppings
 Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens (art. 7 lid 2 Besluit op de huurtoeslag): 40% (Besluit op de huurtoeslag art. 7 (wetten.overheid.nl, versie 1 januari 2026))
 Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 23.425 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
-Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
 Bekijk de 8 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.

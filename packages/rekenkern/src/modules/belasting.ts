@@ -60,9 +60,14 @@ export interface LoonErnaast {
   benut: Bedrag;
 }
 
-/** Bedrag P: de heffingskorting die op het loon al benut is (belasting min ingehouden heffing). */
-export function benutteKorting(r: LoonUitkomst): LoonErnaast {
-  return { belastbaarJaar: r.belastbaarJaar, benut: r.belasting.minus(r.heffing) };
+/**
+ * Bedrag P: de algemene heffingskorting die op het loon al benut is, min(belasting, AHK) over het belastbare loon.
+ * De arbeidskorting doet voor Q niet mee: zolang de belasting onder de AHK blijft, is P de belasting;
+ * daarboven is P de AHK en Q nul.
+ */
+export function benutteKorting(l: Lezer, belastbaarJaar: Bedrag): LoonErnaast {
+  const belasting = progressief(l.schijven("ib.box1.schijven"), belastbaarJaar);
+  return { belastbaarJaar, benut: min(belasting, stuksgewijs(l.schijven("ib.ahk"), belastbaarJaar)) };
 }
 
 /**
