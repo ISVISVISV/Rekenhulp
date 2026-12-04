@@ -64,7 +64,8 @@ export function Uitkomst({
   const periodes = useMemo(() => {
     const lijst = zonderPeriodesVoorVast(uitleg.periodes, vast);
     const samen = samenvoegen(lijst, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
-    if (alBezig) return samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p));
+    // Met het overgangsrecht van 2027 hebben de periodes al eigen namen ("Rest van uw 6 maanden", "Daarna").
+    if (alBezig && !f.overgang) return samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p));
     return namenBijVrijlatingR(samen, vast, datum);
   }, [uitleg, f, uren, datum, alBezig, vast]);
   // Op papier staan alle meldingen uitgeklapt.
@@ -135,7 +136,7 @@ export function Uitkomst({
       <Antwoord
         r={r}
         urenTekst={urenTekst(uren)}
-        eersteJaar={alBezig || (vast && periodes.length > 1) ? undefined : eersteJaar.bedrag}
+        eersteJaar={alBezig || !!f.overgang || (vast && periodes.length > 1) ? undefined : eersteJaar.bedrag}
         perioden={perioden}
         periode={perioden ? gekozen.naam : undefined}
         stoptVanaf={meerPeriodes && rVolgende && bijstandVan(rVolgende) === "0.00" ? stopmoment(volgendeNaam) : undefined}
@@ -240,7 +241,7 @@ export function Uitkomst({
               {vast
                 ? `U werkt al ${vrijlatingMaanden()} maanden of langer naast de bijstand.`
                 : meerPeriodes
-                  ? gekozen.naam.includes("nadat u")
+                  ? gekozen.naam.includes("nadat u") || !/^(Maand|Vanaf maand) /.test(gekozen.naam)
                     ? `${tm(gekozen.naam)}.`
                     : `${tm(gekozen.naam)} ${f.werktNu ? "nadat u naast de bijstand bent gaan werken" : "na de start van uw werk"}.`
                   : `${tm(gekozen.naam)}.`}
