@@ -92,7 +92,9 @@ function LoonVelden({
           }
           hint={
             per === "uur"
-              ? "Het bruto loon per uur. Staat in de vacature of het contract. 'Bruto' is het bedrag vóór belasting."
+              ? partner
+                ? "Het bruto loon per uur. Staat in het contract of op de loonstrook van uw partner. 'Bruto' is het bedrag vóór belasting."
+                : "Het bruto loon per uur. Staat in de vacature of het contract. 'Bruto' is het bedrag vóór belasting."
               : per === "netto" || per === "nettoweek" || per === "nettovierweken"
                 ? `Het bedrag dat ${partner ? "uw partner" : "u"} ${per === "netto" ? "elke maand" : per === "nettoweek" ? "elke week" : "elke 4 weken"} op de rekening krijgt, zonder vakantiegeld. Staat onderaan op de loonstrook. De rekenhulp telt het vakantiegeld zelf mee.`
                 : `Neem het loon uit ${partner ? "het contract of van de loonstrook van uw partner" : "uw contract of van uw loonstrook"}, zonder vakantiegeld. De rekenhulp telt het vakantiegeld zelf mee. 'Bruto' is het bedrag vóór belasting.`
