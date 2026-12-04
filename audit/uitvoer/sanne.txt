@@ -755,7 +755,7 @@ Kosten per maandgeen ingevuld
 
 ## 32 uur
 
-Met dit werk houdt u per maand ongeveer € 759 meer over.
+Met dit werk houdt u per maand ongeveer € 760 meer over.
 
 Bij 32 uur per week.
 
@@ -773,7 +773,7 @@ Vraag bijzondere bijstand aan voor de eigen bijdrage kinderopvang
 Zo is het bedrag opgebouwd
 Per maand	Nu	Met dit werk
 Wat er binnenkomt
-Netto loon (met vakantiegeld)	–	€ 1.861
+Netto loon (met vakantiegeld)	–	€ 1.862
 Kinderalimentatie	€ 280	€ 280
 Bijstand	€ 1.140	€ 0
 Combinatiekorting (via belastingaangifte)	–	€ 58
@@ -783,11 +783,11 @@ Kindgebonden budget	€ 499	€ 499
 Kinderbijslag	€ 99	€ 99
 Kinderopvangtoeslag	–	€ 1.279
 Vergoeding eigen bijdrage kinderopvang (gemeente)	–	€ 34
-Totaal binnen	€ 2.569	€ 4.661
+Totaal binnen	€ 2.569	€ 4.662
 Wat eraf gaat
 Kosten kinderopvang	–	− € 1.333
 Totaal eraf	€ 0	− € 1.333
-U houdt over	€ 2.569	€ 3.328
+U houdt over	€ 2.569	€ 3.329
 U vulde € 1.300 netto per maand in, bij 24 uur per week. Bij 32 uur is dat ongeveer € 1.723 netto per maand. In de tabel staat het netto loon, met vakantiegeld, verdeeld over 12 maanden.
 Zorgtoeslag, huurtoeslag en kindgebonden budget blijven gelijk. Uw inkomen blijft onder de grens. Pas boven die grens worden ze lager.
 De combinatiekorting krijgt u apart van de Belastingdienst, via de aangifte of een voorlopige aanslag.
