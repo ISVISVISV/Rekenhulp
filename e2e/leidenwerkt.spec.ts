@@ -35,6 +35,14 @@ async function kiesLoon(page: Page, optie: string) {
   }
 }
 
+/** Stap "Werk en inkomen": de partner werkt, met het loon zoals bij het eigen loon. */
+async function partnerWerkt(page: Page, optie: string, bedrag: string, hoeLang: string) {
+  await page.getByRole("group", { name: "Heeft uw partner betaald werk?" }).getByLabel("Ja").check();
+  await page.getByRole("group", { name: "Welk bedrag van het loon van uw partner weet u?" }).getByLabel(optie, { exact: true }).check();
+  await page.locator("#partnerLoon").fill(bedrag);
+  await page.getByRole("group", { name: "Hoe lang werkt uw partner al naast de bijstand?" }).getByLabel(hoeLang).check();
+}
+
 /** Vult een geboortedatum in waarmee iemand vandaag de gevraagde leeftijd heeft (1 januari van dat jaar). */
 async function geboren(page: Page, vraag: string, leeftijd: number) {
   await page.getByLabel(vraag, { exact: true }).fill(`01-01-${new Date().getFullYear() - leeftijd}`);
@@ -206,9 +214,6 @@ test("stel met kinderen en opvang: de gemeente vergoedt de eigen bijdrage", asyn
   await page.getByRole("group", { name: "Heeft u kinderen die bij u wonen?" }).getByLabel("Ja").check();
   await geboren(page, "Uw geboortedatum", 33);
   await geboren(page, "Geboortedatum van uw partner", 35);
-  await page.getByRole("group", { name: "Heeft uw partner betaald werk?" }).getByLabel("Ja").check();
-  await page.getByRole("textbox", { name: "Bruto maandloon van uw partner" }).fill("700");
-  await page.getByRole("group", { name: "Hoe lang werkt uw partner al naast de bijstand?" }).getByLabel("6 maanden of langer").check();
   await geboren(page, "Geboortedatum kind 1", 2);
   await page.getByRole("group", { name: "Als u gaat werken, gaat dit kind dan naar de opvang?" }).getByLabel("Ja").check();
   // Er is geen soort opvang vooraf gekozen.
@@ -224,6 +229,8 @@ test("stel met kinderen en opvang: de gemeente vergoedt de eigen bijdrage", asyn
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("1.300");
   await page.getByRole("textbox", { name: /Hoeveel uur per week (werkt u|gaat u werken)/ }).fill("20");
+  // Het werk van de partner staat nu in stap 3 "Werk en inkomen".
+  await partnerWerkt(page, "Bruto loon per maand", "700", "6 maanden of langer");
   await verder(page, "Bereken wat ik overhoud");
   await expect(page.getByRole("table", { name: /Zo is het bedrag opgebouwd/ }).getByRole("row", { name: /Vergoeding eigen bijdrage kinderopvang/ })).toBeVisible();
   await expect(page.locator(".signalen")).toContainText("vraag haar aan bij de gemeente");
@@ -321,11 +328,11 @@ test("ander inkomen telt mee, de afdruk toont de invoer, en opnieuw beginnen wis
   await page.goto("/");
   await page.getByRole("button", { name: "Begin met rekenen" }).click();
   await geboren(page, "Uw geboortedatum", 40);
-  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
-  await page.getByLabel("Ander inkomen per maand (wat op uw rekening komt)").fill("250");
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
+  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
+  await page.getByLabel("Ander inkomen per maand (wat op uw rekening komt)").fill("250");
   await page.getByRole("textbox", { name: /Hoeveel uur per week (werkt u|gaat u werken)/ }).fill("32");
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("2.600");
@@ -353,7 +360,7 @@ test("de terugknop van de browser gaat een stap terug en bewaart wat is ingevuld
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
-  await expect(page.getByRole("heading", { name: "Uw werk" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Werk en inkomen" })).toBeVisible();
 
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Uw woning" })).toBeVisible();
@@ -677,18 +684,18 @@ test("alimentatie: partneralimentatie na belasting, kinderalimentatie alleen met
   await page.getByRole("group", { name: "Woont u samen met een partner?" }).getByLabel("Nee").check();
   await geboren(page, "Uw geboortedatum", 38);
   await page.getByRole("group", { name: "Heeft u kinderen die bij u wonen?" }).getByLabel("Nee").check();
-  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
-  await expect(page.getByLabel("Kinderalimentatie per maand")).toHaveCount(0);
-  // Niets ingevuld: een duidelijke melding.
-  await page.getByRole("button", { name: "Volgende stap" }).click();
-  await expect(page.locator(".foutsamenvatting")).toContainText("Vul bij minstens één soort inkomen een bedrag in");
-  await page.getByLabel("Partneralimentatie per maand (wat u ontvangt)").fill("300");
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("800");
   await page.getByRole("textbox", { name: /Hoeveel uur per week gaat u werken/ }).fill("12");
+  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
+  await expect(page.getByLabel("Kinderalimentatie per maand")).toHaveCount(0);
+  // Niets ingevuld: een duidelijke melding.
+  await page.getByRole("button", { name: "Bereken wat ik overhoud" }).click();
+  await expect(page.locator(".foutsamenvatting")).toContainText("Vul bij minstens één soort inkomen een bedrag in");
+  await page.getByLabel("Partneralimentatie per maand (wat u ontvangt)").fill("300");
   await verder(page, "Bereken wat ik overhoud");
   const tabel = page.getByRole("table", { name: /Zo is het bedrag opgebouwd/ });
   // € 300 − 35,75% belasting = € 192,75.
@@ -703,17 +710,51 @@ test("partner werkt korter dan 6 maanden: ook voor het loon van de partner een v
   await page.getByRole("group", { name: "Woont u samen met een partner?" }).getByLabel("Ja").check();
   await geboren(page, "Uw geboortedatum", 41);
   await geboren(page, "Geboortedatum van uw partner", 39);
-  await page.getByRole("group", { name: "Heeft uw partner betaald werk?" }).getByLabel("Ja").check();
-  await page.getByRole("textbox", { name: "Bruto maandloon van uw partner" }).fill("450");
-  await page.getByRole("group", { name: "Hoe lang werkt uw partner al naast de bijstand?" }).getByLabel("Korter dan 6 maanden").check();
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("900");
   await page.getByRole("textbox", { name: /Hoeveel uur per week gaat u werken/ }).fill("16");
+  await partnerWerkt(page, "Bruto loon per maand", "450", "Korter dan 6 maanden");
   await verder(page, "Bereken wat ik overhoud");
   await expect(page.locator("main")).toContainText("Mag uw partner houden");
+  await geenToegankelijkheidsfouten(page);
+});
+
+test("stap 3 Werk en inkomen: het loon van de partner per uur, all-in, met de uren", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Begin met rekenen" }).click();
+  await page.getByRole("group", { name: "Woont u samen met een partner?" }).getByLabel("Ja").check();
+  await geboren(page, "Uw geboortedatum", 41);
+  await geboren(page, "Geboortedatum van uw partner", 39);
+  // De vragen over het werk van de partner en ander inkomen staan niet meer in stap 1.
+  await expect(page.getByRole("group", { name: "Heeft uw partner betaald werk?" })).toHaveCount(0);
+  await verder(page);
+  await page.getByLabel("In een koopwoning").check();
+  await verder(page);
+  await expect(page.getByRole("heading", { name: "Werk van uw partner" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Ander inkomen" })).toBeVisible();
+  await kiesLoon(page, "Bruto loon per maand");
+  await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("900");
+  await page.getByRole("textbox", { name: /Hoeveel uur per week gaat u werken/ }).fill("16");
+  await page.getByRole("group", { name: "Heeft uw partner betaald werk?" }).getByLabel("Ja").check();
+  await page.getByRole("group", { name: "Welk bedrag van het loon van uw partner weet u?" }).getByLabel("Bruto loon per uur", { exact: true }).check();
+  // Zonder uren en zonder antwoord over het vakantiegeld: meldingen.
+  await page.locator("#partnerLoon").fill("14,50");
+  await page.getByRole("button", { name: "Bereken wat ik overhoud" }).click();
+  await expect(page.locator(".foutsamenvatting")).toContainText("Hoeveel uur per week werkt uw partner: Vul dit in.");
+  await page.getByRole("textbox", { name: "Hoeveel uur per week werkt uw partner?" }).fill("12");
+  await page.getByLabel("Ja, het is een all-in uurloon").check();
+  await page.getByRole("group", { name: "Hoe lang werkt uw partner al naast de bijstand?" }).getByLabel("6 maanden of langer").check();
+  await verder(page, "Bereken wat ik overhoud");
+  const tabel = page.getByRole("table", { name: /Zo is het bedrag opgebouwd/ });
+  // All-in: bij het loon van de partner staat geen "(met vakantiegeld)".
+  await expect(tabel.getByRole("row", { name: /Netto loon partner/ })).not.toContainText("met vakantiegeld");
+  await expect(page.getByText("Uw partner: u vulde € 14,50 bruto per uur in, bij 12 uur per week.")).toBeVisible();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".gegevens")).toContainText("Partner werktja, 12 uur per week, € 14,50 bruto per uur, vakantiegeld zit in het uurloon.");
+  await page.emulateMedia({ media: "screen" });
   await geenToegankelijkheidsfouten(page);
 });
 
@@ -722,13 +763,9 @@ test("kinderalimentatie als ja/nee-vraag bij de kinderen, en de zin onder de tab
   await page.getByRole("button", { name: "Begin met rekenen" }).click();
   await page.getByRole("group", { name: "Woont u samen met een partner?" }).getByLabel("Nee").check();
   await geboren(page, "Uw geboortedatum", 38);
-  // Ander inkomen staat nu boven de kinderen, zonder vak voor kinderalimentatie.
-  const anderInkomen = page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" });
+  // Ander inkomen staat in stap 3 "Werk en inkomen", niet bij de kinderen (besluit 16).
+  await expect(page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" })).toHaveCount(0);
   const kinderen = page.getByRole("group", { name: "Heeft u kinderen die bij u wonen?" });
-  expect((await anderInkomen.boundingBox())!.y).toBeLessThan((await kinderen.boundingBox())!.y);
-  await anderInkomen.getByLabel("Ja").check();
-  await expect(page.getByLabel("Kinderalimentatie per maand")).toHaveCount(0);
-  await anderInkomen.getByLabel("Nee").check();
   await kinderen.getByLabel("Ja").check();
   await geboren(page, "Geboortedatum kind 1", 6);
   await expect(page.getByLabel("Kinderalimentatie per maand")).toHaveCount(0);
@@ -884,14 +921,14 @@ test("na de jaarwissel zonder nieuwe bedragen: rekenen met de oude regels, met p
   await page.getByRole("group", { name: "Woont u samen met een partner?" }).getByLabel("Nee").check();
   await geboren(page, "Uw geboortedatum", 38);
   await page.getByRole("group", { name: "Heeft u kinderen die bij u wonen?" }).getByLabel("Nee").check();
-  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
-  await page.getByLabel("Partneralimentatie per maand (wat u ontvangt)").fill("300");
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("800");
   await page.getByRole("textbox", { name: /Hoeveel uur per week gaat u werken/ }).fill("12");
+  await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Ja").check();
+  await page.getByLabel("Partneralimentatie per maand (wat u ontvangt)").fill("300");
   await verder(page, "Bereken wat ik overhoud");
   await expect(page.locator(".melding.waarschuwing").first()).toContainText("Let op: deze berekening gebruikt de regels van");
   await expect(page.getByRole("table", { name: /Zo is het bedrag opgebouwd/ })).toBeVisible();
@@ -920,7 +957,6 @@ test.describe("telefoon van 390 px breed", () => {
     await page.getByRole("group", { name: "Soort opvang" }).nth(1).getByLabel("Kinderdagverblijf").check();
     await page.getByLabel("Hoeveel uur per week gaat dit kind naar de opvang?").nth(1).fill("24");
     await page.getByRole("group", { name: /kinderalimentatie/ }).getByLabel("Nee").check();
-    await page.getByRole("group", { name: "Heeft u ander inkomen dan bijstand en loon?" }).getByLabel("Nee").check();
     await verder(page);
     await page.getByLabel("In een huurwoning", { exact: false }).first().check();
     await page.getByRole("textbox", { name: "Kale huur per maand" }).fill("750");

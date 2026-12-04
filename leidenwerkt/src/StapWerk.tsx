@@ -1,6 +1,6 @@
-/** Stap 3 van Leidenwerkt: uw werk. Het werk dat u overweegt, en het werk dat u nu heeft. */
-import { Lezer, standaardRegels } from "@rekenhulp/rekenkern";
-import { Keuze, Veld } from "@rekenhulp/ui";
+/** Stap 3 van Leidenwerkt: werk en inkomen. Uw werk nu, het werk van uw partner, ander inkomen en het werk dat u overweegt. */
+import { CITATEN, Lezer, standaardRegels } from "@rekenhulp/rekenkern";
+import { Bron, Keuze, Veld } from "@rekenhulp/ui";
 import { heeftOpvang, rekendatum, vrijlatingMaanden, type Fouten, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
@@ -33,12 +33,15 @@ function LoonVelden({
   zetUren: (v: string) => void;
   fouten: Fouten;
 }) {
-  const loonId = prefix === "nu" ? "nuLoon" : "loon";
-  const urenId = prefix === "nu" ? "nuUren" : "uren";
-  const voor = per === "uur" ? "" : prefix === "nu" ? " voor de uren die u nu werkt" : " voor deze uren";
+  // Het loon van de partner: dezelfde vragen, maar uren alleen bij een uurloon (er is geen urenschuif voor de partner).
+  const partner = prefix === "partner";
+  const loonId = prefix === "nu" ? "nuLoon" : partner ? "partnerLoon" : "loon";
+  const urenId = prefix === "nu" ? "nuUren" : partner ? "partnerUren" : "uren";
+  const voor = per === "uur" || partner ? "" : prefix === "nu" ? " voor de uren die u nu werkt" : " voor deze uren";
+  const rekening = partner ? "(wat op de rekening komt)" : "(wat op mijn rekening komt)";
   return (
     <>
-      <Veld
+      {!partner && (<Veld
         id={urenId}
         label={prefix === "nu" ? "Hoeveel uur per week werkt u nu?" : extra ? "Hoeveel uur per week gaat u bij het extra werk werken?" : "Hoeveel uur per week gaat u werken?"}
         voorbeeld="bijv. 24"
@@ -51,20 +54,20 @@ function LoonVelden({
         onChange={zetUren}
         fout={fouten[urenId]}
         achtervoegsel="uur"
-      />
+      />)}
       <Keuze
         naam={`${prefix}per`}
-        legend="Welk bedrag van uw loon weet u?"
+        legend={partner ? "Welk bedrag van het loon van uw partner weet u?" : "Welk bedrag van uw loon weet u?"}
         waarde={per}
         onChange={zetPer}
         fout={fouten[`${prefix}per`]}
         opties={[
           ["maand", "Bruto loon per maand"],
-          ["netto", "Netto loon per maand (wat op mijn rekening komt)"],
+          ["netto", `Netto loon per maand ${rekening}`],
           ["week", "Bruto loon per week"],
-          ["nettoweek", "Netto loon per week (wat op mijn rekening komt)"],
+          ["nettoweek", `Netto loon per week ${rekening}`],
           ["vierweken", "Bruto loon per 4 weken"],
-          ["nettovierweken", "Netto loon per 4 weken (wat op mijn rekening komt)"],
+          ["nettovierweken", `Netto loon per 4 weken ${rekening}`],
           ["uur", "Bruto loon per uur"],
         ]}
       />
@@ -91,8 +94,8 @@ function LoonVelden({
             per === "uur"
               ? "Het bruto loon per uur. Staat in de vacature of het contract. 'Bruto' is het bedrag vóór belasting."
               : per === "netto" || per === "nettoweek" || per === "nettovierweken"
-                ? `Het bedrag dat u ${per === "netto" ? "elke maand" : per === "nettoweek" ? "elke week" : "elke 4 weken"} op uw rekening krijgt, zonder vakantiegeld. Staat onderaan op de loonstrook. De rekenhulp telt het vakantiegeld zelf mee.`
-                : `Neem het loon uit uw contract of van uw loonstrook, zonder vakantiegeld. De rekenhulp telt het vakantiegeld zelf mee. 'Bruto' is het bedrag vóór belasting.`
+                ? `Het bedrag dat ${partner ? "uw partner" : "u"} ${per === "netto" ? "elke maand" : per === "nettoweek" ? "elke week" : "elke 4 weken"} op de rekening krijgt, zonder vakantiegeld. Staat onderaan op de loonstrook. De rekenhulp telt het vakantiegeld zelf mee.`
+                : `Neem het loon uit ${partner ? "het contract of van de loonstrook van uw partner" : "uw contract of van uw loonstrook"}, zonder vakantiegeld. De rekenhulp telt het vakantiegeld zelf mee. 'Bruto' is het bedrag vóór belasting.`
           }
           waarde={loon}
           onChange={zetLoon}
@@ -100,16 +103,28 @@ function LoonVelden({
           voorvoegsel="€"
         />
       )}
+      {partner && per === "uur" && (
+        <Veld
+          id={urenId}
+          label="Hoeveel uur per week werkt uw partner?"
+          voorbeeld="bijv. 24"
+          hint="Gemiddeld per week. Werkt uw partner wisselende uren? Neem het gemiddelde van de laatste maanden."
+          waarde={uren}
+          onChange={zetUren}
+          fout={fouten[urenId]}
+          achtervoegsel="uur"
+        />
+      )}
       {per === "uur" && (
         <Keuze
           naam={`${prefix}allIn`}
           legend="Zit het vakantiegeld al in dit uurloon?"
-          hint="Meestal krijgt u het vakantiegeld apart, één keer per jaar. Bij uitzendwerk of in de horeca zit het soms al in het uurloon. Dat heet een all-in uurloon. Het staat in uw contract of op uw loonstrook."
+          hint={`Meestal komt het vakantiegeld apart, één keer per jaar. Bij uitzendwerk of in de horeca zit het soms al in het uurloon. Dat heet een all-in uurloon. Het staat in ${partner ? "het contract of op de loonstrook van uw partner" : "uw contract of op uw loonstrook"}.`}
           waarde={allIn}
           onChange={zetAllIn}
           fout={fouten[`${prefix}allIn`]}
           opties={[
-            ["nee", "Nee, ik krijg het apart"],
+            ["nee", partner ? "Nee, het komt apart" : "Nee, ik krijg het apart"],
             ["ja", "Ja, het is een all-in uurloon"],
             ["onbekend", "Ik weet het niet"],
           ]}
@@ -210,6 +225,113 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
           ]}
         />
       )}
+
+      {f.leefvorm === "paar" && (
+        <>
+          <h2 className="deel">Werk van uw partner</h2>
+          <Keuze
+            naam="partnerWerkt"
+            legend="Heeft uw partner betaald werk?"
+            hint="Kies alleen 'ja' als uw partner nu al werkt. Een bijbaan van een paar uur per week telt ook."
+            waarde={f.beantwoord.partnerWerkt ? (f.partnerWerkt ? "ja" : "nee") : ""}
+            onChange={metAntwoord("partnerWerkt", (v) => zet("partnerWerkt", v === "ja"))}
+            fout={fouten.partnerWerkt}
+            opties={[
+              ["nee", "Nee"],
+              ["ja", "Ja"],
+            ]}
+          />
+          {f.partnerWerkt && (
+            <>
+              <LoonVelden
+                prefix="partner"
+                per={f.partnerPer}
+                loon={f.partnerLoon}
+                uren={f.partnerUren}
+                zetPer={(v) => {
+                  // Een bedrag hoort bij één soort loon; bij een andere keuze begint het veld leeg.
+                  if (v !== f.partnerPer) zet("partnerLoon", "");
+                  zet("partnerPer", v);
+                }}
+                zetLoon={(v) => zet("partnerLoon", v)}
+                zetUren={(v) => zet("partnerUren", v)}
+                allIn={f.partnerAllIn}
+                zetAllIn={(v) => zet("partnerAllIn", v)}
+                fouten={fouten}
+              />
+              <Keuze
+                naam="partnerWerktAl"
+                legend="Hoe lang werkt uw partner al naast de bijstand?"
+                hint={`Dit is nodig om uit te rekenen of uw partner een deel van het loon mag houden. Dat heet de vrijlating. Die geldt alleen in de eerste ${vrijlatingMaanden()} maanden.`}
+                waarde={f.partnerWerktAl}
+                onChange={(v) => zet("partnerWerktAl", v)}
+                fout={fouten.partnerWerktAl}
+                opties={[
+                  ["kort", `Korter dan ${vrijlatingMaanden()} maanden`],
+                  ["lang", `${vrijlatingMaanden()} maanden of langer`],
+                ]}
+              />
+            </>
+          )}
+        </>
+      )}
+
+      <h2 className="deel">Ander inkomen</h2>
+      <Keuze
+        naam="heeftAnderInkomen"
+        legend={f.leefvorm === "paar" ? "Heeft u of uw partner ander inkomen dan bijstand en loon?" : "Heeft u ander inkomen dan bijstand en loon?"}
+        hint={
+          <>
+            <p>
+              Bijvoorbeeld partneralimentatie, een uitkering (zoals WW of Wajong) of een pensioen. Kinderalimentatie vulde u al in, bij uw kinderen. De gemeente vult uw inkomen aan tot de
+              bijstandsnorm. Met ander inkomen krijgt u dus minder bijstand. Kinderbijslag, kindgebonden budget en toeslagen telt u niet mee.
+              Die rekent de rekenhulp zelf uit.
+            </p>
+            <p className="bron-blok">
+              Bron: <Bron citaat={CITATEN.pw32} />, <Bron citaat={CITATEN.alimentatie} />
+            </p>
+          </>
+        }
+        waarde={f.beantwoord.heeftAnderInkomen ? f.heeftAnderInkomen ? "ja" : "nee" : ""}
+        onChange={metAntwoord("heeftAnderInkomen", (v) => zet("heeftAnderInkomen", v === "ja"))}
+        fout={fouten.heeftAnderInkomen}
+        opties={[
+          ["nee", "Nee"],
+          ["ja", "Ja"],
+        ]}
+      />
+      {f.heeftAnderInkomen && (
+        <div className="groep-velden">
+          <p className="uitleg-paar">Vul in wat u heeft. Heeft u iets niet? Laat het vak leeg.</p>
+          <Veld
+            id="partneralimentatie"
+            voorbeeld="bijv. 300"
+            label="Partneralimentatie per maand (wat u ontvangt)"
+            hint={
+              <>
+                <p>Alimentatie voor uzelf, van uw ex-partner. Over dit bedrag betaalt u nog belasting. De rekenhulp trekt die er zelf af.</p>
+                <p className="bron-blok">
+                  Bron: <Bron citaat={CITATEN.pw31lid3} />
+                </p>
+              </>
+            }
+            waarde={f.partneralimentatie}
+            onChange={(v) => zet("partneralimentatie", v)}
+            fout={fouten.partneralimentatie}
+            voorvoegsel="€"
+          />
+          <Veld
+            id="anderInkomen"
+            voorbeeld="bijv. 250"
+            label={f.leefvorm === "paar" ? "Ander inkomen per maand van u en uw partner samen (wat op uw rekening komt)" : "Ander inkomen per maand (wat op uw rekening komt)"}
+            waarde={f.anderInkomen}
+            onChange={(v) => zet("anderInkomen", v)}
+            fout={fouten.anderInkomen}
+            voorvoegsel="€"
+          />
+        </div>
+      )}
+
 
       {f.werktNu && (
         <Keuze

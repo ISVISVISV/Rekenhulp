@@ -220,11 +220,12 @@ Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huur
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
 Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
-Bekijk de 11 aannames
+Bekijk de 12 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.
 Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.
+Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
@@ -241,14 +242,14 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 1.100 netto per 4 weken.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 20 uur, Vanaf maand 7
@@ -464,11 +465,12 @@ Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huur
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
 Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
-Bekijk de 11 aannames
+Bekijk de 12 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.
 Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.
+Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
@@ -485,14 +487,14 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 1.100 netto per 4 weken.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 28 uur
@@ -699,11 +701,12 @@ Minimum-inkomensijkpunt eenpersoonshuishouden (jaarinkomen, art. 3 Regeling huur
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, eenpersoons (art. 21 lid 2 Wht): 27% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
 Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Waar deze berekening van uitgaat
-Bekijk de 9 aannames
+Bekijk de 10 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.
 Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.
+Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
@@ -718,12 +721,12 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 1.100 netto per 4 weken. U heeft de urenschuif verschoven naar 28 uur.
+Ander inkomennee
 Kosten per maandgeen ingevuld

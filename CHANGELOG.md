@@ -8,6 +8,9 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Leidenwerkt
 
+- Stap 3 heet nu "Werk en inkomen". De vragen over het werk van de partner en over ander inkomen staan daar, onder eigen kopjes. Stap 1 gaat alleen nog over u, uw partner en de kinderen (besluit 46).
+- Het loon van de partner vult u in zoals uw eigen loon: bruto of netto, per maand, week, 4 weken of uur. Bij een uurloon ook de uren en of het vakantiegeld er al in zit. De tabel en de afdruk tonen het zo ook.
+- Bij een netto loon per 4 weken staat nu ook de uitleg "13 keer per jaar loon".
 - Tabel "Zo is het bedrag opgebouwd": zonder bijstand vangt het netto loon het afrondingsverschil op, en anders het loon van de partner of het andere inkomen. "U houdt over" verspringt dan niet meer met € 1 op de urenschuif.
 - Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting.
 - Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.

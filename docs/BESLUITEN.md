@@ -30,7 +30,7 @@ De keuzes die het hele project vormen, met de reden. Wie iets wil veranderen, le
 
 Kort, met waar het meer staat. De volledige tekst staat in de geschiedenis van dit bestand (tot 29 november 2026).
 
-- **16.** Kinderalimentatie staat bij de kinderen, als ja/nee-vraag met daarna het bedrag. Ander inkomen staat boven de kinderen.
+- **16.** Kinderalimentatie staat bij de kinderen, als ja/nee-vraag met daarna het bedrag. Ander inkomen staat in stap 3 (besluit 46).
 - **17.** Staat de urenschuif op een ander aantal uren dan het ingevulde loon, dan noemt de zin onder de tabel beide urenaantallen.
 - **18.** Een stap in delen heeft een kop met een streep over de hele breedte erboven ("Kinderen", "Uw werk nu").
 - **19.** Leidengeldwijzer werkt ook met de AOW-leeftijd: grenzen uit art. 22 Pw, en de AIO-aanvulling van de SVB in plaats van bijstand. Zie RECHT.md.
@@ -63,3 +63,4 @@ Kort, met waar het meer staat. De volledige tekst staat in de geschiedenis van d
 - **45.** Het jaar waarin iemand gaat werken (4 december 2026, #239). Geen startdatum: het werk begint de maand na het invullen. Eén klein blok bij de melding over Dienst Toeslagen, geen tweede berekening (besluit 9). Alleen het jaarinkomen voor de toeslagen en wat dat betekent: terugbetalen of geld terugkrijgen. Geen belasting en geen kinderopvangtoeslag. Met de voorwaarde dat het inkomen eerder dit jaar ongeveer hetzelfde was. In december geen blok. Aangevuld op 4 december 2026 (#239):
   - De maand van invullen is een apart gegeven, los van `invoer.datum` (de rekendatum, die kan terugvallen op 31 december). In de audit vast, zoals `zetVandaag`. Nooit `new Date()` in de rekenkern.
   - Officiële toetsing (besluit 38): een proefpersoon met werk vanaf halverwege het jaar, met een vaste maand van invullen.
+- **46.** Stap 3 van Leidenwerkt heet "Werk en inkomen" (4 december 2026, #251). Stap 1 gaat over wie er in het huishouden is, stap 3 over het inkomen. Volgorde in stap 3: uw werk nu, "Werk van uw partner", "Ander inkomen", dan het werk dat u overweegt. Het loon van de partner wordt gevraagd zoals het eigen loon (bruto of netto, per maand, week, 4 weken of uur). De uren van de partner alleen bij een uurloon, want voor de partner is er geen urenschuif. Leidengeldwijzer houdt één netto maandbedrag voor de partner.

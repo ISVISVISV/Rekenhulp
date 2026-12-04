@@ -179,6 +179,65 @@ function brutoJaarloon(w: Werk | undefined): Bedrag {
   return eigenBrutoJaarExcl(w).times(vg.plus(1)).plus(w?.bijbaan ? brutoJaarloon(w.bijbaan) : NUL);
 }
 
+/**
+ * De stappen en aannames bij het netto loon, voor uzelf of voor de partner: hoe het ingevulde loon
+ * naar bruto per maand gaat, het vakantiegeld, de belasting en de kortingen.
+ */
+function loonStappen(
+  l: Lezer,
+  werk: Werk | undefined,
+  r: LoonUitkomst,
+  bruto: Bedrag,
+  stap: (tekst: string, bedrag?: Bedrag) => void,
+  aanname: (tekst: string) => void,
+  partner: boolean,
+): void {
+  const van = partner ? " voor uw partner" : "";
+    if (werk?.nettoVierwekenloon !== undefined) stap(`Netto loon per 4 weken dat u invulde${van}`, D(werk.nettoVierwekenloon));
+    if (werk?.nettoWeekloon !== undefined) stap(`Netto loon per week dat u invulde${van}`, D(werk.nettoWeekloon));
+    if (werk?.nettoMaandloon !== undefined) {
+      stap(
+        werk.nettoWeekloon !== undefined
+          ? "Omgerekend naar een maand (× 52 / 12), zonder vakantiegeld"
+          : werk.nettoVierwekenloon !== undefined
+            ? "Omgerekend naar een maand (× 13 / 12), zonder vakantiegeld"
+            : `Netto maandloon dat u invulde${van} (zonder vakantiegeld)`,
+        D(werk.nettoMaandloon),
+      );
+      // Met de urenschuif schaalt het bruto loon mee, niet het netto loon: over meer loon betaalt u
+      // verhoudingsgewijs meer belasting. Daarom eerst het bruto loon bij de ingevulde uren.
+      const f = D(werk.urenFactor ?? 1);
+      if (!f.eq(1)) stap("Teruggerekend naar bruto, bij de uren die u invulde", eigenBrutoJaarExcl(werk).div(12).div(f));
+      aanname(partner ? "U vulde het netto loon van uw partner in. De rekenhulp rekent dat terug naar bruto. Het echte bruto loon kan iets anders zijn." : "U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.");
+    }
+    if (werk?.brutoVierwekenloon !== undefined) stap("Bruto loon per 4 weken", D(werk.brutoVierwekenloon).times(werk.urenFactor ?? 1));
+    if (werk?.brutoWeekloon !== undefined) stap("Bruto loon per week", D(werk.brutoWeekloon).times(werk.urenFactor ?? 1));
+    if (werk?.brutoUurloon !== undefined) stap(`Bruto uurloon dat u invulde${van}`, D(werk.brutoUurloon));
+    stap("Bruto loon per maand (gemiddeld, zonder vakantiegeld)", brutoMaandloon(werk));
+    if (werk?.vakantiegeld === undefined || D(werk.vakantiegeld).gt(0)) l.breuk("wml.vakantiebijslag");
+    stap(
+      `Vakantiegeld per maand (gemiddeld, ${vgVan(werk).times(100).toString().replace(".", ",")}% van het bruto loon)`,
+      bruto.div(12).minus(brutoMaandloon(werk)),
+    );
+    if (werk?.vakantiegeldOnzeker) {
+      aanname(partner ? "U wist niet of het vakantiegeld al in het uurloon van uw partner zit. Er is gerekend met vakantiegeld erbij. Zit het er al in (all-in), dan is het netto loon van uw partner iets lager dan hier staat." : "U wist niet of het vakantiegeld al in uw uurloon zit. Er is gerekend met vakantiegeld erbij. Zit het er al in (all-in), dan houdt u iets minder over dan hier staat.");
+    }
+    if (werk?.vakantiegeld === 0) aanname(partner ? "U gaf aan dat het vakantiegeld al in het uurloon van uw partner zit (all-in). Er is daarom geen vakantiegeld bij opgeteld." : "U gaf aan dat het vakantiegeld al in uw uurloon zit (all-in). Er is daarom geen vakantiegeld bij opgeteld.");
+    stap("Loonbelasting en premies per maand", r.belasting.div(12));
+    stap("Korting daarop: algemene heffingskorting per maand", r.ahk.div(12));
+    stap("Korting daarop: arbeidskorting per maand", r.arbeidskorting.div(12));
+    stap(partner ? "Uw partner betaalt per maand aan belasting en premies" : "U betaalt per maand aan belasting en premies", r.heffing.div(12));
+    stap("Netto per maand (gemiddeld, inclusief vakantiegeld)", r.nettoJaar.div(12));
+    aanname("Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.");
+    if (werk?.brutoVierwekenloon !== undefined || werk?.nettoVierwekenloon !== undefined) {
+      aanname(partner ? "Bij een vierwekenloon krijgt uw partner 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand." : "Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.");
+    }
+    if (werk?.brutoWeekloon !== undefined || werk?.nettoWeekloon !== undefined) {
+      aanname(partner ? "Bij een weekloon krijgt uw partner 52 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand." : "Bij een weekloon krijgt u 52 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.");
+    }
+    aanname(partner ? "Het netto loon is berekend over een heel jaar. Op de loonstrook van uw partner kan het een paar euro anders zijn." : "Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.");
+}
+
 /** Bedrag P: de loonheffingskorting die op het loon naast de bijstand al benut is. Zonder loon nul. */
 function loonErnaast(l: Lezer, w: Werk | undefined): Bedrag {
   const bruto = brutoJaarloon(w);
@@ -225,49 +284,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
       const r = nettoLoon(l, bruto, pensioenJaar(werk));
       kern.loon = r;
       kern.nettoMaand = r.nettoJaar.div(12);
-      if (werk?.nettoVierwekenloon !== undefined) stap("Netto loon per 4 weken dat u invulde", D(werk.nettoVierwekenloon));
-      if (werk?.nettoWeekloon !== undefined) stap("Netto loon per week dat u invulde", D(werk.nettoWeekloon));
-      if (werk?.nettoMaandloon !== undefined) {
-        stap(
-          werk.nettoWeekloon !== undefined
-            ? "Omgerekend naar een maand (× 52 / 12), zonder vakantiegeld"
-            : werk.nettoVierwekenloon !== undefined
-              ? "Omgerekend naar een maand (× 13 / 12), zonder vakantiegeld"
-              : "Netto maandloon dat u invulde (zonder vakantiegeld)",
-          D(werk.nettoMaandloon),
-        );
-        // Met de urenschuif schaalt het bruto loon mee, niet het netto loon: over meer loon betaalt u
-        // verhoudingsgewijs meer belasting. Daarom eerst het bruto loon bij de ingevulde uren.
-        const f = D(werk.urenFactor ?? 1);
-        if (!f.eq(1)) stap("Teruggerekend naar bruto, bij de uren die u invulde", eigenBrutoJaarExcl(werk).div(12).div(f));
-        aanname("U vulde netto loon in. De rekenhulp rekent dat terug naar bruto. Uw echte bruto loon kan iets anders zijn.");
-      }
-      if (werk?.brutoVierwekenloon !== undefined) stap("Bruto loon per 4 weken", D(werk.brutoVierwekenloon).times(werk.urenFactor ?? 1));
-      if (werk?.brutoWeekloon !== undefined) stap("Bruto loon per week", D(werk.brutoWeekloon).times(werk.urenFactor ?? 1));
-      if (werk?.brutoUurloon !== undefined) stap("Bruto uurloon dat u invulde", D(werk.brutoUurloon));
-      stap("Bruto loon per maand (gemiddeld, zonder vakantiegeld)", brutoMaandloon(werk));
-      if (werk?.vakantiegeld === undefined || D(werk.vakantiegeld).gt(0)) l.breuk("wml.vakantiebijslag");
-      stap(
-        `Vakantiegeld per maand (gemiddeld, ${vgVan(werk).times(100).toString().replace(".", ",")}% van het bruto loon)`,
-        bruto.div(12).minus(brutoMaandloon(werk)),
-      );
-      if (werk?.vakantiegeldOnzeker) {
-        aanname("U wist niet of het vakantiegeld al in uw uurloon zit. Er is gerekend met vakantiegeld erbij. Zit het er al in (all-in), dan houdt u iets minder over dan hier staat.");
-      }
-      if (werk?.vakantiegeld === 0) aanname("U gaf aan dat het vakantiegeld al in uw uurloon zit (all-in). Er is daarom geen vakantiegeld bij opgeteld.");
-      stap("Loonbelasting en premies per maand", r.belasting.div(12));
-      stap("Korting daarop: algemene heffingskorting per maand", r.ahk.div(12));
-      stap("Korting daarop: arbeidskorting per maand", r.arbeidskorting.div(12));
-      stap("U betaalt per maand aan belasting en premies", r.heffing.div(12));
-      stap("Netto per maand (gemiddeld, inclusief vakantiegeld)", r.nettoJaar.div(12));
-      aanname("Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.");
-      if (werk?.brutoVierwekenloon !== undefined) {
-        aanname("Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.");
-      }
-      if (werk?.brutoWeekloon !== undefined || werk?.nettoWeekloon !== undefined) {
-        aanname("Bij een weekloon krijgt u 52 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.");
-      }
-      aanname("Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.");
+      loonStappen(l, werk, r, bruto, stap, aanname, false);
       if (werk?.bijbaan) {
         stap("Waarvan het extra werk, bruto per maand (zonder vakantiegeld)", brutoMaandloon(werk.bijbaan));
         aanname("Met twee banen is de belasting berekend over het totaal, zoals bij de belastingaangifte. Op de loonstroken kan het anders verdeeld zijn, omdat maar één werkgever de heffingskorting toepast.");
@@ -278,14 +295,13 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
 
   if (paar) {
     posten.push(
-      maakPost(regels, datum, "loon_partner", "Netto loon partner", "inkomen", ({ l, stap }) => {
+      maakPost(regels, datum, "loon_partner", "Netto loon partner", "inkomen", ({ l, stap, aanname }) => {
         const bruto = brutoJaarloon(partnerWerk);
         if (bruto.isZero()) return null;
         const r = nettoLoon(l, bruto, pensioenJaar(partnerWerk));
         kern.loonPartner = r;
         kern.nettoPartnerMaand = r.nettoJaar.div(12);
-        stap("Bruto loon per maand (gemiddeld, zonder vakantiegeld)", brutoMaandloon(partnerWerk));
-        stap("Netto per maand (gemiddeld, inclusief vakantiegeld)", r.nettoJaar.div(12));
+        loonStappen(l, partnerWerk, r, bruto, stap, aanname, true);
         return kern.nettoPartnerMaand;
       }),
     );
@@ -782,6 +798,7 @@ export function bereken(gegeven: Invoer, regels: RegelSet = standaardRegels): Re
     leefvorm: oorspronkelijk.leefvorm === "alleenstaande_ouder" && !oorspronkelijk.kinderen.some((k) => k.leeftijd < 18) ? "alleenstaande" : oorspronkelijk.leefvorm,
     huidigWerk: metBruto(oorspronkelijk.huidigWerk, regels, oorspronkelijk.datum),
     nieuwWerk: metBruto(oorspronkelijk.nieuwWerk, regels, oorspronkelijk.datum)!,
+    partner: oorspronkelijk.partner && { ...oorspronkelijk.partner, werk: metBruto(oorspronkelijk.partner.werk, regels, oorspronkelijk.datum) },
   };
   const huidigePosten = situatie(invoer, regels, "huidig", invoer.huidigWerk, invoer.huidigeVrijlating ?? "geen");
   const werkPosten = situatie(invoer, regels, "werk", invoer.nieuwWerk, invoer.vrijlatingFase);
@@ -1219,22 +1236,28 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
     });
   }
   // Alleen als er bijstand overblijft: zonder bijstand valt er niets te verrekenen.
-  if ((invoer.nieuwWerk.brutoVierwekenloon !== undefined || invoer.nieuwWerk.nettoVierwekenloon !== undefined) && bijstandWerk && bijstandWerk.gt(0)) {
+  // Bij het werk van uzelf of van uw partner (art. 45 Pw: de gemeente kijkt per maand).
+  const vierweken = (w: Werk | undefined) => w?.brutoVierwekenloon !== undefined || w?.nettoVierwekenloon !== undefined;
+  const week = (w: Werk | undefined) => w?.brutoWeekloon !== undefined || w?.nettoWeekloon !== undefined;
+  const wie = (eigen: boolean, partner: boolean) => (eigen && partner ? "U en uw partner krijgen" : partner ? "Uw partner krijgt" : "U krijgt");
+  const eigen4 = vierweken(invoer.nieuwWerk);
+  const partner4 = vierweken(invoer.partner?.werk);
+  if ((eigen4 || partner4) && bijstandWerk && bijstandWerk.gt(0)) {
     uit.push({
       soort: "waarschuwing",
       kop: "Loon per 4 weken",
       bron: CITATEN.pw45,
-      tekst:
-        "U krijgt 13 keer per jaar loon. Eén keer per jaar krijgt u twee keer loon in dezelfde maand. In die maand krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.",
+      tekst: `${wie(eigen4, partner4)} 13 keer per jaar loon. Eén keer per jaar ${partner4 ? "komt er" : "krijgt u"} twee keer loon in dezelfde maand. In die maand krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.`,
     });
   }
-  if ((invoer.nieuwWerk.brutoWeekloon !== undefined || invoer.nieuwWerk.nettoWeekloon !== undefined) && bijstandWerk && bijstandWerk.gt(0)) {
+  const eigenWeek = week(invoer.nieuwWerk);
+  const partnerWeek = week(invoer.partner?.werk);
+  if ((eigenWeek || partnerWeek) && bijstandWerk && bijstandWerk.gt(0)) {
     uit.push({
       soort: "waarschuwing",
       kop: "Loon per week",
       bron: CITATEN.pw45,
-      tekst:
-        "U krijgt elke week loon. In sommige maanden krijgt u 5 keer loon in plaats van 4. In die maanden krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.",
+      tekst: `${wie(eigenWeek, partnerWeek)} elke week loon. In sommige maanden ${partnerWeek ? "komt er" : "krijgt u"} 5 keer loon in plaats van 4. In die maanden krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.`,
     });
   }
   // Bovenaan wat iemand moet doen, dan wat er verandert of vervalt, dan wat blijft.

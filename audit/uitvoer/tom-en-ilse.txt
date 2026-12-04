@@ -122,17 +122,38 @@ Netto loon partner
 Nu
 Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 € 450,00
+Vakantiegeld per maand (gemiddeld, 8% van het bruto loon)
+€ 36,00
+Loonbelasting en premies per maand
+€ 173,75
+Korting daarop: algemene heffingskorting per maand
+€ 259,58
+Korting daarop: arbeidskorting per maand
+€ 40,45
+Uw partner betaalt per maand aan belasting en premies
+€ 0,00
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 486,00
 Met dit werk
 Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 € 450,00
+Vakantiegeld per maand (gemiddeld, 8% van het bruto loon)
+€ 36,00
+Loonbelasting en premies per maand
+€ 173,75
+Korting daarop: algemene heffingskorting per maand
+€ 259,58
+Korting daarop: arbeidskorting per maand
+€ 40,45
+Uw partner betaalt per maand aan belasting en premies
+€ 0,00
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 486,00
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
+Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
 Norm voor gehuwden of samenwonenden
@@ -234,11 +255,12 @@ Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens
 Minimum-inkomensijkpunt meerpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 31.500 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, meerpersoons (art. 21 lid 2 Wht): 22% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
 Waar deze berekening van uitgaat
-Bekijk de 12 aannames
+Bekijk de 13 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
+Het netto loon is berekend over een heel jaar. Op de loonstrook van uw partner kan het een paar euro anders zijn.
 Uw partner werkt korter dan 6 maanden naast de bijstand. Daarom mag uw partner ook een deel van het loon houden. De rekenhulp neemt aan dat die 6 maanden tegelijk lopen met de eerste periode van uw nieuwe werk.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
@@ -257,15 +279,15 @@ HUISHOUDEN
 Huishoudenmet partner
 Geboren01-06-1985
 Partner geboren01-06-1987
-Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 820 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk32 uur per week, € 2.300 bruto per maand.
+Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -390,17 +412,38 @@ Netto loon partner
 Nu
 Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 € 450,00
+Vakantiegeld per maand (gemiddeld, 8% van het bruto loon)
+€ 36,00
+Loonbelasting en premies per maand
+€ 173,75
+Korting daarop: algemene heffingskorting per maand
+€ 259,58
+Korting daarop: arbeidskorting per maand
+€ 40,45
+Uw partner betaalt per maand aan belasting en premies
+€ 0,00
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 486,00
 Met dit werk
 Bruto loon per maand (gemiddeld, zonder vakantiegeld)
 € 450,00
+Vakantiegeld per maand (gemiddeld, 8% van het bruto loon)
+€ 36,00
+Loonbelasting en premies per maand
+€ 173,75
+Korting daarop: algemene heffingskorting per maand
+€ 259,58
+Korting daarop: arbeidskorting per maand
+€ 40,45
+Uw partner betaalt per maand aan belasting en premies
+€ 0,00
 Netto per maand (gemiddeld, inclusief vakantiegeld)
 € 486,00
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
 Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
+Vakantiegeld (vakantiebijslag) als deel van het brutoloon, ten minste (art. 15 lid 1 Wml): 8% (Wet minimumloon en minimumvakantiebijslag art. 15 (wetten.overheid.nl, versie 1 juli 2026))
 Bijstand
 Nu
 Norm voor gehuwden of samenwonenden
@@ -496,11 +539,12 @@ Vergoeding van het deel van de huur tussen aftoppingsgrens en maximale huurgrens
 Minimum-inkomensijkpunt meerpersoonshuishouden (jaarinkomen, art. 3 Regeling huurtoeslaggrenzen 2026): € 31.500 per jaar (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Afbouwpercentage (per jaar) van het rekeninkomen boven het minimum-inkomensijkpunt, meerpersoons (art. 21 lid 2 Wht): 22% (Wet op de huurtoeslag art. 21 (wetten.overheid.nl, versie 1 januari 2026))
 Waar deze berekening van uitgaat
-Bekijk de 12 aannames
+Bekijk de 13 aannames
 De berekening gaat uit van een volledige maand in elke situatie, niet van de overgangsmaanden.
 'U houdt over' is wat binnenkomt, min de kosten van het werk en de kinderopvang. Vaste lasten zoals huur, zorgpremie en energie zijn er nog niet af. Die betaalt u met en zonder werk, dus voor het verschil maken ze niet uit.
 Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
+Het netto loon is berekend over een heel jaar. Op de loonstrook van uw partner kan het een paar euro anders zijn.
 Voor het loon van uw partner is in deze periode geen vrijlating meegerekend.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
@@ -519,13 +563,13 @@ HUISHOUDEN
 Huishoudenmet partner
 Geboren01-06-1985
 Partner geboren01-06-1987
-Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 820 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk32 uur per week, € 2.300 bruto per maand.
+Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
+Ander inkomennee
 Kosten per maandgeen ingevuld
