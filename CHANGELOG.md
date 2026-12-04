@@ -8,6 +8,7 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Leidenwerkt
 
+- Tabel "Zo is het bedrag opgebouwd": zonder bijstand vangt het netto loon het afrondingsverschil op, en anders het loon van de partner of het andere inkomen. "U houdt over" verspringt dan niet meer met € 1 op de urenschuif.
 - Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.
 
 ## 0.9.0 – 1 december 2026
