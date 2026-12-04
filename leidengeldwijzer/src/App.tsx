@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { CITATEN, Lezer, euro, sociaalMinimum, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
 import { Bron, Datum, Keuze, Kopvlak, PartnerUitleg, Printknop, TOESLAGPARTNER, Vangnet, Voortgang, Veld, Vinkjes } from "@rekenhulp/ui";
 import { aowVan, bedragId, bedragSoorten, metAow, soortOpties, bijIemandAnders, controleer, naarInvoer, infoVan, rekendatum, vraagBewoners, vraagWerkNaastBijstand, vraagAantal, vraagAnderen, vraagInkomenKind, vraagOpvang, naarOpvang, type KindInfo, leegFormulier, minderjarigen, soortenId, uitkeringId, vraagHuur, vraagUitkering, vraagInkomen, vraagLangLaag, vraagStudie, vraagStudiePartner, vraagToeslagpartner, type Fouten, type Formulier, type InkomenVelden } from "./formulier.ts";
@@ -59,12 +59,18 @@ export function App() {
     setStap(doel);
   };
   const zet = <K extends keyof Formulier>(k: K, v: Formulier[K]) => setF((oud) => ({ ...oud, [k]: v }));
+  const [foutTeller, setFoutTeller] = useState(0);
   const verder = () => {
     const nieuw = controleer(f, stap);
     setFouten(nieuw);
     if (Object.keys(nieuw).length === 0) naarStap(stap + 1);
-    else requestAnimationFrame(() => document.querySelector<HTMLElement>(".foutsamenvatting")?.focus());
+    else setFoutTeller((n) => n + 1);
   };
+  // Na "Volgende stap" met fouten gaat de focus naar de samenvatting, direct na het tonen en vóór de volgende invoer.
+  // Een requestAnimationFrame liet een gat van één beeldje, waarin nieuwe invoer kon verdwijnen (issue #244).
+  useLayoutEffect(() => {
+    if (foutTeller > 0) document.querySelector<HTMLElement>(".foutsamenvatting")?.focus();
+  }, [foutTeller]);
 
   return (
     <>

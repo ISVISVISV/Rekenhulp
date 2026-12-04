@@ -2,7 +2,7 @@
  * Leidenwerkt: het begin, de stappen van het formulier en de uitkomst.
  * Elke stap staat in een eigen bestand: StapHuishouden, StapWoning en StapWerk.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Kopvlak, Printknop, Vangnet, Voortgang } from "@rekenhulp/ui";
 import { controleer, leegFormulier, schuifSleutel, type Fouten, type Formulier } from "./formulier.ts";
 import { StapHuishouden } from "./StapHuishouden.tsx";
@@ -67,12 +67,18 @@ export function App() {
 
   const zet = <K extends keyof Formulier>(k: K, v: Formulier[K]) => setF((oud) => ({ ...oud, [k]: v }));
 
+  const [foutTeller, setFoutTeller] = useState(0);
   const verder = () => {
     const nieuw = controleer(f, stap);
     setFouten(nieuw);
     if (Object.keys(nieuw).length === 0) naarStap(stap + 1);
-    else requestAnimationFrame(() => document.querySelector<HTMLElement>(".foutsamenvatting")?.focus());
+    else setFoutTeller((n) => n + 1);
   };
+  // Na "Volgende stap" met fouten gaat de focus naar de samenvatting, direct na het tonen en vóór de volgende invoer.
+  // Een requestAnimationFrame liet een gat van één beeldje, waarin nieuwe invoer kon verdwijnen (issue #244).
+  useLayoutEffect(() => {
+    if (foutTeller > 0) document.querySelector<HTMLElement>(".foutsamenvatting")?.focus();
+  }, [foutTeller]);
 
   return (
     <>
