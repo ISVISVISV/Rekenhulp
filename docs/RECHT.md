@@ -40,7 +40,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Vermogen bijstand | geverifieerd | ontbrekend |
 | Studietoeslag | geverifieerd | ontbrekend |
 | Loonheffing en kortingen | geverifieerd | – |
-| Zorgtoeslag | geverifieerd | 3 geverifieerd, 4 ontbrekend |
+| Zorgtoeslag | geverifieerd | 6 geverifieerd, 1 ontbrekend |
 | Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
 | Kindgebonden budget | geverifieerd | 2 geverifieerd, 7 ontbrekend |
 | Kinderbijslag | geverifieerd | – |
