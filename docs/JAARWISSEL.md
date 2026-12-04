@@ -54,6 +54,7 @@ Lees bij elke nieuwe publicatie of er ook een voorwaarde, uitzondering of rekenv
 - Voor 2027 staat er al een punt klaar in [PLANNING.md](PLANNING.md): de toeslagpartner volgens art. 3 Awir verandert. Beslis met de beheerder of Leidengeldwijzer daar een vraag voor krijgt.
 - Een regel die met de wet vervalt (zoals de oude vrijlatingen n, r en y per 2027), krijgt `vervalt: true` in de regeldata. Zonder die markering ziet `RegelSet.rekendatum` hem als ontbrekend en rekent de app met de dag ervoor.
 - Verandert de periode van de vrijlating, dan volgen de vragen en de uitkomst van Leidenwerkt die vanzelf (`vrijlatingMaanden` in `leidenwerkt/src/formulier.ts`). Alleen de keuze voor het oude onderdeel n noemt vast "de eerste 6 maanden".
+- Kijk of de Belastingdienst een nieuwe brochure "Rekenregels en handleiding loonheffingen over bijstandsuitkeringen" heeft voor het nieuwe jaar. De brochure van 2024 geldt volgens de Belastingdienst voor 2025 en 2026. Klopt Q = max(0, AHK − P) nog (RECHT.md, "Bijstand naast werk")?
 - Een gewijzigde regel hoort in de rekenkern, met tests en met een ingangsdatum (zie `packages/rekenkern/src/regimes.ts`).
 - Leg de bron vast in [RECHT.md](RECHT.md).
 - Verandert daardoor wat gebruikers zien: vraag dan eerst de beheerder (zie AGENTS.md).

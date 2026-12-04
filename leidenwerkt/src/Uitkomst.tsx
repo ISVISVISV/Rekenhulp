@@ -682,20 +682,23 @@ function eersteJaarUitPerioden(perioden: { naam: string; verschil: string }[]): 
 /** Afronden op hele euro's, zoals euro(…, true): een halve euro naar boven. */
 const heel = (x: string) => D(x).toDecimalPlaces(0, 4);
 
+/** De rijen die het afrondingsverschil mogen opvangen, in deze volgorde (issue #246). Nooit een toeslag of kosten. */
+const SLUITPOSTEN = ["bijstand", "loon", "loon_partner", "ander_inkomen"];
+
 /**
- * De bedragen per rij zoals de tabel ze toont, op hele euro's. Elke rij wordt afgerond, behalve de bijstand:
- * die vult aan tot de norm (plus wat u mag houden), dus die neemt het afrondingsverschil van de andere rijen
- * op. Dan is "U houdt over" precies het afgeronde totaal, en verspringt het niet met € 1 als de urenschuif
- * een uur verschuift terwijl er in werkelijkheid niets verandert.
+ * De bedragen per rij zoals de tabel ze toont, op hele euro's. Elke rij wordt afgerond, behalve één sluitpost:
+ * de eerste van SLUITPOSTEN die niet nul is. Die neemt het afrondingsverschil van de andere rijen op. Dan is
+ * "U houdt over" precies het afgeronde totaal, en verspringt het niet met € 1 als de urenschuif een uur
+ * verschuift terwijl er in werkelijkheid niets verandert. De bijstand gaat voor, want die vult aan tot de norm.
  */
 function tabelBedragen(r: Resultaat, s: Resultaat["huidig"]): Map<string, ReturnType<typeof D>> {
   const posten = s.posten.filter((p) => p.perMaand !== null && !r.nietMeegenomen.some((n) => n.id === p.id));
   const uit = new Map(posten.map((p) => [p.id, heel(p.perMaand!)]));
-  const bijstand = posten.find((p) => p.id === "bijstand");
-  if (bijstand && !D(bijstand.perMaand!).isZero()) {
+  const sluitpost = SLUITPOSTEN.map((id) => posten.find((p) => p.id === id)).find((p) => p && !D(p.perMaand!).isZero());
+  if (sluitpost) {
     const totaal = heel(posten.reduce((t, p) => t.plus(D(p.perMaand!)), D(0)).toFixed(2));
-    const rest = posten.filter((p) => p.id !== "bijstand").reduce((t, p) => t.plus(uit.get(p.id)!), D(0));
-    uit.set("bijstand", totaal.minus(rest));
+    const rest = posten.filter((p) => p.id !== sluitpost.id).reduce((t, p) => t.plus(uit.get(p.id)!), D(0));
+    uit.set(sluitpost.id, totaal.minus(rest));
   }
   return uit;
 }

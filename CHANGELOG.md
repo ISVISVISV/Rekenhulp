@@ -8,6 +8,7 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Leidenwerkt
 
+- Tabel "Zo is het bedrag opgebouwd": zonder bijstand vangt het netto loon het afrondingsverschil op, en anders het loon van de partner of het andere inkomen. "U houdt over" verspringt dan niet meer met € 1 op de urenschuif.
 - Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting.
 - Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.
 
