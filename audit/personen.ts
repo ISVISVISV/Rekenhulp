@@ -85,8 +85,8 @@ export const PERSONEN: Persoon[] = [
     naam: "Tom en Ilse: stel, Ilse werkt kort, Tom 32 uur",
     f: formulier({ leefvorm: "paar", geboren: "01-06-1985", partnerGeboren: "01-06-1987", partnerWerkt: true, partnerBruto: "450", partnerWerktAl: "kort", ...huur("820"), per: "maand", loon: "2300", uren: "32" }),
     omwegen: [{ naam: "eerst partner werkt niet", begin: { partnerWerkt: false }, wijzig: { partnerWerkt: true } }],
-    // "Nu" opnieuw berekend op 26 november 2026: geen loonheffingskorting over de bijstand naast werk (docs/RECHT.md, deel 1, hoofdstuk 4).
-    // Alleen in maand 1 tot en met 6 (fase start): daarna is de bijstand lager en het inkomen anders (€ 29.780). Daarvoor is geen proefberekening.
+    // "Nu" opnieuw berekend op 4 december 2026: heffingskorting over de bijstand naast werk met Q = max(0, AHK − P) (docs/RECHT.md, deel 1, hoofdstuk 4, #240).
+    // Alleen in maand 1 tot en met 6 (fase start): daarna is de bijstand lager en het inkomen anders (€ 28.177). Daarvoor is geen proefberekening.
     verwacht: [
       { onderdeel: "Zorgtoeslag", situatie: "nu", waarde: 238, bron: PROEF_HK, fase: "start" },
       { onderdeel: "Zorgtoeslag", situatie: "met_werk", waarde: 179, bron: PROEF },
