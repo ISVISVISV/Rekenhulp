@@ -58,21 +58,38 @@ export function Uitkomst({
   // Werkt iemand al korter dan 6 maanden, dan is een deel van de eerste periode al voorbij. Hoeveel, weet de
   // rekenhulp niet; daarom geen "maand 1 t/m 6" en geen bedrag voor de eerste 12 maanden.
   const alBezig = f.werktNu && f.werktAl === "kort";
-  const periodes = useMemo(() => {
-    const samen = samenvoegen(uitleg.periodes, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
-    return alBezig
-      ? samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p))
-      : samen;
-  }, [uitleg, f, uren, datum, alBezig]);
   // Wie al 6 maanden of langer werkt, zit in de periode na de eerste vrijlating: de uitleg volgt de berekening.
   const vast = vasteFase(f);
+  const periodes = useMemo(() => {
+    // Bij een vaste fase vallen de periodes ervóór weg. Anders rekent naarInvoer() "start" als "later" door, en
+    // verdwijnt "later" bij het samenvoegen (issue #253).
+    const lijst = vast ? uitleg.periodes.filter((p) => p.fase !== "start") : uitleg.periodes;
+    const samen = samenvoegen(lijst, (fase) => bereken(naarInvoer(f, { uren, fase, datum })));
+    if (alBezig) return samen.map((p, i) => (i === 0 && p.fase === "start" ? { ...p, naam: `Tot ${vrijlatingMaanden()} maanden nadat u naast de bijstand bent gaan werken` } : p));
+    // Alleenstaande ouder die al 6 maanden of langer werkt: de vrijlating onder r duurt hoogstens 30 maanden.
+    // Hoeveel daarvan al voorbij is, of de vrijlating voor u geldt, weet de rekenhulp niet. Daarom twee periodes
+    // zonder maandnummers (besluit van de beheerder, 4 december 2026).
+    const r = vast && samen.length > 1 ? samen[0].naam.match(/^Maand (\d+) t\/m (\d+)$/) : null;
+    if (r) {
+      const duur = Number(r[2]) - Number(r[1]) + 1;
+      return samen.map((p, i) =>
+        i === 0
+          ? { ...p, naam: `Met vrijlating (hoogstens ${duur} maanden)` }
+          : i === 1
+            ? { ...p, naam: "Zonder vrijlating" }
+            : p,
+      );
+    }
+    return samen;
+  }, [uitleg, f, uren, datum, alBezig, vast]);
   // Op papier staan alle meldingen uitgeklapt.
   useEffect(() => {
     const open = () => document.querySelectorAll("details.signaal").forEach((d) => ((d as HTMLDetailsElement).open = true));
     window.addEventListener("beforeprint", open);
     return () => window.removeEventListener("beforeprint", open);
   }, []);
-  const wens = vast ?? gekozenFase;
+  // Bij een vaste fase begint de keuze daar. Zijn er daarna nog periodes, dan kan de gebruiker die kiezen.
+  const wens = periodes.some((p) => p.fase === gekozenFase) ? gekozenFase : (vast ?? gekozenFase);
   const fase = periodes.some((p) => p.fase === wens) ? wens : vast ? periodes[periodes.length - 1].fase : periodes[0].fase;
   const onbekend = useMemo(() => (teruggevallen ? onbekendeOnderdelen(vandaag()) : []), [teruggevallen]);
   const r = useMemo(() => bereken(naarInvoer(f, { uren, fase, datum })), [f, uren, fase, datum]);
@@ -96,7 +113,7 @@ export function Uitkomst({
   const bijstandStart = rStart.werk.posten.find((p) => p.id === "bijstand");
   const voordeelStart = D(rStart.werk.besteedbaarPerMaand).minus(zonder.werk.besteedbaarPerMaand);
   const meerPeriodes =
-    !vasteFase(f) && periodes.length > 1 && !!bijstandStart && bijstandStart.perMaand !== null && bijstandStart.perMaand !== "0.00";
+    periodes.length > 1 && !!bijstandStart && bijstandStart.perMaand !== null && bijstandStart.perMaand !== "0.00";
   const perioden = useMemo(
     () =>
       meerPeriodes
@@ -133,7 +150,7 @@ export function Uitkomst({
       <Antwoord
         r={r}
         urenTekst={urenTekst(uren)}
-        eersteJaar={alBezig ? undefined : eersteJaar.bedrag}
+        eersteJaar={alBezig || (vast && periodes.length > 1) ? undefined : eersteJaar.bedrag}
         perioden={perioden}
         periode={perioden ? gekozen.naam : undefined}
         stoptVanaf={meerPeriodes && rVolgende && bijstandVan(rVolgende) === "0.00" ? stopmoment(volgendeNaam) : undefined}

@@ -168,4 +168,26 @@ export const PERSONEN: Persoon[] = [
   { naam: "Netto weekloon: € 300 per week, 20 uur", f: { ...basis, per: "nettoweek", loon: "300" }, uren: [32] },
   { naam: "Uitzendkracht: € 1.100 netto per 4 weken, 20 uur", f: { ...basis, per: "nettovierweken", loon: "1100" }, uren: [28] },
   { naam: "Bruto vierwekenloon: € 1.650 per 4 weken, 24 uur", f: { ...basis, per: "vierweken", loon: "1650", uren: "24" }, uren: [32] },
+  // Issue #253: werkt al 6 maanden of langer. Alleenstaande ouder met een kind onder de 12: de vrijlating onder r (hoogstens 30 maanden).
+  {
+    naam: "Esra: alleenstaande moeder, werkt al lang, ander werk",
+    f: formulier({
+      leefvorm: "alleenstaande_ouder",
+      geboren: "01-03-1990",
+      kinderen: [kind("01-03-2022")],
+      ...huur("700"),
+      werktNu: true,
+      werktAl: "lang",
+      verandering: "ander",
+      nuPer: "netto",
+      nuLoon: "600",
+      nuUren: "12",
+      per: "netto",
+      loon: "400",
+      uren: "8",
+    }),
+    uren: [8],
+  },
+  // Issue #253: medische urenbeperking en al 6 maanden of langer werk: de tekst van onderdeel y (15%), niet n (25%).
+  { naam: "Wim: medische urenbeperking, werkt al lang", f: formulier({ geboren: "01-03-1980", ...huur("650"), medisch: true, werktNu: true, werktAl: "lang", verandering: "meer", nuPer: "maand", nuLoon: "600", nuUren: "8", meerUren: "12" }), uren: [12] },
 ];
