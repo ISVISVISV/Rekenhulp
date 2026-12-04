@@ -286,18 +286,18 @@ HUISHOUDEN
 Huishoudenmet partner en kinderen
 Geboren01-03-1995
 Partner geboren01-03-1997
-Partner werktnee
 Kind 1geboren 01-03-2023
 Kind 2geboren 01-03-2007
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 880 per maand
 Inkomen kind 2€ 3.000 bruto per jaar
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
+Partner werktnee
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 24 uur, Vanaf maand 7
@@ -581,16 +581,16 @@ HUISHOUDEN
 Huishoudenmet partner en kinderen
 Geboren01-03-1995
 Partner geboren01-03-1997
-Partner werktnee
 Kind 1geboren 01-03-2023
 Kind 2geboren 01-03-2007
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 880 per maand
 Inkomen kind 2€ 3.000 bruto per jaar
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
+Partner werktnee
+Ander inkomennee
 Kosten per maandgeen ingevuld

@@ -1743,6 +1743,11 @@ exports[`snapshots van de uitleg > paar met twee kinderen, partner werkt 1`] = `
       ],
       "loon_partner": [
         "Bruto loon per maand (gemiddeld, zonder vakantiegeld): 900.00",
+        "Vakantiegeld per maand (gemiddeld, 8% van het bruto loon): 72.00",
+        "Loonbelasting en premies per maand: 347.49",
+        "Korting daarop: algemene heffingskorting per maand: 259.58",
+        "Korting daarop: arbeidskorting per maand: 80.91",
+        "Uw partner betaalt per maand aan belasting en premies: 7.00",
         "Netto per maand (gemiddeld, inclusief vakantiegeld): 965.00",
       ],
       "zorgtoeslag": [
@@ -1792,6 +1797,11 @@ exports[`snapshots van de uitleg > paar met twee kinderen, partner werkt 1`] = `
       ],
       "loon_partner": [
         "Bruto loon per maand (gemiddeld, zonder vakantiegeld): 900.00",
+        "Vakantiegeld per maand (gemiddeld, 8% van het bruto loon): 72.00",
+        "Loonbelasting en premies per maand: 347.49",
+        "Korting daarop: algemene heffingskorting per maand: 259.58",
+        "Korting daarop: arbeidskorting per maand: 80.91",
+        "Uw partner betaalt per maand aan belasting en premies: 7.00",
         "Netto per maand (gemiddeld, inclusief vakantiegeld): 965.00",
       ],
       "zorgtoeslag": [

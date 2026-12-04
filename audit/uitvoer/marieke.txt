@@ -186,12 +186,12 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1982
-Ander inkomennee
 WONING
 Woninginstelling met zorg of begeleiding
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk8 uur per week, € 13,80 bruto per uur, vakantiegeld apart.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 8 uur, Vanaf maand 7
@@ -377,10 +377,10 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1982
-Ander inkomennee
 WONING
 Woninginstelling met zorg of begeleiding
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk8 uur per week, € 13,80 bruto per uur, vakantiegeld apart.
+Ander inkomennee
 Kosten per maandgeen ingevuld

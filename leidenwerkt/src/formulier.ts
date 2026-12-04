@@ -45,7 +45,11 @@ export interface Formulier {
   partnerWerkt: boolean;
   /** Vanaf 2027: is de partner ook toeslagpartner (art. 3 Awir)? */
   toeslagpartner: boolean;
-  partnerBruto: string;
+  /** Het loon van de partner, op dezelfde manier als het eigen loon. Uren alleen bij een uurloon. */
+  partnerPer: LoonPerKeuze;
+  partnerLoon: string;
+  partnerUren: string;
+  partnerAllIn: AllIn;
   /** Hoe lang de partner al naast de bijstand werkt: bepaalt of het loon van de partner een vrijlating heeft. */
   partnerWerktAl: "" | "kort" | "lang";
   kinderen: KindVeld[];
@@ -105,7 +109,10 @@ export const leegFormulier: Formulier = {
   partnerGeboren: legeDatum(),
   partnerWerkt: false,
   toeslagpartner: true,
-  partnerBruto: "",
+  partnerPer: "",
+  partnerLoon: "",
+  partnerUren: "",
+  partnerAllIn: "",
   partnerWerktAl: "",
   kinderen: [],
   heeftAnderInkomen: false,
@@ -246,9 +253,7 @@ export function controleer(f: Formulier, stap: number): Fouten {
     const kies = "Kies Ja of Nee.";
     if (!f.beantwoord.partner) fouten.partner = kies;
     if (!f.beantwoord.heeftKinderen) fouten.heeftKinderen = kies;
-    if (f.leefvorm === "paar" && !f.beantwoord.partnerWerkt) fouten.partnerWerkt = kies;
     if (vraagToeslagpartner(f) && !f.beantwoord.toeslagpartner) fouten.toeslagpartner = kies;
-    if (!f.beantwoord.heeftAnderInkomen) fouten.heeftAnderInkomen = kies;
     if (f.kinderen.length > 0 && !f.beantwoord.krijgtKinderalimentatie) fouten.krijgtKinderalimentatie = kies;
     const geboren = (veld: string, g: Geboortedatum, min: number, maxi: number, melding: string) => {
       const fout = datumFout(g, vandaag(), veld.startsWith("kind"));
@@ -260,8 +265,6 @@ export function controleer(f: Formulier, stap: number): Fouten {
     };
     geboren("geboren", f.geboren, 21, 66, "Deze rekenhulp werkt voor mensen van 21 tot 67 jaar.");
     if (f.leefvorm === "paar") geboren("partnerGeboren", f.partnerGeboren, 21, 66, "Uw partner moet 21 tot 67 jaar zijn.");
-    if (f.leefvorm === "paar" && f.partnerWerkt) moet("partnerBruto", f.partnerBruto, 1, 20000, "Vul een bruto maandloon in.");
-    if (f.leefvorm === "paar" && f.partnerWerkt && !f.partnerWerktAl) fouten.partnerWerktAl = "Kies hoe lang uw partner al werkt.";
     if (f.leefvorm === "alleenstaande_ouder" && f.kinderen.length === 0) fouten.kinderen = "Voeg minstens één kind toe.";
     f.kinderen.forEach((k, i) => {
       geboren(`kind${i}`, k.geboren, 0, 26, "Dit kind is 27 jaar of ouder. Haal het hier weg en vul het bij de volgende stap in, bij de andere bewoners.");
@@ -274,16 +277,6 @@ export function controleer(f: Formulier, stap: number): Fouten {
         moet(`kind${i}prijs`, k.uurprijs, 1, 30, "Vul een prijs per uur in, bijvoorbeeld 11,50. Weet u het niet? Laat het vak dan leeg.", false);
       }
     });
-    if (f.heeftAnderInkomen) {
-      // Elk vak mag leeg; samen moet er wel iets ingevuld zijn.
-      const vakken: [string, string][] = [
-        ["partneralimentatie", f.partneralimentatie],
-        ["anderInkomen", f.anderInkomen],
-      ];
-      for (const [veld, tekst] of vakken) if (tekst.trim() !== "") moet(veld, tekst, 0, 10000, "Vul een bedrag per maand in, bijvoorbeeld 250.");
-      if (vakken.every(([, t]) => (getal(t) ?? 0) === 0) && !vakken.some(([v]) => fouten[v]))
-        fouten.anderInkomen = "Vul bij minstens één soort inkomen een bedrag in. Of kies Nee bij de vraag hierboven.";
-    }
     if (f.kinderen.length > 0 && f.kinderalimentatieJa) moet("kinderalimentatie", f.kinderalimentatie, 1, 10000, "Vul een bedrag per maand in, bijvoorbeeld 250.");
   }
   if (stap === 2 && metAnderen(f)) {
@@ -354,6 +347,32 @@ export function controleer(f: Formulier, stap: number): Fouten {
       fouten.straksallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
     }
     for (const v of ["reiskosten", "vergoeding", "overigeKosten"] as const) moet(v, f[v], 0, 2000, "Vul een bedrag per maand in, of laat het vak leeg.", false);
+    // Werk van de partner: hetzelfde loon als het eigen loon. Uren alleen bij een uurloon.
+    const kies = "Kies Ja of Nee.";
+    if (f.leefvorm === "paar" && !f.beantwoord.partnerWerkt) fouten.partnerWerkt = kies;
+    if (f.leefvorm === "paar" && f.partnerWerkt) {
+      if (!f.partnerPer) fouten.partnerper = "Kies welk bedrag u weet.";
+      else {
+        const [min, maxi, melding] = loonGrens(f.partnerPer);
+        moet("partnerLoon", f.partnerLoon, min, maxi, melding.replace("Vul uw ", "Vul het ").replace(/ loon per (maand|week|4 weken) in/, " loon van uw partner per $1 in").replace("Weet u uw loon", "Weet u het loon van uw partner"));
+      }
+      if (f.partnerPer === "uur") {
+        moet("partnerUren", f.partnerUren, 1, 60, "Vul het aantal uren per week in, van 1 tot en met 60.");
+        if (!f.partnerAllIn) fouten.partnerallIn = "Kies een antwoord. Weet u het niet? Kies dan 'Ik weet het niet'.";
+      }
+      if (!f.partnerWerktAl) fouten.partnerWerktAl = "Kies hoe lang uw partner al werkt.";
+    }
+    if (!f.beantwoord.heeftAnderInkomen) fouten.heeftAnderInkomen = kies;
+    if (f.heeftAnderInkomen) {
+      // Elk vak mag leeg; samen moet er wel iets ingevuld zijn.
+      const vakken: [string, string][] = [
+        ["partneralimentatie", f.partneralimentatie],
+        ["anderInkomen", f.anderInkomen],
+      ];
+      for (const [veld, tekst] of vakken) if (tekst.trim() !== "") moet(veld, tekst, 0, 10000, "Vul een bedrag per maand in, bijvoorbeeld 250.");
+      if (vakken.every(([, t]) => (getal(t) ?? 0) === 0) && !vakken.some(([v]) => fouten[v]))
+        fouten.anderInkomen = "Vul bij minstens één soort inkomen een bedrag in. Of kies Nee bij de vraag hierboven.";
+    }
   }
   return fouten;
 }
@@ -404,7 +423,7 @@ export function naarInvoer(f: Formulier, opties: { uren?: number; fase: Invoer["
     // Leeftijden op vandaag, zoals de controle van het formulier. Ook als de regels van een eerdere dag gelden.
     leeftijd: leeftijdOp(f.geboren, vandaag()) ?? 0,
     partner: paar
-      ? { leeftijd: leeftijdOp(f.partnerGeboren, vandaag()) ?? 0, werk: f.partnerWerkt ? { brutoMaandloon: getal(f.partnerBruto) ?? 0 } : undefined, werktKort: f.partnerWerkt && f.partnerWerktAl === "kort" }
+      ? { leeftijd: leeftijdOp(f.partnerGeboren, vandaag()) ?? 0, werk: f.partnerWerkt ? partnerWerk(f) : undefined, werktKort: f.partnerWerkt && f.partnerWerktAl === "kort" }
       : undefined,
     toeslagpartner: vraagToeslagpartner(f) ? f.toeslagpartner : undefined,
     kinderen,
@@ -451,6 +470,14 @@ function nieuwLoon(f: Formulier, schuif?: number) {
   const ander = loonWerk(f.per, getal(f.loon) ?? 0, getal(f.uren) ?? 0, schuif, f.allIn);
   if (f.werktNu && f.verandering === "erbij") return { ...nu(), bijbaan: ander };
   return ander;
+}
+
+/** Het werk van de partner. Zonder urenschuif: de uren tellen alleen bij een uurloon. */
+function partnerWerk(f: Formulier) {
+  const w = loonWerk(f.partnerPer || "maand", getal(f.partnerLoon) ?? 0, getal(f.partnerUren) ?? 0, undefined, f.partnerAllIn);
+  if (f.partnerPer === "uur") return w;
+  const { urenPerWeek: _u, urenFactor: _f, ...zonderUren } = w as typeof w & { urenFactor?: number };
+  return zonderUren;
 }
 
 /** Het aantal uren waarmee de urenschuif begint, en wat de schuif voorstelt. */
@@ -517,7 +544,6 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   if (paar) {
     huishouden.push(["Partner geboren", datumTekst(f.partnerGeboren)]);
     if (vraagToeslagpartner(f)) huishouden.push(["Ook partner voor de toeslagen", f.toeslagpartner ? "ja" : "nee"]);
-    huishouden.push(["Partner werkt", f.partnerWerkt ? `ja, ${euroTekst(f.partnerBruto)} bruto per maand. Werkt ${f.partnerWerktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.` : "nee"]);
   }
   f.kinderen.forEach((k, i) => {
     const soort = k.soort ? OPVANG[k.soort] : "soort onbekend";
@@ -525,11 +551,6 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
     huishouden.push([`Kind ${i + 1}`, `geboren ${datumTekst(k.geboren)}${opvang}`]);
   });
   if (f.kinderen.length > 0 && f.kinderalimentatieJa && getal(f.kinderalimentatie)) huishouden.push(["Kinderalimentatie", `${euroTekst(f.kinderalimentatie)} per maand`]);
-  if (!f.heeftAnderInkomen) huishouden.push(["Ander inkomen", "nee"]);
-  else {
-    if (getal(f.partneralimentatie)) huishouden.push(["Partneralimentatie", `${euroTekst(f.partneralimentatie)} per maand`]);
-    if (getal(f.anderInkomen)) huishouden.push(["Ander inkomen", `${euroTekst(f.anderInkomen)} netto per maand`]);
-  }
 
   const woning: [string, string][] = [];
   if (f.woont === "kostgeld") {
@@ -577,6 +598,19 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   else if (f.werktNu && f.verandering === "erbij") werk.push(["Werk erbij", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
   else werk.push([f.werktNu ? "Ander werk" : "Nieuw werk", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
   if (f.medisch) werk.push(["Medische urenbeperking", "ja"]);
+  if (paar) {
+    werk.push([
+      "Partner werkt",
+      f.partnerWerkt
+        ? `ja, ${f.partnerPer === "uur" ? `${f.partnerUren} uur per week, ` : ""}${loon(f.partnerPer, f.partnerLoon, f.partnerAllIn)}. Werkt ${f.partnerWerktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.`
+        : "nee",
+    ]);
+  }
+  if (!f.heeftAnderInkomen) werk.push(["Ander inkomen", "nee"]);
+  else {
+    if (getal(f.partneralimentatie)) werk.push(["Partneralimentatie", `${euroTekst(f.partneralimentatie)} per maand`]);
+    if (getal(f.anderInkomen)) werk.push(["Ander inkomen", `${euroTekst(f.anderInkomen)} netto per maand`]);
+  }
   const kosten = [
     f.reiskosten && `reiskosten ${euroTekst(f.reiskosten)}`,
     f.vergoeding && `reiskostenvergoeding ${euroTekst(f.vergoeding)}`,
@@ -587,6 +621,6 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   return [
     { kop: "Huishouden", regels: huishouden },
     { kop: "Woning", regels: woning },
-    { kop: "Werk", regels: werk },
+    { kop: "Werk en inkomen", regels: werk },
   ];
 }

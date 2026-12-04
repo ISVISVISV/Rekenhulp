@@ -109,7 +109,18 @@ export function willekeurigePersonen(aantal: number, zaad: number): Persoon[] {
       overigeKosten: t.kans(0.1) ? String(t.tussen(5, 60)) : "",
     };
     if (f.partnerWerkt) {
-      f.partnerBruto = String(t.tussen(20, 150) * 10);
+      // Het loon van de partner op dezelfde manieren als het eigen loon.
+      f.partnerPer = t.kies(["maand", "maand", "netto", "week", "nettoweek", "vierweken", "nettovierweken", "uur"] as const);
+      f.partnerLoon =
+        f.partnerPer === "uur"
+          ? komma(t.tussen(1200, 2500) / 100)
+          : f.partnerPer === "week" || f.partnerPer === "nettoweek"
+            ? String(t.tussen(5, 40) * 10)
+            : String(t.tussen(20, 150) * 10);
+      if (f.partnerPer === "uur") {
+        f.partnerUren = String(t.tussen(4, 32));
+        f.partnerAllIn = t.kies(["nee", "nee", "ja", "onbekend"] as const);
+      }
       f.partnerWerktAl = t.kies(["kort", "lang"] as const);
     }
     if (anderInkomen && !f.partneralimentatie) f.anderInkomen = String(t.tussen(5, 80) * 10);

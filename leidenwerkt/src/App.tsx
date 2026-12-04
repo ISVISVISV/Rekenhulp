@@ -10,7 +10,7 @@ import { StapWerk } from "./StapWerk.tsx";
 import { StapWoning } from "./StapWoning.tsx";
 import { Uitkomst } from "./Uitkomst.tsx";
 
-const STAPPEN = ["Uw huishouden", "Uw woning", "Uw werk", "Uitkomst"];
+const STAPPEN = ["Uw huishouden", "Uw woning", "Werk en inkomen", "Uitkomst"];
 
 export function App() {
   const [f, setF] = useState<Formulier>(leegFormulier);
@@ -221,7 +221,7 @@ function Start({ onStart }: { onStart: () => void }) {
       <ul>
         <li>het loon en het aantal uren van het werk dat u overweegt</li>
         <li>werkt u al? Dan ook het loon en de uren van dat werk</li>
-        <li>werkt uw partner? Dan het bruto loon van uw partner</li>
+        <li>werkt uw partner? Dan het loon van uw partner, en bij een uurloon ook de uren</li>
         <li>krijgt u of uw partner een uitkering, alimentatie of ander inkomen? Dan het bedrag per maand</li>
         <li>uw kale huur of kostgeld per maand</li>
         <li>wonen er volwassenen bij u, of kinderen van 18 jaar of ouder? Dan hun inkomen per jaar</li>

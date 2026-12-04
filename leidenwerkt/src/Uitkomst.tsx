@@ -288,7 +288,7 @@ export function Uitkomst({
         </div>
       )}
 
-      <Vergelijking r={r} allIn={(ingevuldLoon(f)?.allIn ?? "") === "ja"} tweeBanen={f.werktNu && f.verandering === "erbij"} />
+      <Vergelijking r={r} allIn={(ingevuldLoon(f)?.allIn ?? "") === "ja"} partnerAllIn={f.partnerWerkt && f.partnerPer === "uur" && f.partnerAllIn === "ja"} tweeBanen={f.werktNu && f.verandering === "erbij"} />
       <TabelNoten f={f} r={r} uren={uren} />
 
       {r.signalen.length > 0 && (
@@ -455,7 +455,7 @@ function waarde(p: Post | undefined, bedragen: Map<string, ReturnType<typeof D>>
   return euro((bedragen.get(p.id) ?? D(p.perMaand)).toFixed(2), true);
 }
 
-function Vergelijking({ r, allIn, tweeBanen }: { r: Resultaat; allIn?: boolean; tweeBanen?: boolean }) {
+function Vergelijking({ r, allIn, partnerAllIn, tweeBanen }: { r: Resultaat; allIn?: boolean; partnerAllIn?: boolean; tweeBanen?: boolean }) {
   const ids: string[] = [];
   const labels = new Map<string, Post>();
   for (const p of [...r.huidig.posten, ...r.werk.posten]) {
@@ -483,7 +483,7 @@ function Vergelijking({ r, allIn, tweeBanen }: { r: Resultaat; allIn?: boolean; 
         <th scope="row">
           {p.label}
           {id === "loon" && tweeBanen ? ", beide banen" : ""}
-          {(id === "loon" && !allIn) || id === "loon_partner" ? " (met vakantiegeld)" : ""}
+          {(id === "loon" && !allIn) || (id === "loon_partner" && !partnerAllIn) ? " (met vakantiegeld)" : ""}
           {onzeker && (
             <span className="ster" title="Nog niet officieel bevestigd">
               *<span className="sr">nog niet officieel bevestigd</span>
@@ -807,9 +807,15 @@ function TabelNoten({ f, r, uren }: { f: Formulier; r: Resultaat; uren: number }
       `U wist de prijs van ${soorten.map((s) => `${LIDWOORD[s]} ${OPVANG[s]}`).join(" en ")} niet. De rekenhulp rekent ${soorten.length > 1 ? `voor ${lijst}` : `met ${euro(maxUurprijs(l, soorten[0]).toFixed(2))}`} per uur: de hoogste prijs waarover u toeslag krijgt. Is de opvang duurder, dan betaalt u meer zelf.`,
     );
   }
-  if (f.leefvorm === "paar" && f.partnerWerkt && getal(f.partnerBruto) && r.werk.posten.some((p) => p.id === "loon_partner")) {
+  if (f.leefvorm === "paar" && f.partnerWerkt && getal(f.partnerLoon) && r.werk.posten.some((p) => p.id === "loon_partner")) {
+    // Zelfde opbouw als de zin bij het eigen loon. Het loon van de partner schaalt niet mee met de urenschuif.
+    const per = f.partnerPer || "maand";
+    const netto = per === "netto" || per === "nettoweek" || per === "nettovierweken";
+    const omgerekend = per === "maand" || per === "netto" ? "" : ", omgerekend naar een maand";
+    const vakantiegeld = per === "uur" && f.partnerAllIn === "ja" ? "" : ", met vakantiegeld, verdeeld over 12 maanden";
+    const uren = per === "uur" && getal(f.partnerUren) ? `, bij ${f.partnerUren} uur per week` : "";
     noten.push(
-      `Uw partner: u vulde ${bedragTekst(f.partnerBruto)} bruto per maand in. In de tabel staat het netto loon: na belasting en premies, met vakantiegeld, verdeeld over 12 maanden.`,
+      `Uw partner: u vulde ${bedragTekst(f.partnerLoon)} ${LOON_PER[per]} in${uren}. In de tabel staat het netto loon${netto ? "" : ": na belasting en premies"}${omgerekend}${vakantiegeld}.`,
     );
   }
   const korting = woonkorting(l, naarInvoer(f, { fase: "start", datum: r.datum }));
