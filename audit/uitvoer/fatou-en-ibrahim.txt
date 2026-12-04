@@ -271,7 +271,7 @@ Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal 
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
-Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.
+Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is.
 Bij partners betaalt de gemeente ieder de helft van de bijstand (Participatiewet, art. 45 lid 4). Daarom is de bijstand per partner teruggerekend naar bruto, ieder met een eigen heffingskorting. Krijgt één van u de hele bijstand, dan is het bruto bedrag hoger en de toeslag lager.
 Met werk kan het bruto inkomen lager zijn dan zonder werk, terwijl u netto meer overhoudt. Over loon betaalt u minder belasting dan over bijstand, door de arbeidskorting. Daarom hoort bij hetzelfde netto bedrag minder bruto loon.
 Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag. Dienst Toeslagen gebruikt het werkelijke bruto bedrag.
@@ -566,7 +566,7 @@ Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal 
 Het netto loon is berekend over een heel jaar. Op uw loonstrook kan het een paar euro anders zijn.
 De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente betaalt de vakantietoeslag één keer per jaar uit.
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
-Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.
+Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is.
 Bij partners betaalt de gemeente ieder de helft van de bijstand (Participatiewet, art. 45 lid 4). Daarom is de bijstand per partner teruggerekend naar bruto, ieder met een eigen heffingskorting. Krijgt één van u de hele bijstand, dan is het bruto bedrag hoger en de toeslag lager.
 Met werk kan het bruto inkomen lager zijn dan zonder werk, terwijl u netto meer overhoudt. Over loon betaalt u minder belasting dan over bijstand, door de arbeidskorting. Daarom hoort bij hetzelfde netto bedrag minder bruto loon.
 Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag. Dienst Toeslagen gebruikt het werkelijke bruto bedrag.
