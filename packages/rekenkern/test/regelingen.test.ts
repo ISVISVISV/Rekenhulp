@@ -721,24 +721,82 @@ describe("bijstand en studiefinanciering (praktijk Leiden, 26 november 2026)", (
   });
 });
 
-describe("heffingskorting bij bijstand naast werk (praktijk Leiden, 26 november 2026)", () => {
+describe("heffingskorting bij bijstand naast werk: Q = max(0, AHK − P) (Rekenregels bijstandsuitkeringen 2024)", () => {
   const l = new Lezer(standaardRegels, DATUM);
-  it("zonder heffingskorting is er meer bruto nodig voor hetzelfde netto bedrag", async () => {
-    const { brutoUitNetto } = await import("../src/modules/belasting.js");
-    expect(brutoUitNetto(l, D(6000), false).gt(brutoUitNetto(l, D(6000)))).toBe(true);
-  });
-  it("Leidenwerkt: met werk naast de bijstand noemt de uitleg dat er geen loonheffingskorting over de bijstand is", () => {
-    const r = bereken({
+  const alleen = (uren: number, fase: "start" | "later" = "later") =>
+    bereken({
       datum: DATUM,
       leefvorm: "alleenstaande",
-      leeftijd: 40,
+      leeftijd: 36,
       kinderen: [],
       kostendelers: 0,
-      wonen: { soort: "huur", kaleHuurPerMaand: 700 },
-      nieuwWerk: { brutoUurloon: 14.5, urenPerWeek: 16 },
-      vrijlatingFase: "start",
+      wonen: { soort: "huur", kaleHuurPerMaand: 666 },
+      nieuwWerk: { brutoMaandloon: 75 * uren, urenPerWeek: uren, reiskostenPerMaand: 40, reiskostenvergoedingPerMaand: 40, overigeKostenPerMaand: 10 },
+      vrijlatingFase: fase,
     } as unknown as Invoer);
-    expect(JSON.stringify(r)).toContain("Over de bijstand wordt dan geen loonheffingskorting berekend");
+  const post = (r: ReturnType<typeof bereken>, s: "huidig" | "werk", id: string) => Number(r[s].posten.find((p) => p.id === id)?.perMaand ?? 0);
+
+  it("zonder loon ernaast (P = 0): de volle AHK, zoals zonder werk", async () => {
+    const { brutoUitNetto } = await import("../src/modules/belasting.js");
+    expect(brutoUitNetto(l, D(15000), D(0)).toString()).toBe(brutoUitNetto(l, D(15000)).toString());
+  });
+  it("is er korting op het loon benut, dan is er meer bruto nodig voor hetzelfde netto bedrag", async () => {
+    const { brutoUitNetto } = await import("../src/modules/belasting.js");
+    expect(brutoUitNetto(l, D(6000), D(1000)).gt(brutoUitNetto(l, D(6000)))).toBe(true);
+  });
+  it("de AHK gaat over de uitkering zelf, met de afbouw: G − max(0, belasting(G) − max(0, AHK(G) − P)) = netto", async () => {
+    const { brutoUitNetto, progressief, stuksgewijs } = await import("../src/modules/belasting.js");
+    // Uitkering boven de afbouwgrens van de AHK (€ 29.736 in 2026), P = € 500.
+    const G = brutoUitNetto(l, D(26000), D(500));
+    const q = Math.max(0, Number(stuksgewijs(l.schijven("ib.ahk"), G)) - 500);
+    const netto = Number(G) - Math.max(0, Number(progressief(l.schijven("ib.box1.schijven"), G)) - q);
+    expect(Math.abs(netto - 26000)).toBeLessThan(0.01);
+  });
+  it("P omvat de arbeidskorting: bij € 35.000 en € 80.000 loon is Q nul (review assistent 2, #241)", async () => {
+    const { brutoUitNetto, nettoLoon, benutteKorting, stuksgewijs } = await import("../src/modules/belasting.js");
+    for (const loon of [35000, 80000]) {
+      const p = benutteKorting(nettoLoon(l, D(loon), D(0)));
+      expect(p.gte(stuksgewijs(l.schijven("ib.ahk"), D(0)))).toBe(true);
+      expect(brutoUitNetto(l, D(3600), p).toString()).toBe(brutoUitNetto(l, D(3600), D(1000000)).toString());
+    }
+  });
+  it("1, 4 en 16 uur vanaf maand 7: de huurtoeslag blijft gelijk, u houdt alleen de werkkosten minder over", () => {
+    for (const uren of [1, 4, 16]) {
+      const r = alleen(uren);
+      expect(Math.abs(post(r, "werk", "huurtoeslag") - post(r, "huidig", "huurtoeslag"))).toBeLessThanOrEqual(1);
+      expect(Math.abs(Number(r.verschilPerMaand) + 10)).toBeLessThanOrEqual(1);
+    }
+  });
+  it("1 uur in maand 1 t/m 6: met de vrijlating houdt u meer over", () => {
+    expect(Number(alleen(1, "start").verschilPerMaand)).toBeGreaterThan(0);
+  });
+  it("24 uur: geen bijstand meer, de uitkomst hangt niet van de korting op de bijstand af", () => {
+    const r = alleen(24);
+    expect(post(r, "werk", "bijstand")).toBe(0);
+    expect(Number(r.verschilPerMaand)).toBeGreaterThan(400);
+  });
+  it("partners: ieder een eigen Q op de eigen helft van de bijstand (art. 45 lid 4 Pw)", () => {
+    const paar = (partnerLoon?: number) =>
+      bereken({
+        datum: DATUM,
+        leefvorm: "paar",
+        leeftijd: 40,
+        partner: { leeftijd: 40, werk: partnerLoon ? { brutoMaandloon: partnerLoon, urenPerWeek: 1 } : undefined },
+        kinderen: [],
+        kostendelers: 0,
+        wonen: { soort: "huur", kaleHuurPerMaand: 700 },
+        nieuwWerk: { brutoMaandloon: 75, urenPerWeek: 1 },
+        vrijlatingFase: "later",
+      } as unknown as Invoer);
+    // Partner met 1 uur werk: ook bij de helft van de partner blijft de korting op de bijstand.
+    const ti = (x: ReturnType<typeof bereken>) =>
+      Number(x.werk.posten.find((p) => p.id === "huurtoeslag")?.stappen.find((t) => t.tekst.startsWith("Geschat bruto inkomen"))?.bedrag);
+    const met = paar(75);
+    expect(met.werk.posten.find((p) => p.id === "bijstand")?.perMaand).not.toBe("0.00");
+    expect(Math.abs(ti(met) - ti(paar()))).toBeLessThan(25);
+  });
+  it("Leidenwerkt: met werk naast de bijstand noemt de uitleg dat de korting eerst op het loon gaat", () => {
+    expect(JSON.stringify(alleen(16, "start"))).toContain("Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is");
   });
 });
 

@@ -55,16 +55,28 @@ export function nettoLoon(l: Lezer, brutoJaar: Bedrag, pensioenJaar: Bedrag = NU
 }
 
 /**
+ * Bedrag P: de loonheffingskorting die op het loon al benut is (Rekenregels bijstandsuitkeringen 2024, § 3.3).
+ * Dat is de belasting over het loon min de ingehouden heffing: de algemene heffingskorting en de arbeidskorting
+ * samen, voor zover er belasting is om ze van af te trekken. De loonheffingskorting bestaat uit alle
+ * heffingskortingen (§ 3.2.3), dus ook de arbeidskorting.
+ */
+export function benutteKorting(r: LoonUitkomst): Bedrag {
+  return r.belasting.minus(r.heffing);
+}
+
+/**
  * Bruto jaarbedrag van een uitkering bij een gegeven netto jaarbedrag:
- * de bruto G waarvoor G − max(0, belasting(G) − AHK(G)) = netto.
+ * de bruto G waarvoor G − max(0, belasting(G) − Q) = netto.
+ * Q = max(0, AHK − P), met P de korting die op loon ernaast al benut is (zonder loon nul)
+ * (Rekenregels bijstandsuitkeringen 2024, § 3.2.3 en § 3.3). De AHK is die over de uitkering zelf: de gemeente
+ * past de loonheffingskorting toe op het eigen loon (de bijstand), met de afbouw.
  * Gebruikt voor het toetsingsinkomen van toeslagen.
  */
-export function brutoUitNetto(l: Lezer, nettoJaar: Bedrag, metHeffingskorting = true): Bedrag {
+export function brutoUitNetto(l: Lezer, nettoJaar: Bedrag, benut: Bedrag = NUL): Bedrag {
   if (nettoJaar.lte(0)) return NUL;
   const schijven = l.schijven("ib.box1.schijven");
   const ahk = l.schijven("ib.ahk");
-  // Zonder heffingskorting: als de loonheffingskorting al op het loon wordt toegepast (bijstand naast werk).
-  const korting = (g: Bedrag) => (metHeffingskorting ? stuksgewijs(ahk, g) : NUL);
+  const korting = (g: Bedrag) => max(NUL, stuksgewijs(ahk, g).minus(benut));
   const netto = (g: Bedrag) => g.minus(max(NUL, progressief(schijven, g).minus(korting(g))));
   let laag = nettoJaar;
   let hoog = nettoJaar.times(3);

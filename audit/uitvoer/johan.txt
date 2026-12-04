@@ -174,6 +174,7 @@ Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, zonder toeslagpartner: 1,912% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -212,6 +213,7 @@ Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Basishuur eenpersoonshuishouden (het deel van de huur dat u altijd zelf betaalt): € 202,52 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
 Aftoppingsgrens één- en tweepersoonshuishoudens (art. 20 lid 2 a Wht): € 713,02 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -231,7 +233,7 @@ De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente bet
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
 Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag. Dienst Toeslagen gebruikt het werkelijke bruto bedrag.
 Dit is het inkomen bij een heel jaar in deze situatie. Begint het werk halverwege het jaar, dan ligt het inkomen over dat jaar ertussenin.
-Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen loonheffingskorting berekend. Daarmee is de bijstand teruggerekend naar bruto.
+Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.
 Met werk kan het bruto inkomen lager zijn dan zonder werk, terwijl u netto meer overhoudt. Over loon betaalt u minder belasting dan over bijstand, door de arbeidskorting. Daarom hoort bij hetzelfde netto bedrag minder bruto loon.
 
 Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.9.0.

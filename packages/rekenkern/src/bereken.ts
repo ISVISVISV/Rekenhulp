@@ -7,7 +7,7 @@
  */
 import { D, NUL, centen, euro, max, min, type Bedrag } from "./geld.ts";
 import { Lezer, OntbrekendeParameter, standaardRegels, type RegelSet } from "./regels.ts";
-import { nettoLoon, brutoUitNetto, brutoMaandUitNetto, stuksgewijs, progressief, type LoonUitkomst } from "./modules/belasting.ts";
+import { nettoLoon, brutoUitNetto, brutoMaandUitNetto, stuksgewijs, progressief, benutteKorting, type LoonUitkomst } from "./modules/belasting.ts";
 import { bijstandsnorm, aanvulling, woonkorting } from "./modules/bijstand.ts";
 import { vrijlating } from "./modules/vrijlating.ts";
 import { zorgtoeslag, kindgebondenBudget, huurtoeslag, kinderopvangtoeslag, maandbedragToeslag } from "./modules/toeslagen.ts";
@@ -177,6 +177,12 @@ export function brutoMaandloon(w: Werk | undefined): Bedrag {
 function brutoJaarloon(w: Werk | undefined): Bedrag {
   const vg = vgVan(w);
   return eigenBrutoJaarExcl(w).times(vg.plus(1)).plus(w?.bijbaan ? brutoJaarloon(w.bijbaan) : NUL);
+}
+
+/** Bedrag P: de loonheffingskorting die op het loon naast de bijstand al benut is. Zonder loon nul. */
+function loonErnaast(l: Lezer, w: Werk | undefined): Bedrag {
+  const bruto = brutoJaarloon(w);
+  return bruto.isZero() ? NUL : benutteKorting(nettoLoon(l, bruto, pensioenJaar(w)));
 }
 
 function pensioenJaar(w: Werk | undefined): Bedrag {
@@ -474,14 +480,14 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     // Bij een stel krijgt ieder de helft (art. 45 lid 4 Pw), dus ieder met een eigen heffingskorting.
     // Het andere inkomen is bij één partner opgeteld.
     const paar = invoer.leefvorm === "paar" && bijstandJaar.gt(0);
-    // Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen
-    // loonheffingskorting berekend (praktijk van de gemeente Leiden, 26 november 2026). De heffingskorting telt zo één keer.
+    // Wie naast de bijstand werkt: de gemeente past op de bijstand alleen de heffingskorting toe die op het loon
+    // nog niet benut is, Q = max(0, AHK − P) (Rekenregels bijstandsuitkeringen 2024, § 3.2.3 en § 3.3). Per partner.
     const aanvragerWerkt = brutoJaarloon(werk).gt(0);
     const partnerWerkt = brutoJaarloon(partnerWerk).gt(0);
     const bijstandAanvrager = paar
-      ? brutoUitNetto(l, bijstandJaar.div(2).plus(anderVoorToeslagen.times(12)), !aanvragerWerkt)
-      : brutoUitNetto(l, bijstandJaar.plus(anderVoorToeslagen.times(12)), !aanvragerWerkt);
-    const bijstandPartner = paar ? brutoUitNetto(l, bijstandJaar.div(2), !partnerWerkt) : NUL;
+      ? brutoUitNetto(l, bijstandJaar.div(2).plus(anderVoorToeslagen.times(12)), loonErnaast(l, werk))
+      : brutoUitNetto(l, bijstandJaar.plus(anderVoorToeslagen.times(12)), loonErnaast(l, werk));
+    const bijstandPartner = paar ? brutoUitNetto(l, bijstandJaar.div(2), loonErnaast(l, partnerWerk)) : NUL;
     if (wie !== "huishouden") {
       // Geen toeslagpartner: alleen het eigen inkomen. Het andere inkomen en de partneralimentatie tellen bij de aanvrager.
       const eigenLoon = wie === "aanvrager" ? brutoJaarloon(werk).minus(pensioenJaar(werk)) : brutoJaarloon(partnerWerk).minus(pensioenJaar(partnerWerk));
@@ -495,7 +501,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     const brutoBijstand = bijstandAanvrager.plus(bijstandPartner);
     if (bijstandJaar.gt(0) && (aanvragerWerkt || partnerWerkt)) {
       aanname(
-        "Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen loonheffingskorting berekend. Daarmee is de bijstand teruggerekend naar bruto.",
+        "Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.",
       );
     }
     if (paar) {
@@ -722,8 +728,8 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         const iack = stuksgewijs(l.schijven("ib.iack"), loon.belastbaarJaar);
         // De korting gaat af van de belasting over het hele inkomen: loon, bijstand en ander inkomen samen.
         // Zelfde grondslag als het toetsingsinkomen: kinderalimentatie is onbelast, partneralimentatie telt bruto, en over
-        // de bijstand gaat geen heffingskorting, want die krijgt u op het loon.
-        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), false).plus(partneralimentatie.times(12));
+        // de bijstand gaat alleen de heffingskorting die op het loon nog niet benut is (Q = max(0, AHK − P)).
+        const overig = brutoUitNetto(l, (kern.bijstandMaand ?? NUL).plus(anderVoorToeslagen).times(12), benutteKorting(loon)).plus(partneralimentatie.times(12));
         const totaal = loon.belastbaarJaar.plus(overig);
         const belasting = max(
           NUL,

@@ -2,7 +2,7 @@
 
 ## 32 uur
 
-Met dit werk houdt u per maand ongeveer € 473 meer over.
+Met dit werk houdt u per maand ongeveer € 441 meer over.
 
 Bij 32 uur per week.
 
@@ -21,12 +21,12 @@ Wat er binnenkomt
 Netto loon (met vakantiegeld)	–	€ 2.196
 Netto loon partner (met vakantiegeld)	€ 454	€ 454
 Bijstand	€ 1.688	€ 0
-Zorgtoeslag	€ 219	€ 206
-Huurtoeslag	€ 489	€ 467
+Zorgtoeslag	€ 240	€ 206
+Huurtoeslag	€ 500	€ 467
 Kindgebonden budget	€ 215	€ 215
 Kinderbijslag	€ 99	€ 99
-Totaal binnen	€ 3.164	€ 3.637
-U houdt over	€ 3.164	€ 3.637
+Totaal binnen	€ 3.196	€ 3.637
+U houdt over	€ 3.196	€ 3.637
 U vulde € 15,50 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
 Uw partner: u vulde € 420 bruto per maand in. In de tabel staat het netto loon: na belasting en premies, met vakantiegeld, verdeeld over 12 maanden.
 Kindgebonden budget blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
@@ -43,7 +43,7 @@ Gaat u werken? Geef dat zo snel mogelijk door aan de gemeente, net als elke vera
 Bron: Participatiewet, art. 17 lid 1
 Let op: Geef uw nieuwe inkomen door aan Dienst Toeslagen
 
-Uw toeslagen gaan samen € 35 per maand omlaag (zorgtoeslag € 13, huurtoeslag € 22). Die daling zit al in de bedragen hierboven. Geef uw nieuwe inkomen meteen door via Mijn toeslagen. Anders krijgt u elke maand € 35 te veel, en moet u na een jaar ongeveer € 420 terugbetalen.
+Uw toeslagen gaan samen € 67 per maand omlaag (zorgtoeslag € 34, huurtoeslag € 33). Die daling zit al in de bedragen hierboven. Geef uw nieuwe inkomen meteen door via Mijn toeslagen. Anders krijgt u elke maand € 67 te veel, en moet u na een jaar ongeveer € 804 terugbetalen.
 
 Bron: Algemene wet inkomensafhankelijke regelingen, art. 26 lid 1
 Let op: Zorgverzekering
@@ -177,11 +177,11 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 26.670,95
+€ 24.851,40
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 32.114,15
+€ 30.294,60
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
-€ 219,00
+€ 240,00
 Met dit werk
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
 € 33.298,56
@@ -190,6 +190,7 @@ Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -199,9 +200,9 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 26.670,95
+€ 24.851,40
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 32.114,15
+€ 30.294,60
 Plus het inkomen van uw kind boven € 6.218 per jaar (jonger dan 23 jaar: de rest telt niet mee)
 € 0,00
 Rekenhuur: de kale huur, tot de maximale huurgrens
@@ -214,10 +215,8 @@ Deel B: het deel tot de aftoppingsgrens, 65% vergoed
 € 172,86
 Deel C: het deel boven de aftoppingsgrens, 40% vergoed
 € 30,34
-Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt
-€ 11,26
 Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
-€ 489,00
+€ 500,00
 Met dit werk
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
 € 33.298,56
@@ -240,6 +239,7 @@ Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -255,9 +255,9 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 26.670,95
+€ 24.851,40
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 32.114,15
+€ 30.294,60
 Kindgebonden budget per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 215,00
 Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
@@ -270,6 +270,7 @@ Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
@@ -299,7 +300,7 @@ De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente bet
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
 Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag. Dienst Toeslagen gebruikt het werkelijke bruto bedrag.
 Dit is het inkomen bij een heel jaar in deze situatie. Begint het werk halverwege het jaar, dan ligt het inkomen over dat jaar ertussenin.
-Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen loonheffingskorting berekend. Daarmee is de bijstand teruggerekend naar bruto.
+Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.
 Bij partners betaalt de gemeente ieder de helft van de bijstand (Participatiewet, art. 45 lid 4). Daarom is de bijstand per partner teruggerekend naar bruto, ieder met een eigen heffingskorting. Krijgt één van u de hele bijstand, dan is het bruto bedrag hoger en de toeslag lager.
 Met werk kan het bruto inkomen lager zijn dan zonder werk, terwijl u netto meer overhoudt. Over loon betaalt u minder belasting dan over bijstand, door de arbeidskorting. Daarom hoort bij hetzelfde netto bedrag minder bruto loon.
 
@@ -328,7 +329,7 @@ Kosten per maandgeen ingevuld
 
 ## 32 uur
 
-Met dit werk houdt u per maand ongeveer € 552 meer over.
+Met dit werk houdt u per maand ongeveer € 549 meer over.
 
 Bij 32 uur per week.
 
@@ -347,12 +348,12 @@ Wat er binnenkomt
 Netto loon (met vakantiegeld)	–	€ 2.196
 Netto loon partner (met vakantiegeld)	€ 454	€ 454
 Bijstand	€ 1.574	€ 0
-Zorgtoeslag	€ 243	€ 206
+Zorgtoeslag	€ 246	€ 206
 Huurtoeslag	€ 500	€ 467
 Kindgebonden budget	€ 215	€ 215
 Kinderbijslag	€ 99	€ 99
-Totaal binnen	€ 3.085	€ 3.637
-U houdt over	€ 3.085	€ 3.637
+Totaal binnen	€ 3.088	€ 3.637
+U houdt over	€ 3.088	€ 3.637
 U vulde € 15,50 bruto per uur in. In de tabel staat het netto loon: na belasting en premies, omgerekend naar een maand, met vakantiegeld, verdeeld over 12 maanden.
 Uw partner: u vulde € 420 bruto per maand in. In de tabel staat het netto loon: na belasting en premies, met vakantiegeld, verdeeld over 12 maanden.
 Kindgebonden budget blijft gelijk. Uw inkomen blijft onder de grens. Pas boven die grens wordt die lager.
@@ -369,7 +370,7 @@ Gaat u werken? Geef dat zo snel mogelijk door aan de gemeente, net als elke vera
 Bron: Participatiewet, art. 17 lid 1
 Let op: Geef uw nieuwe inkomen door aan Dienst Toeslagen
 
-Uw toeslagen gaan samen € 70 per maand omlaag (zorgtoeslag € 37, huurtoeslag € 33). Die daling zit al in de bedragen hierboven. Geef uw nieuwe inkomen meteen door via Mijn toeslagen. Anders krijgt u elke maand € 70 te veel, en moet u na een jaar ongeveer € 840 terugbetalen.
+Uw toeslagen gaan samen € 73 per maand omlaag (zorgtoeslag € 40, huurtoeslag € 33). Die daling zit al in de bedragen hierboven. Geef uw nieuwe inkomen meteen door via Mijn toeslagen. Anders krijgt u elke maand € 73 te veel, en moet u na een jaar ongeveer € 876 terugbetalen.
 
 Bron: Algemene wet inkomensafhankelijke regelingen, art. 26 lid 1
 Let op: Zorgverzekering
@@ -497,11 +498,11 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 24.552,97
+€ 22.733,43
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 29.996,17
+€ 28.176,63
 Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
-€ 243,00
+€ 246,00
 Met dit werk
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
 € 33.298,56
@@ -510,6 +511,7 @@ Zorgtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Standaardpremie zorgtoeslag per verzekerde per jaar: € 2.119 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Drempelinkomen zorgtoeslag: € 29.736 per jaar (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
 Normpercentage van het drempelinkomen, met toeslagpartner: 4,289% (Dienst Toeslagen — Berekening zorgtoeslag 2026 (TG 082-1Z62FD, januari 2026))
@@ -519,9 +521,9 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 24.552,97
+€ 22.733,43
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 29.996,17
+€ 28.176,63
 Plus het inkomen van uw kind boven € 6.218 per jaar (jonger dan 23 jaar: de rest telt niet mee)
 € 0,00
 Rekenhuur: de kale huur, tot de maximale huurgrens
@@ -558,6 +560,7 @@ Huurtoeslag per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toesla
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Van inwonende kinderen die aan het begin van het jaar jonger zijn dan 23 telt alleen het inkomen boven dit bedrag per persoon per jaar mee (stap 5): € 6.218 per jaar (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Basishuur meerpersoonshuishouden: € 200,71 per maand (Dienst Toeslagen — Berekening huurtoeslag 2026 (TG 083-1Z62FD, juni 2026))
 Kwaliteitskortingsgrens (art. 20 lid 1 Wet op de huurtoeslag): € 498,20 per maand (Regeling huurtoeslaggrenzen 2026 (Staatscourant 2025, 39783))
@@ -573,9 +576,9 @@ Nu
 Bruto loon per jaar, met vakantiegeld
 € 5.443,20
 Bijstand per jaar, teruggerekend naar bruto
-€ 24.552,97
+€ 22.733,43
 Geschat bruto inkomen per jaar van uw huishouden (Dienst Toeslagen kijkt naar het hele jaar)
-€ 29.996,17
+€ 28.176,63
 Kindgebonden budget per maand. Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet
 € 215,00
 Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
@@ -588,6 +591,7 @@ Het kindgebonden budget telt niet mee als inkomen voor de bijstand.
 Gebruikte regels
 Tarieven box 1 (marginaal tarief per schijf, inclusief premies volksverzekeringen): zie de tabel in de bron (Belastingdienst — Box 1: uitleg en tarieven)
 Algemene heffingskorting (bedrag = basis + percentage × (inkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel algemene heffingskorting 2026)
+Arbeidskorting (bedrag = basis + percentage × (arbeidsinkomen − vanaf)): zie de tabel in de bron (Belastingdienst — Tabel arbeidskorting 2026)
 Maximaal kindgebonden budget per kind per jaar: € 2.580 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner: € 39.141 per jaar (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
 Afbouw als percentage van het toetsingsinkomen boven de drempel: 7,6% (Dienst Toeslagen — Berekening kindgebonden budget 2026 (TG 081-1Z61FD, januari 2026))
@@ -617,7 +621,7 @@ De bijstand is netto per maand gerekend, met de vakantietoeslag. De gemeente bet
 De rekenhulp neemt aan dat u aan de regels voor bijstand voldoet, en dat uw spaargeld en bezit onder de grens voor bijstand en toeslagen blijven.
 Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag. Dienst Toeslagen gebruikt het werkelijke bruto bedrag.
 Dit is het inkomen bij een heel jaar in deze situatie. Begint het werk halverwege het jaar, dan ligt het inkomen over dat jaar ertussenin.
-Wie naast de bijstand werkt, krijgt de loonheffingskorting op het loon. Over de bijstand wordt dan geen loonheffingskorting berekend. Daarmee is de bijstand teruggerekend naar bruto.
+Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.
 Bij partners betaalt de gemeente ieder de helft van de bijstand (Participatiewet, art. 45 lid 4). Daarom is de bijstand per partner teruggerekend naar bruto, ieder met een eigen heffingskorting. Krijgt één van u de hele bijstand, dan is het bruto bedrag hoger en de toeslag lager.
 Met werk kan het bruto inkomen lager zijn dan zonder werk, terwijl u netto meer overhoudt. Over loon betaalt u minder belasting dan over bijstand, door de arbeidskorting. Daarom hoort bij hetzelfde netto bedrag minder bruto loon.
 
