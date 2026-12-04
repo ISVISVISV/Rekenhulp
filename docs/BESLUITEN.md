@@ -32,7 +32,7 @@ Kort, met waar het meer staat. De volledige tekst staat in de geschiedenis van d
 
 - **16.** Kinderalimentatie staat bij de kinderen, als ja/nee-vraag met daarna het bedrag. Ander inkomen staat in stap 3 (besluit 46).
 - **17.** Staat de urenschuif op een ander aantal uren dan het ingevulde loon, dan noemt de zin onder de tabel beide urenaantallen.
-- **18.** Een stap in delen heeft een kop met een streep over de hele breedte erboven ("Kinderen", "Uw werk nu").
+- **18.** Een stap in delen heeft een kop met een streep over de hele breedte erboven ("Kinderen", "Uw werk"). Begint een stap met een deel, dan heeft die eerste kop geen streep.
 - **19.** Leidengeldwijzer werkt ook met de AOW-leeftijd: grenzen uit art. 22 Pw, en de AIO-aanvulling van de SVB in plaats van bijstand. Zie RECHT.md.
 - **20.** Toeslagen met de AOW-leeftijd: bruto teruggerekend uit het netto bedrag, met de tarieven voor AOW-gerechtigden. Met ander inkomen erbij: "misschien".
 - **21.** Individuele inkomenstoeslag: een stel telt als één geheel. Heeft één van beiden de AOW-leeftijd, dan: nee. Zie RECHT.md.
@@ -64,3 +64,4 @@ Kort, met waar het meer staat. De volledige tekst staat in de geschiedenis van d
   - De maand van invullen is een apart gegeven, los van `invoer.datum` (de rekendatum, die kan terugvallen op 31 december). In de audit vast, zoals `zetVandaag`. Nooit `new Date()` in de rekenkern.
   - Officiële toetsing (besluit 38): een proefpersoon met werk vanaf halverwege het jaar, met een vaste maand van invullen.
 - **46.** Stap 3 van Leidenwerkt heet "Werk en inkomen" (4 december 2026, #251). Stap 1 gaat over wie er in het huishouden is, stap 3 over het inkomen. Volgorde in stap 3: uw werk nu, "Werk van uw partner", "Ander inkomen", dan het werk dat u overweegt. Het loon van de partner wordt gevraagd zoals het eigen loon (bruto of netto, per maand, week, 4 weken of uur). De uren van de partner alleen bij een uurloon, want voor de partner is er geen urenschuif. Leidengeldwijzer houdt één netto maandbedrag voor de partner.
+- **47.** Volgorde in stap 3 "Werk en inkomen" (4 december 2026, Delphi-ronde in #255): eerst "Werk van uw partner" en "Ander inkomen", dan "Uw werk" in één stuk: werkt u nu, uw werk nu (met de overgangsvraag vanaf 2027), de medische vraag, en het werk straks met de kosten. Wie al werkt, vult het eigen werk zo zonder onderbreking in, en de stap eindigt bij het werk dat wordt doorgerekend. Vervangt de volgorde in besluit 46.

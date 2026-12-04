@@ -8,6 +8,7 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Leidenwerkt
 
+- Stap 3 "Werk en inkomen" in een andere volgorde: eerst het werk van uw partner en ander inkomen, dan uw eigen werk in één stuk, nu en straks (besluit 47). De afdruk volgt dezelfde volgorde.
 - Stap 3 heet nu "Werk en inkomen". De vragen over het werk van de partner en over ander inkomen staan daar, onder eigen kopjes. Stap 1 gaat alleen nog over u, uw partner en de kinderen (besluit 46).
 - Het loon van de partner vult u in zoals uw eigen loon: bruto of netto, per maand, week, 4 weken of uur. Bij een uurloon ook de uren en of het vakantiegeld er al in zit. De tabel en de afdruk tonen het zo ook.
 - Bij een netto loon per 4 weken staat nu ook de uitleg "13 keer per jaar loon".

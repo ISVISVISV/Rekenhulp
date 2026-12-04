@@ -403,11 +403,18 @@ fieldset {
   flex: none;
 }
 
-/* Een deel van een stap ("Kinderen", "Uw werk nu"): een streep over de hele breedte boven de kop. */
+/* Een deel van een stap ("Kinderen", "Uw werk"): een streep over de hele breedte boven de kop. */
 h2.deel {
   border-top: 1px solid var(--lijn);
   padding-top: 1.25rem;
   margin-top: 2rem;
+}
+
+/* Begint een stap met een deel (stap 3 "Werk en inkomen"), dan geen streep direct onder de titel. */
+section > h2.deel:first-child {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 1rem;
 }
 
 .groep {

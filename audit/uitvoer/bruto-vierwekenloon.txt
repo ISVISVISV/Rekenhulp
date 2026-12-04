@@ -224,9 +224,9 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk24 uur per week, € 1.650 bruto per 4 weken.
-Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -455,7 +455,7 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk24 uur per week, € 1.650 bruto per 4 weken. U heeft de urenschuif verschoven naar 32 uur.
-Ander inkomennee
 Kosten per maandgeen ingevuld

@@ -189,9 +189,9 @@ Geboren01-03-1982
 WONING
 Woninginstelling met zorg of begeleiding
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk8 uur per week, € 13,80 bruto per uur, vakantiegeld apart.
-Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 8 uur, Vanaf maand 7
@@ -380,7 +380,7 @@ Geboren01-03-1982
 WONING
 Woninginstelling met zorg of begeleiding
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk8 uur per week, € 13,80 bruto per uur, vakantiegeld apart.
-Ander inkomennee
 Kosten per maandgeen ingevuld

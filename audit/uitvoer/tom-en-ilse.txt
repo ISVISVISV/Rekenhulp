@@ -284,10 +284,10 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 820 per maand
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk32 uur per week, € 2.300 bruto per maand.
 Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
 Ander inkomennee
+Werkt nunee
+Nieuw werk32 uur per week, € 2.300 bruto per maand.
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -568,8 +568,8 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 820 per maand
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk32 uur per week, € 2.300 bruto per maand.
 Partner werktja, € 450 bruto per maand. Werkt korter dan 6 maanden naast de bijstand.
 Ander inkomennee
+Werkt nunee
+Nieuw werk32 uur per week, € 2.300 bruto per maand.
 Kosten per maandgeen ingevuld

@@ -384,9 +384,9 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand.
-Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 24 uur, Vanaf maand 7
@@ -758,9 +758,9 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand.
-Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -1126,7 +1126,7 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand. U heeft de urenschuif verschoven naar 32 uur.
-Ander inkomennee
 Kosten per maandgeen ingevuld

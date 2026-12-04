@@ -190,10 +190,10 @@ Woningkamer, of woning met gedeelde keuken, wc of douche
 Huur€ 480 per maand
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk12 uur per week, € 15 bruto per uur, vakantiegeld apart.
-Medische urenbeperkingja
 Ander inkomennee
+Werkt nunee
+Medische urenbeperkingja
+Nieuw werk12 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Kosten per maandgeen ingevuld
 
 ## 12 uur, Vanaf maand 7
@@ -383,8 +383,8 @@ Woningkamer, of woning met gedeelde keuken, wc of douche
 Huur€ 480 per maand
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk12 uur per week, € 15 bruto per uur, vakantiegeld apart.
-Medische urenbeperkingja
 Ander inkomennee
+Werkt nunee
+Medische urenbeperkingja
+Nieuw werk12 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Kosten per maandgeen ingevuld
