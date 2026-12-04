@@ -59,8 +59,8 @@ const PROEF = {
   url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/toeslagen/content/hulpmiddel-proefberekening-toeslagen",
   datum: "2026-11-13",
 };
-/** Dezelfde proefberekening, opnieuw ingevuld met het inkomen zonder loonheffingskorting over de bijstand (€ 32.049). */
-const PROEF_HK = { ...PROEF, titel: "Dienst Toeslagen, proefberekening toeslagen 2026 (stel, kale huur € 820, samen € 32.049)", datum: "2026-11-26" };
+/** Dezelfde proefberekening, opnieuw ingevuld met het inkomen met Q = max(0, AHK − P) over de bijstand (€ 30.446, #240). */
+const PROEF_HK = { ...PROEF, titel: "Dienst Toeslagen, proefberekening toeslagen 2026 (stel, kale huur € 820, samen € 30.446)", datum: "2026-12-04" };
 const proef = (onderdeel: string, nu: number, metWerk: number): Verwachting[] => [
   { onderdeel, situatie: "nu", waarde: nu, bron: PROEF },
   { onderdeel, situatie: "met_werk", waarde: metWerk, bron: PROEF },
@@ -88,9 +88,9 @@ export const PERSONEN: Persoon[] = [
     // "Nu" opnieuw berekend op 26 november 2026: geen loonheffingskorting over de bijstand naast werk (docs/RECHT.md, deel 1, hoofdstuk 4).
     // Alleen in maand 1 tot en met 6 (fase start): daarna is de bijstand lager en het inkomen anders (€ 29.780). Daarvoor is geen proefberekening.
     verwacht: [
-      { onderdeel: "Zorgtoeslag", situatie: "nu", waarde: 220, bron: PROEF_HK, fase: "start" },
+      { onderdeel: "Zorgtoeslag", situatie: "nu", waarde: 238, bron: PROEF_HK, fase: "start" },
       { onderdeel: "Zorgtoeslag", situatie: "met_werk", waarde: 179, bron: PROEF },
-      { onderdeel: "Huurtoeslag", situatie: "nu", waarde: 469, bron: PROEF_HK, fase: "start" },
+      { onderdeel: "Huurtoeslag", situatie: "nu", waarde: 479, bron: PROEF_HK, fase: "start" },
       { onderdeel: "Huurtoeslag", situatie: "met_werk", waarde: 404, bron: PROEF },
     ],
   },
