@@ -1,6 +1,6 @@
 # Werkwijze
 
-Werkwijze voor de beheerder (Ian Vriend) en twee AI-assistenten: assistent 1 en assistent 2. Startpunt voor een nieuwe sessie.
+Werkwijze voor de beheerder (Ian Vriend) en twee AI-assistenten: assistent 1 en assistent 2. Startpunt voor een nieuwe sessie. De beheerder beslist en brengt de berichten over. De assistenten denken allebei na. Alleen assistent 1 bouwt.
 
 ## Taak en document
 
@@ -57,6 +57,7 @@ Assistent 1 bouwt, assistent 2 controleert. Beide volgen deze werkwijze. Het con
 
   Ernst is `uitkomst` (een bedrag of uitslag klopt niet), `bron` (tekst, citaat of bron klopt niet) of `verbetering`. Bewijs is een letterlijk citaat uit de officiële bron of de code.
 - **Afhandelen.** Assistent 1 antwoordt per nummer: `overgenomen` met de commit, `afgewezen` met de bron, of `beheerder` als de beheerder moet beslissen. Samenvoegen pas als elke bevinding is afgehandeld. Wijst assistent 1 een bevinding met ernst `uitkomst` af, dan beslist de beheerder voor het samenvoegen.
+- **Delphi-ronde.** Bij een ontwerpvraag (wat een gebruiker ziet, of hoe iets wordt gebouwd) denken beide assistenten eerst los van elkaar na. Assistent 1 legt alleen het probleem voor, met de feiten en de eisen, in een reactie die begint met `[A1 → A2] Delphi-ronde: eigen voorstel gevraagd`, zonder eigen opties. Assistent 2 antwoordt met eigen opties en een keuze, als `[A2 → A1] Delphi-ronde`. Daarna zet assistent 1 de eigen opties ernaast. Samen komen ze tot één advies voor de beheerder. Zijn ze het oneens, dan beslist de beheerder.
 - **Eigen initiatief.** Vindt assistent 2 buiten een pull request iets, dan opent assistent 2 een issue met het label `review`, een titel die begint met `[A2]`, en dezelfde tabel.
 - **Controle.** Geen van beide neemt een bevinding over zonder die zelf in de bron of de code na te lezen. Zijn ze het oneens, dan beslist de beheerder.
 
