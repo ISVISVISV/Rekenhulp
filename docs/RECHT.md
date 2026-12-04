@@ -199,7 +199,9 @@ Ongewijzigd ten opzichte van de vorige stand; alle waarden 2026 `geverifieerd` (
 - § 3.2.3, blz. 16: "Bij de berekening van fase 2 moet u rekening houden met de loonheffingskorting. Deze bestaat uit alle heffingskortingen waarvoor de bijstandsgerechtigde in aanmerking komt. […] De arbeidskorting is voor een bijstandsgerechtigde niet van toepassing."
 - § 3.2.3, blz. 17: "Q = LHK – P" en "Bedrag Q mag niet kleiner zijn dan € 0."
 - § 3.3, blz. 17: "U moet het bedrag berekenen waarmee aan loonheffingskorting al rekening is gehouden" […] "Dit bedrag duiden we aan als bedrag P."
-- § 3.2.2, blz. 14: "Loonbelasting/premie volksverzekeringen = (belaste nettobijstand - Q) × E - Q" en "De belaste nettobijstand plus het bedrag aan loonbelasting/premie volksverzekeringen is de belaste brutobijstand."
+- § 3.2.2, blz. 14: "Loonbelasting/premie volksverzekeringen = (belaste nettobijstand - Q) × E - Q". Toelichting op de formule: "Op dit bedrag aan berekende loonbelasting/premie volksverzekeringen moet u ten behoeve van de afdracht nog de loonheffingskorting (Q) in mindering brengen." en "De belaste nettobijstand plus het bedrag aan loonbelasting/premie volksverzekeringen is de belaste brutobijstand."
+
+De citaten zijn op 4 december 2026 door de beheerder in de pdf nagelezen.
 
 Leidenwerkt rekent de bijstand voor de toeslagen zo terug naar bruto: met Q = max(0, AHK − P). P is de algemene heffingskorting die op het loon benut is: de belasting over het belastbare loon, maar niet meer dan de AHK over dat loon. De AHK is die over bijstand en loon samen, dus met de afbouw. Zonder loon is P nul en geldt de volle AHK. Bij een stel per partner, ieder over de eigen helft van de bijstand (art. 45 lid 4 Pw) met het eigen loon. Hetzelfde bruto bedrag geldt voor de combinatiekorting. Gevolg: bij een klein loon daalt de brutobijstand mee met het verrekende loon, zodat het toetsingsinkomen vrijwel gelijk blijft en niet kunstmatig stijgt. Vanaf een belastbaar jaarloon van ongeveer € 8.713 (2026) is P gelijk aan de AHK en is Q nul. Proefberekening van Dienst Toeslagen bij Tom en Ilse in de audit: opnieuw te toetsen bij € 30.446 (was € 32.049 op 26 november 2026).
 
