@@ -4,20 +4,35 @@ Wat er per versie is veranderd. De opzet volgt [Keep a Changelog](https://keepac
 
 Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op de afdruk.
 
-## Nog niet uitgebracht
+## 0.10.0 – 4 december 2026
+
+Leidenwerkt 0.10.0 en Leidengeldwijzer 0.6.0.
 
 ### Leidenwerkt
 
-- Stap 1 begint met uw geboortedatum, daarna de vraag naar een partner, zoals in Leidengeldwijzer. De foutsamenvatting volgt in stap 1 en stap 3 de volgorde van de vragen op de pagina.
-- Stap 3 "Werk en inkomen" in een andere volgorde: eerst het werk van uw partner en ander inkomen, dan uw eigen werk in één stuk, nu en straks (besluit 47). De afdruk volgt dezelfde volgorde.
+Uitkomsten:
+
+- Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting. Getoetst met een proefberekening van Dienst Toeslagen.
 - Alleenstaande ouder met een kind onder de 12 die al 6 maanden of langer werkt: de uitkomst rekent weer met de vrijlating voor alleenstaande ouders (art. 31 lid 2 onder r Pw). U kiest tussen "Met vrijlating (hoogstens 30 maanden)" en "Zonder vrijlating", omdat de rekenhulp niet weet hoeveel van die 30 maanden al voorbij is. Eerst stond er "Geen vrijlating meer".
 - Medische urenbeperking en al 6 maanden of langer werk: de uitleg noemt nu 15% (onderdeel y), zoals de tabel. Eerst stond er 25%.
-- Stap 3 heet nu "Werk en inkomen". De vragen over het werk van de partner en over ander inkomen staan daar, onder eigen kopjes. Stap 1 gaat alleen nog over u, uw partner en de kinderen (besluit 46).
-- Het loon van de partner vult u in zoals uw eigen loon: bruto of netto, per maand, week, 4 weken of uur. Bij een uurloon ook de uren en of het vakantiegeld er al in zit. De tabel en de afdruk tonen het zo ook.
-- Bij een netto loon per 4 weken staat nu ook de uitleg "13 keer per jaar loon".
 - Tabel "Zo is het bedrag opgebouwd": zonder bijstand vangt het netto loon het afrondingsverschil op, en anders het loon van de partner of het andere inkomen. "U houdt over" verspringt dan niet meer met € 1 op de urenschuif.
-- Bijstand naast werk: voor de toeslagen rekent de gemeente op de bijstand de heffingskorting die op het loon nog niet benut is (Q = AHK − P, Rekenregels bijstandsuitkeringen van de Belastingdienst). Bij weinig uren daalt de huurtoeslag niet meer kunstmatig. Ook voor de combinatiekorting.
-- Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent.
+
+Vragen:
+
+- Stap 1 begint met uw geboortedatum, daarna de vraag naar een partner, zoals in Leidengeldwijzer. Stap 1 gaat alleen nog over u, uw partner en de kinderen.
+- Stap 3 heet nu "Werk en inkomen": eerst het werk van uw partner en ander inkomen, dan uw eigen werk in één stuk, nu en straks (besluit 46 en 47).
+- Het loon van de partner vult u in zoals uw eigen loon: bruto of netto, per maand, week, 4 weken of uur. Bij een uurloon ook de uren en of het vakantiegeld er al in zit. De tabel en de afdruk tonen het zo ook.
+- De foutsamenvatting volgt in alle stappen de volgorde van de vragen op de pagina.
+
+Uitleg en afdruk:
+
+- Bij een netto loon per 4 weken staat nu ook de uitleg "13 keer per jaar loon".
+- Wat u heeft ingevuld: bij de opvang ook het aantal uur per maand, zoals Dienst Toeslagen rekent. Het werk van de partner en ander inkomen staan onder "Werk en inkomen".
+
+### Beide
+
+- Na "Volgende stap" met een fout gaat de focus direct naar de samenvatting van de fouten. Eerst gebeurde dat één beeldje later, en dan kon nieuwe invoer verdwijnen.
+- Zorgtoeslag 2027: de normpercentages en het afbouwpercentage staan erin (Besluit percentages drempel- en toetsingsinkomen zorgtoeslag). Het drempelinkomen volgt als Dienst Toeslagen het publiceert.
 
 ## 0.9.0 – 1 december 2026
 

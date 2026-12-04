@@ -65,7 +65,7 @@ Eigenaar van de documentatie: Ian Vriend.
 
 ## Status
 
-Leidenwerkt 0.9.0, Leidengeldwijzer 0.5.0. Beide inhoudelijk nagelopen in november 2026 door de beheerder en collega's. Controle: proefpersonen met officiële vergelijkingswaarden ([PROEFPERSONEN.md](docs/PROEFPERSONEN.md)), gebruikerstests ([CONTROLE.md](docs/CONTROLE.md), hoofdstuk 6) en een audit per app bij elke wijziging ([audit/README.md](audit/README.md), [audit/leidengeldwijzer/README.md](audit/leidengeldwijzer/README.md)). Bedragen 2027: zodra gepubliceerd ([JAARWISSEL.md](docs/JAARWISSEL.md)).
+Leidenwerkt 0.10.0, Leidengeldwijzer 0.6.0. Beide inhoudelijk nagelopen in november 2026 door de beheerder en collega's. Controle: proefpersonen met officiële vergelijkingswaarden ([PROEFPERSONEN.md](docs/PROEFPERSONEN.md)), gebruikerstests ([CONTROLE.md](docs/CONTROLE.md), hoofdstuk 6) en een audit per app bij elke wijziging ([audit/README.md](audit/README.md), [audit/leidengeldwijzer/README.md](audit/leidengeldwijzer/README.md)). Bedragen 2027: zodra gepubliceerd ([JAARWISSEL.md](docs/JAARWISSEL.md)).
 
 ## Makers
 

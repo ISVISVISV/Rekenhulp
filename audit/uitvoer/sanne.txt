@@ -369,7 +369,7 @@ Voor de vergoeding kijkt de gemeente naar uw inkomen zonder vakantiegeld. Dat is
 De combinatiekorting krijgt u via de aangifte of een voorlopige aanslag, niet via de werkgever.
 De korting gaat af van de belasting over uw loon en uw bijstand samen. Het bruto bedrag van de bijstand is teruggerekend uit het netto bedrag.
 
-Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.9.0.
+Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.10.0.
 
 ### Wat u heeft ingevuld (afdruk)
 
@@ -743,7 +743,7 @@ De gemeente Leiden vergoedt de eigen bijdrage voor kinderopvang als u de opvang 
 Voor de vergoeding kijkt de gemeente naar uw inkomen zonder vakantiegeld. Dat is hier benaderd door het gemiddelde netto loon te delen door 1,08.
 De combinatiekorting krijgt u via de aangifte of een voorlopige aanslag, niet via de werkgever.
 
-Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.9.0.
+Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.10.0.
 
 ### Wat u heeft ingevuld (afdruk)
 
@@ -1111,7 +1111,7 @@ De gemeente Leiden vergoedt de eigen bijdrage voor kinderopvang als u de opvang 
 Voor de vergoeding kijkt de gemeente naar uw inkomen zonder vakantiegeld. Dat is hier benaderd door het gemiddelde netto loon te delen door 1,08.
 De combinatiekorting krijgt u via de aangifte of een voorlopige aanslag, niet via de werkgever.
 
-Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.9.0.
+Berekend met de regels die gelden op 13 november 2026. Leidenwerkt versie 0.10.0.
 
 ### Wat u heeft ingevuld (afdruk)
 
