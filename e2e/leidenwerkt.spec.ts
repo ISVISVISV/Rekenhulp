@@ -722,6 +722,18 @@ test("partner werkt korter dan 6 maanden: ook voor het loon van de partner een v
   await geenToegankelijkheidsfouten(page);
 });
 
+test("stap 1 begint met de geboortedatum, en de foutsamenvatting volgt de volgorde van de pagina", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Begin met rekenen" }).click();
+  // Eerst uzelf, dan de partner: zoals in Leidengeldwijzer.
+  const eerste = page.locator("section").first().locator("label, legend").first();
+  await expect(eerste).toHaveText("Uw geboortedatum");
+  await page.getByRole("button", { name: "Volgende stap" }).click();
+  const regels = await page.locator(".foutsamenvatting li").allInnerTexts();
+  expect(regels[0]).toMatch(/^Uw geboortedatum/);
+  expect(regels[1]).toMatch(/^Woont u samen met een partner/);
+});
+
 test("stap 3 Werk en inkomen: het loon van de partner per uur, all-in, met de uren", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Begin met rekenen" }).click();

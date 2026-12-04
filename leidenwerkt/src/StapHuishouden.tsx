@@ -16,6 +16,8 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
     zet("kinderen", f.kinderen.map((k, j) => (i === j ? { ...k, ...wijziging } : k)));
   return (
     <section>
+      {/* Eerst uzelf, dan de partner: zoals in Leidengeldwijzer. */}
+      <Datum id="geboren" legend="Uw geboortedatum" eigen waarde={f.geboren} onChange={(v) => zet("geboren", v)} fout={fouten.geboren} />
       <Keuze
         naam="partner"
         legend="Woont u samen met een partner?"
@@ -30,7 +32,6 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
           ["ja", "Ja"],
         ]}
       />
-      <Datum id="geboren" legend="Uw geboortedatum" eigen waarde={f.geboren} onChange={(v) => zet("geboren", v)} fout={fouten.geboren} />
 
       {f.leefvorm === "paar" && (
         <>
