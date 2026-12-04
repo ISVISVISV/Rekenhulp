@@ -23,6 +23,10 @@ Niet doen (besloten op 23 november 2026): een koppeling tussen Leidengeldwijzer 
 
 ## Rekenhulp
 
+Volgorde (afgesproken op 4 december 2026, #239): pull request #241, de bedragen van 2027 en versie 1.0.0, dan de eindejaarsuitkering, dan stap 7, dan het jaar waarin iemand gaat werken.
+
+- [ ] Leidenwerkt: de eindejaarsuitkering (besluit 44). Na versie 1.0.0.
+- [ ] Leidenwerkt: het jaar waarin iemand gaat werken (besluit 45). Na stap 7. Eerst een schets, en het blok moet op de afdruk passen.
 - [ ] Leiden: de kwijtschelding van gemeentelijke belastingen als bedrag (nu alleen een melding); daarvoor zijn de tarieven en de rekenregels voor de betalingscapaciteit nodig.
 
 
