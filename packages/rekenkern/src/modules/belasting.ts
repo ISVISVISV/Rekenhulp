@@ -74,14 +74,15 @@ export function benutteKorting(l: Lezer, belastbaarJaar: Bedrag): LoonErnaast {
  * Bruto jaarbedrag van een uitkering bij een gegeven netto jaarbedrag:
  * de bruto G waarvoor G − max(0, belasting(G) − Q) = netto.
  * Zonder loon is Q de AHK over G. Met loon ernaast is Q = max(0, AHK − P)
- * (Rekenregels bijstandsuitkeringen 2024, § 3.2.3 en § 3.3), met de AHK over uitkering en loon samen.
+ * (Rekenregels bijstandsuitkeringen 2024, § 3.2.3 en § 3.3). De AHK is die over de uitkering zelf: de gemeente
+ * past de loonheffingskorting toe op het eigen loon (de bijstand), met de afbouw.
  * Gebruikt voor het toetsingsinkomen van toeslagen.
  */
 export function brutoUitNetto(l: Lezer, nettoJaar: Bedrag, loon?: LoonErnaast): Bedrag {
   if (nettoJaar.lte(0)) return NUL;
   const schijven = l.schijven("ib.box1.schijven");
   const ahk = l.schijven("ib.ahk");
-  const korting = (g: Bedrag) => (loon ? max(NUL, stuksgewijs(ahk, g.plus(loon.belastbaarJaar)).minus(loon.benut)) : stuksgewijs(ahk, g));
+  const korting = (g: Bedrag) => (loon ? max(NUL, stuksgewijs(ahk, g).minus(loon.benut)) : stuksgewijs(ahk, g));
   const netto = (g: Bedrag) => g.minus(max(NUL, progressief(schijven, g).minus(korting(g))));
   let laag = nettoJaar;
   let hoog = nettoJaar.times(3);

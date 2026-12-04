@@ -740,6 +740,11 @@ describe("heffingskorting bij bijstand naast werk: Q = max(0, AHK − P) (Rekenr
     const { brutoUitNetto } = await import("../src/modules/belasting.js");
     expect(brutoUitNetto(l, D(15000), { belastbaarJaar: D(0), benut: D(0) }).toString()).toBe(brutoUitNetto(l, D(15000)).toString());
   });
+  it("de AHK gaat over de bijstand zelf: loon zonder benutte korting verandert niets", async () => {
+    const { brutoUitNetto } = await import("../src/modules/belasting.js");
+    // Bijstand en loon samen boven de afbouwgrens (€ 29.736 in 2026): toch de volle AHK over de bijstand.
+    expect(brutoUitNetto(l, D(20000), { belastbaarJaar: D(15000), benut: D(0) }).toString()).toBe(brutoUitNetto(l, D(20000)).toString());
+  });
   it("is de AHK al op het loon benut, dan is er meer bruto nodig voor hetzelfde netto bedrag", async () => {
     const { brutoUitNetto } = await import("../src/modules/belasting.js");
     expect(brutoUitNetto(l, D(6000), { belastbaarJaar: D(20000), benut: D(10000) }).gt(brutoUitNetto(l, D(6000)))).toBe(true);
