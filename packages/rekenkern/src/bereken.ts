@@ -228,7 +228,8 @@ function loonStappen(
     stap("Korting daarop: arbeidskorting per maand", r.arbeidskorting.div(12));
     stap(partner ? "Uw partner betaalt per maand aan belasting en premies" : "U betaalt per maand aan belasting en premies", r.heffing.div(12));
     stap("Netto per maand (gemiddeld, inclusief vakantiegeld)", r.nettoJaar.div(12));
-    aanname("Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.");
+    // Bij een all-in uurloon is er geen apart vakantiegeld om te verdelen.
+    if (werk?.vakantiegeld !== 0) aanname("Het vakantiegeld is over 12 maanden verdeeld. In werkelijkheid komt het meestal in mei of juni.");
     if (werk?.brutoVierwekenloon !== undefined || werk?.nettoVierwekenloon !== undefined) {
       aanname(partner ? "Bij een vierwekenloon krijgt uw partner 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand." : "Bij een vierwekenloon krijgt u 13 keer per jaar loon. Het loon is hier omgerekend naar een gemiddelde maand.");
     }
@@ -1240,6 +1241,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
   const vierweken = (w: Werk | undefined) => w?.brutoVierwekenloon !== undefined || w?.nettoVierwekenloon !== undefined;
   const week = (w: Werk | undefined) => w?.brutoWeekloon !== undefined || w?.nettoWeekloon !== undefined;
   const wie = (eigen: boolean, partner: boolean) => (eigen && partner ? "U en uw partner krijgen" : partner ? "Uw partner krijgt" : "U krijgt");
+  const verdiend = (eigen: boolean, partner: boolean) => (eigen && partner ? "wat u samen verdiende" : partner ? "wat uw partner verdiende" : "wat u verdiende");
   const eigen4 = vierweken(invoer.nieuwWerk);
   const partner4 = vierweken(invoer.partner?.werk);
   if ((eigen4 || partner4) && bijstandWerk && bijstandWerk.gt(0)) {
@@ -1247,7 +1249,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
       soort: "waarschuwing",
       kop: "Loon per 4 weken",
       bron: CITATEN.pw45,
-      tekst: `${wie(eigen4, partner4)} 13 keer per jaar loon. Eén keer per jaar ${partner4 ? "komt er" : "krijgt u"} twee keer loon in dezelfde maand. In die maand krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.`,
+      tekst: `${wie(eigen4, partner4)} 13 keer per jaar loon. Eén keer per jaar ${partner4 ? "komt er" : "krijgt u"} twee keer loon in dezelfde maand. In die maand krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt ${verdiend(eigen4, partner4)}.`,
     });
   }
   const eigenWeek = week(invoer.nieuwWerk);
@@ -1257,7 +1259,7 @@ function signalen(invoer: Invoer, regels: RegelSet, huidig: Situatie, werk: Situ
       soort: "waarschuwing",
       kop: "Loon per week",
       bron: CITATEN.pw45,
-      tekst: `${wie(eigenWeek, partnerWeek)} elke week loon. In sommige maanden ${partnerWeek ? "komt er" : "krijgt u"} 5 keer loon in plaats van 4. In die maanden krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt wat u verdiende.`,
+      tekst: `${wie(eigenWeek, partnerWeek)} elke week loon. In sommige maanden ${partnerWeek ? "komt er" : "krijgt u"} 5 keer loon in plaats van 4. In die maanden krijgt u waarschijnlijk minder of geen bijstand, omdat de gemeente per maand kijkt ${verdiend(eigenWeek, partnerWeek)}.`,
     });
   }
   // Bovenaan wat iemand moet doen, dan wat er verandert of vervalt, dan wat blijft.

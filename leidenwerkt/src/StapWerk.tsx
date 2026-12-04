@@ -88,7 +88,7 @@ function LoonVelden({
                       ? "Bruto loon per 4 weken"
                       : per === "nettovierweken"
                         ? "Netto loon per 4 weken"
-                        : "Bruto loon per maand") + voor
+                        : "Bruto loon per maand") + voor + (partner ? " van uw partner" : "")
           }
           hint={
             per === "uur"
@@ -120,7 +120,7 @@ function LoonVelden({
       {per === "uur" && (
         <Keuze
           naam={`${prefix}allIn`}
-          legend="Zit het vakantiegeld al in dit uurloon?"
+          legend={partner ? "Zit het vakantiegeld al in het uurloon van uw partner?" : "Zit het vakantiegeld al in dit uurloon?"}
           hint={`Meestal komt het vakantiegeld apart, één keer per jaar. Bij uitzendwerk of in de horeca zit het soms al in het uurloon. Dat heet een all-in uurloon. Het staat in ${partner ? "het contract of op de loonstrook van uw partner" : "uw contract of op uw loonstrook"}.`}
           waarde={allIn}
           onChange={zetAllIn}
@@ -285,7 +285,7 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
         hint={
           <>
             <p>
-              Bijvoorbeeld partneralimentatie, een uitkering (zoals WW of Wajong) of een pensioen. Kinderalimentatie vulde u al in, bij uw kinderen. De gemeente vult uw inkomen aan tot de
+              Bijvoorbeeld partneralimentatie, een uitkering (zoals WW of Wajong) of een pensioen. {f.kinderen.length > 0 ? "Kinderalimentatie vulde u al in, bij uw kinderen. " : ""}De gemeente vult uw inkomen aan tot de
               bijstandsnorm. Met ander inkomen krijgt u dus minder bijstand. Kinderbijslag, kindgebonden budget en toeslagen telt u niet mee.
               Die rekent de rekenhulp zelf uit.
             </p>
@@ -335,6 +335,18 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
       )}
 
 
+      {/* Een kop voor het werk straks, zodat de vragen hieronder niet onder "Ander inkomen" vallen. */}
+      <h2 className="deel">
+        {!f.werktNu
+          ? "Het werk dat u overweegt"
+          : f.verandering === "meer"
+            ? "Meer uren werken"
+            : f.verandering === "erbij"
+              ? "Het extra werk"
+              : f.verandering === "ander"
+                ? "Het nieuwe werk"
+                : "Uw werk straks"}
+      </h2>
       {f.werktNu && (
         <Keuze
           naam="verandering"
@@ -366,7 +378,6 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
 
       {(!f.werktNu || f.verandering === "ander" || f.verandering === "erbij") && (
         <>
-          <h2 className="deel">{!f.werktNu ? "Het werk dat u overweegt" : f.verandering === "erbij" ? "Het extra werk" : "Het nieuwe werk"}</h2>
           <LoonVelden
             extra={f.werktNu && f.verandering === "erbij"}
             prefix="straks"

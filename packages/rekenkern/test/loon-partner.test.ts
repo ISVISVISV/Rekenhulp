@@ -54,6 +54,14 @@ describe("loon van de partner (#251)", () => {
 
   it("de melding over loon per 4 weken geldt ook voor het loon van de partner", () => {
     const r = bereken(stel({ brutoVierwekenloon: 400 }));
-    expect(r.signalen.find((s) => s.kop === "Loon per 4 weken")?.tekst).toContain("Uw partner krijgt 13 keer per jaar loon.");
+    const tekst = r.signalen.find((s) => s.kop === "Loon per 4 weken")?.tekst;
+    expect(tekst).toContain("Uw partner krijgt 13 keer per jaar loon.");
+    expect(tekst).toContain("kijkt wat uw partner verdiende.");
+  });
+
+  it("all-in uurloon: geen aanname over vakantiegeld dat over 12 maanden verdeeld is", () => {
+    const p = post(stel({ brutoUurloon: 15, urenPerWeek: 20, vakantiegeld: 0 }), "loon_partner")!;
+    expect(p.aannames.join(" ")).not.toContain("over 12 maanden verdeeld");
+    expect(p.aannames.join(" ")).toContain("Er is daarom geen vakantiegeld bij opgeteld.");
   });
 });
