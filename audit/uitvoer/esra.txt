@@ -338,9 +338,9 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 700 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nu12 uur per week, € 600 netto per maand. Werkt al 6 maanden of langer naast de bijstand.
 Ander werk8 uur per week, € 400 netto per maand.
-Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 8 uur, Zonder vrijlating
@@ -677,7 +677,7 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 700 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Ander inkomennee
 Werkt nu12 uur per week, € 600 netto per maand. Werkt al 6 maanden of langer naast de bijstand.
 Ander werk8 uur per week, € 400 netto per maand.
-Ander inkomennee
 Kosten per maandgeen ingevuld

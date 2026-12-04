@@ -8,6 +8,7 @@ Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op
 
 ### Leidenwerkt
 
+- Stap 3 "Werk en inkomen" in een andere volgorde: eerst het werk van uw partner en ander inkomen, dan uw eigen werk in één stuk, nu en straks (besluit 47). De afdruk volgt dezelfde volgorde.
 - Alleenstaande ouder met een kind onder de 12 die al 6 maanden of langer werkt: de uitkomst rekent weer met de vrijlating voor alleenstaande ouders (art. 31 lid 2 onder r Pw). U kiest tussen "Met vrijlating (hoogstens 30 maanden)" en "Zonder vrijlating", omdat de rekenhulp niet weet hoeveel van die 30 maanden al voorbij is. Eerst stond er "Geen vrijlating meer".
 - Medische urenbeperking en al 6 maanden of langer werk: de uitleg noemt nu 15% (onderdeel y), zoals de tabel. Eerst stond er 25%.
 - Stap 3 heet nu "Werk en inkomen". De vragen over het werk van de partner en over ander inkomen staan daar, onder eigen kopjes. Stap 1 gaat alleen nog over u, uw partner en de kinderen (besluit 46).

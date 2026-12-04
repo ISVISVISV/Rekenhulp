@@ -294,10 +294,10 @@ Kale huur€ 880 per maand
 Inkomen kind 2€ 3.000 bruto per jaar
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Partner werktnee
 Ander inkomennee
+Werkt nunee
+Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Kosten per maandgeen ingevuld
 
 ## 24 uur, Vanaf maand 7
@@ -589,8 +589,8 @@ Kale huur€ 880 per maand
 Inkomen kind 2€ 3.000 bruto per jaar
 Andere bewonersnee
 WERK EN INKOMEN
-Werkt nunee
-Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Partner werktnee
 Ander inkomennee
+Werkt nunee
+Nieuw werk24 uur per week, € 15 bruto per uur, vakantiegeld apart.
 Kosten per maandgeen ingevuld
