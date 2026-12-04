@@ -258,14 +258,14 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-06-1988
-Partneralimentatie€ 300 per maand
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 790 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 16 bruto per uur, vakantiegeld apart.
+Partneralimentatie€ 300 per maand
 Kosten per maandgeen ingevuld
 
 ## 20 uur, Vanaf maand 7
@@ -519,12 +519,12 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-06-1988
-Partneralimentatie€ 300 per maand
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 790 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 16 bruto per uur, vakantiegeld apart.
+Partneralimentatie€ 300 per maand
 Kosten per maandgeen ingevuld

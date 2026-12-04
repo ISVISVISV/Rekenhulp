@@ -1,7 +1,7 @@
-/** Stap 1 van Leidenwerkt: uw huishouden. U, uw partner, het inkomen naast werk, de kinderen en de opvang. */
+/** Stap 1 van Leidenwerkt: uw huishouden. U, uw partner, de kinderen en de opvang. */
 import { CITATEN, Lezer, standaardRegels, type Opvangsoort } from "@rekenhulp/rekenkern";
 import { Bron, Datum, Keuze, PartnerUitleg, TOESLAGPARTNER, Veld } from "@rekenhulp/ui";
-import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vraagToeslagpartner, vrijlatingMaanden, type Formulier } from "./formulier.ts";
+import { leeftijdOp, maxUurprijs, nieuwKind, rekendatum, vandaag, vraagToeslagpartner, type Formulier } from "./formulier.ts";
 import { antwoordHulp, type StapProps } from "./stap.ts";
 
 /** Hoogste uurprijs voor de toeslag, als tekst ("11,23"), of leeg als die voor vandaag niet bekend is. */
@@ -56,100 +56,7 @@ export function StapHuishouden({ f, zet, fouten }: StapProps) {
               ]}
             />
           )}
-          <Keuze
-            naam="partnerWerkt"
-            legend="Heeft uw partner betaald werk?"
-            hint="Kies alleen 'ja' als uw partner nu al werkt. Een bijbaan van een paar uur per week telt ook."
-            waarde={f.beantwoord.partnerWerkt ? f.partnerWerkt ? "ja" : "nee" : ""}
-            onChange={metAntwoord("partnerWerkt", (v) => zet("partnerWerkt", v === "ja"))}
-        fout={fouten.partnerWerkt}
-            opties={[
-              ["nee", "Nee"],
-              ["ja", "Ja"],
-            ]}
-          />
-          {f.partnerWerkt && (
-            <Veld
-              id="partnerBruto"
-              voorbeeld="bijv. 1.200"
-              label="Bruto maandloon van uw partner"
-              hint="Zonder vakantiegeld. Dit staat op de loonstrook."
-              waarde={f.partnerBruto}
-              onChange={(v) => zet("partnerBruto", v)}
-              fout={fouten.partnerBruto}
-              voorvoegsel="€"
-            />
-          )}
-          {f.partnerWerkt && (
-            <Keuze
-              naam="partnerWerktAl"
-              legend="Hoe lang werkt uw partner al naast de bijstand?"
-              hint={`Dit is nodig om uit te rekenen of uw partner een deel van het loon mag houden. Dat heet de vrijlating. Die geldt alleen in de eerste ${vrijlatingMaanden()} maanden.`}
-              waarde={f.partnerWerktAl}
-              onChange={(v) => zet("partnerWerktAl", v)}
-              fout={fouten.partnerWerktAl}
-              opties={[
-                ["kort", `Korter dan ${vrijlatingMaanden()} maanden`],
-                ["lang", `${vrijlatingMaanden()} maanden of langer`],
-              ]}
-            />
-          )}
         </>
-      )}
-
-      <Keuze
-        naam="heeftAnderInkomen"
-        legend={f.leefvorm === "paar" ? "Heeft u of uw partner ander inkomen dan bijstand en loon?" : "Heeft u ander inkomen dan bijstand en loon?"}
-        hint={
-          <>
-            <p>
-              Bijvoorbeeld partneralimentatie, een uitkering (zoals WW of Wajong) of een pensioen. Kinderalimentatie vult u hierna in, bij de kinderen. De gemeente vult uw inkomen aan tot de
-              bijstandsnorm. Met ander inkomen krijgt u dus minder bijstand. Kinderbijslag, kindgebonden budget en toeslagen telt u niet mee.
-              Die rekent de rekenhulp zelf uit.
-            </p>
-            <p className="bron-blok">
-              Bron: <Bron citaat={CITATEN.pw32} />, <Bron citaat={CITATEN.alimentatie} />
-            </p>
-          </>
-        }
-        waarde={f.beantwoord.heeftAnderInkomen ? f.heeftAnderInkomen ? "ja" : "nee" : ""}
-        onChange={metAntwoord("heeftAnderInkomen", (v) => zet("heeftAnderInkomen", v === "ja"))}
-        fout={fouten.heeftAnderInkomen}
-        opties={[
-          ["nee", "Nee"],
-          ["ja", "Ja"],
-        ]}
-      />
-      {f.heeftAnderInkomen && (
-        <div className="groep-velden">
-          <p className="uitleg-paar">Vul in wat u heeft. Heeft u iets niet? Laat het vak leeg.</p>
-          <Veld
-            id="partneralimentatie"
-            voorbeeld="bijv. 300"
-            label="Partneralimentatie per maand (wat u ontvangt)"
-            hint={
-              <>
-                <p>Alimentatie voor uzelf, van uw ex-partner. Over dit bedrag betaalt u nog belasting. De rekenhulp trekt die er zelf af.</p>
-                <p className="bron-blok">
-                  Bron: <Bron citaat={CITATEN.pw31lid3} />
-                </p>
-              </>
-            }
-            waarde={f.partneralimentatie}
-            onChange={(v) => zet("partneralimentatie", v)}
-            fout={fouten.partneralimentatie}
-            voorvoegsel="€"
-          />
-          <Veld
-            id="anderInkomen"
-            voorbeeld="bijv. 250"
-            label={f.leefvorm === "paar" ? "Ander inkomen per maand van u en uw partner samen (wat op uw rekening komt)" : "Ander inkomen per maand (wat op uw rekening komt)"}
-            waarde={f.anderInkomen}
-            onChange={(v) => zet("anderInkomen", v)}
-            fout={fouten.anderInkomen}
-            voorvoegsel="€"
-          />
-        </div>
       )}
 
       <h2 className="deel">Kinderen</h2>

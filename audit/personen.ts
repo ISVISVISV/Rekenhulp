@@ -78,12 +78,12 @@ export const PERSONEN: Persoon[] = [
       { naam: "eerst bij iemand anders in huis", begin: { woont: "kostgeld", kaleHuur: "0", kostendelers: "1" }, wijzig: { woont: "huur", zelfstandig: true, kaleHuur: "750" } },
       { naam: "eerst alimentatie, daarna Nee", begin: { heeftAnderInkomen: true, partneralimentatie: "300" }, wijzig: { heeftAnderInkomen: false } },
       { naam: "eerst een kind met kinderalimentatie, daarna Nee bij kinderen", begin: { leefvorm: "alleenstaande_ouder", kinderen: [kind("01-03-2020")], kinderalimentatieJa: true, kinderalimentatie: "250" }, wijzig: { leefvorm: "alleenstaande", kinderen: [] } },
-      { naam: "eerst met partner die werkt, daarna geen partner", begin: { leefvorm: "paar", partnerGeboren: "01-03-1988", partnerWerkt: true, partnerBruto: "450", partnerWerktAl: "kort" }, wijzig: { leefvorm: "alleenstaande" } },
+      { naam: "eerst met partner die werkt, daarna geen partner", begin: { leefvorm: "paar", partnerGeboren: "01-03-1988", partnerWerkt: true, partnerPer: "maand", partnerLoon: "450", partnerWerktAl: "kort" }, wijzig: { leefvorm: "alleenstaande" } },
     ],
   },
   {
     naam: "Tom en Ilse: stel, Ilse werkt kort, Tom 32 uur",
-    f: formulier({ leefvorm: "paar", geboren: "01-06-1985", partnerGeboren: "01-06-1987", partnerWerkt: true, partnerBruto: "450", partnerWerktAl: "kort", ...huur("820"), per: "maand", loon: "2300", uren: "32" }),
+    f: formulier({ leefvorm: "paar", geboren: "01-06-1985", partnerGeboren: "01-06-1987", partnerWerkt: true, partnerPer: "maand", partnerLoon: "450", partnerWerktAl: "kort", ...huur("820"), per: "maand", loon: "2300", uren: "32" }),
     omwegen: [{ naam: "eerst partner werkt niet", begin: { partnerWerkt: false }, wijzig: { partnerWerkt: true } }],
     // "Nu" opnieuw berekend op 4 december 2026: heffingskorting over de bijstand naast werk met Q = max(0, AHK − P) (docs/RECHT.md, deel 1, hoofdstuk 4, #240).
     // Alleen in maand 1 tot en met 6 (fase start): daarna is de bijstand lager en het inkomen anders (€ 28.177). Daarvoor is geen proefberekening.
@@ -152,7 +152,8 @@ export const PERSONEN: Persoon[] = [
       geboren: "01-03-1990",
       partnerGeboren: "01-03-1992",
       partnerWerkt: true,
-      partnerBruto: "420",
+      partnerPer: "maand",
+      partnerLoon: "420",
       partnerWerktAl: "kort",
       kinderen: [kind("01-03-2022"), kind("01-03-2007", { inkomen: "4000" })],
       ...huur("840"),

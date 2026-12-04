@@ -379,14 +379,14 @@ Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
 Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 24 uur, Vanaf maand 7
@@ -753,14 +753,14 @@ Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
 Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -1121,12 +1121,12 @@ Huishoudenzonder partner, met kinderen
 Geboren01-03-1993
 Kind 1geboren 01-03-2022. Kinderdagverblijf, 30 uur per week (ongeveer 130 uur per maand) × € 10,25.
 Kinderalimentatie€ 280 per maand
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 690 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk24 uur per week, € 1.300 netto per maand. U heeft de urenschuif verschoven naar 32 uur.
+Ander inkomennee
 Kosten per maandgeen ingevuld

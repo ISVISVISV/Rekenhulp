@@ -239,14 +239,14 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 300 netto per week.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 20 uur, Vanaf maand 7
@@ -484,14 +484,14 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 300 netto per week.
+Ander inkomennee
 Kosten per maandgeen ingevuld
 
 ## 32 uur
@@ -721,12 +721,12 @@ Wat u heeft ingevuld
 HUISHOUDEN
 Huishoudenzonder partner en zonder kinderen
 Geboren01-03-1990
-Ander inkomennee
 WONING
 Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 750 per maand
 Andere bewonersnee
-WERK
+WERK EN INKOMEN
 Werkt nunee
 Nieuw werk20 uur per week, € 300 netto per week. U heeft de urenschuif verschoven naar 32 uur.
+Ander inkomennee
 Kosten per maandgeen ingevuld
