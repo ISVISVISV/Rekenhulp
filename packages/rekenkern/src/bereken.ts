@@ -518,7 +518,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     const brutoBijstand = bijstandAanvrager.plus(bijstandPartner);
     if (bijstandJaar.gt(0) && (aanvragerWerkt || partnerWerkt)) {
       aanname(
-        "Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is. Daarmee is de bijstand teruggerekend naar bruto.",
+        "Wie naast de bijstand werkt, krijgt de loonheffingskorting eerst op het loon. Over de bijstand rekent de gemeente alleen het deel dat daarna nog over is.",
       );
     }
     if (paar) {

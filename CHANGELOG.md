@@ -4,6 +4,12 @@ Wat er per versie is veranderd. De opzet volgt [Keep a Changelog](https://keepac
 
 Het versienummer staat in `package.json`, in de voettekst van de rekenhulp en op de afdruk.
 
+## Nog niet uitgebracht
+
+### Leidenwerkt
+
+- Aannames bij de toeslagen: de zin "Daarmee is de bijstand teruggerekend naar bruto" is weg. De aanname daarna zegt het al.
+
 ## 0.10.0 – 4 december 2026
 
 Leidenwerkt 0.10.0 en Leidengeldwijzer 0.6.0.
