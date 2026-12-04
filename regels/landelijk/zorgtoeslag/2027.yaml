@@ -19,22 +19,34 @@ parameters:
     omschrijving: Drempelinkomen zorgtoeslag
     eenheid: euro_per_jaar
     status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+    notitie: 'Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 4 december 2026. Ter controle als die er is: de Belastingdienst noemt als hoogste inkomen voor 2027 € 43.017 zonder en € 54.290 met toeslagpartner (pagina "Hoeveel inkomen mag ik hebben voor zorgtoeslag?").'
   - id: zt.normpercentage.zonder_partner
     omschrijving: Normpercentage van het drempelinkomen, zonder toeslagpartner
     eenheid: breuk
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: percentage, breuk: "0.01930" }
+    status: geverifieerd
+    bron: &bpzt
+      titel: Besluit percentages drempel- en toetsingsinkomen zorgtoeslag, art. 1 (BWBR0030989)
+      url: https://wetten.overheid.nl/BWBR0030989/2026-01-01
+      geraadpleegd_op: 2026-12-04
+    citaat: &cbpzt
+      kop: "Besluit percentages drempel- en toetsingsinkomen zorgtoeslag, art. 1, schema, berekeningsjaar 2027"
+      tekst: "Het percentage van het drempelinkomen respectievelijk het percentage van het toetsingsinkomen, bedoeld in artikel 2, derde lid, van de Wet op de zorgtoeslag, worden voor de hierna genoemde berekeningsjaren vastgesteld als in navolgend schema […] 2027 1,930% 4,307% 13,760% 13,760%"
+      versie: "geldend van 01-01-2026 t/m heden, geraadpleegd op 4 december 2026"
   - id: zt.normpercentage.met_partner
     omschrijving: Normpercentage van het drempelinkomen, met toeslagpartner
     eenheid: breuk
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: percentage, breuk: "0.04307" }
+    status: geverifieerd
+    bron: *bpzt
+    citaat: *cbpzt
   - id: zt.afbouwpercentage
     omschrijving: Percentage van het toetsingsinkomen boven het drempelinkomen
     eenheid: breuk
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening zorgtoeslag 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: percentage, breuk: "0.13760" }
+    status: geverifieerd
+    bron: *bpzt
+    citaat: *cbpzt
   - id: zt.vermogen.zonder_partner
     omschrijving: Zorgtoeslag 2027, hoogste vermogen op 1 januari 2027 zonder toeslagpartner
     eenheid: euro
