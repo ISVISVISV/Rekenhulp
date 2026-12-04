@@ -32,7 +32,7 @@ Kort, met waar het meer staat. De volledige tekst staat in de geschiedenis van d
 
 - **16.** Kinderalimentatie staat bij de kinderen, als ja/nee-vraag met daarna het bedrag. Ander inkomen staat in stap 3 (besluit 46).
 - **17.** Staat de urenschuif op een ander aantal uren dan het ingevulde loon, dan noemt de zin onder de tabel beide urenaantallen.
-- **18.** Een stap in delen heeft een kop met een streep over de hele breedte erboven ("Kinderen", "Uw werk nu").
+- **18.** Een stap in delen heeft een kop met een streep over de hele breedte erboven ("Kinderen", "Uw werk"). Begint een stap met een deel, dan heeft die eerste kop geen streep.
 - **19.** Leidengeldwijzer werkt ook met de AOW-leeftijd: grenzen uit art. 22 Pw, en de AIO-aanvulling van de SVB in plaats van bijstand. Zie RECHT.md.
 - **20.** Toeslagen met de AOW-leeftijd: bruto teruggerekend uit het netto bedrag, met de tarieven voor AOW-gerechtigden. Met ander inkomen erbij: "misschien".
 - **21.** Individuele inkomenstoeslag: een stel telt als één geheel. Heeft één van beiden de AOW-leeftijd, dan: nee. Zie RECHT.md.

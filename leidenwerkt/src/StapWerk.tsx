@@ -336,7 +336,7 @@ export function StapWerk({ f, zet, fouten }: StapProps) {
         ]}
       />
 
-      {/* Een kop voor het werk straks, zodat de vragen hieronder niet onder "Ander inkomen" vallen. */}
+      {/* Een kop voor het werk straks, zodat de vragen hieronder een eigen deel zijn, na het werk van nu. */}
       <h2 className="deel">
         {!f.werktNu
           ? "Het werk dat u overweegt"
