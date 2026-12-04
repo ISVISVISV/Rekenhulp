@@ -733,8 +733,9 @@ test("stap 3 Werk en inkomen: het loon van de partner per uur, all-in, met de ur
   await verder(page);
   await page.getByLabel("In een koopwoning").check();
   await verder(page);
-  await expect(page.getByRole("heading", { name: "Werk van uw partner" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Ander inkomen" })).toBeVisible();
+  // Besluit 47: partner, ander inkomen, dan het eigen werk in één stuk.
+  const koppen = await page.locator("h2.deel").allInnerTexts();
+  expect(koppen).toEqual(["Werk van uw partner", "Ander inkomen", "Uw werk", "Het werk dat u overweegt"]);
   await kiesLoon(page, "Bruto loon per maand");
   await page.getByRole("textbox", { name: "Bruto loon per maand" }).fill("900");
   await page.getByRole("textbox", { name: /Hoeveel uur per week gaat u werken/ }).fill("16");

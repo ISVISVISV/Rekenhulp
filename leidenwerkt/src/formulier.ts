@@ -590,14 +590,7 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
   const ingevuldeUren = getal(f.werktNu && f.verandering === "meer" ? f.meerUren : f.uren);
   const geschoven = schuifUren !== undefined && ingevuldeUren !== undefined && schuifUren !== ingevuldeUren ? ` U heeft de urenschuif verschoven naar ${schuifUren} uur.` : "";
   const werk: [string, string][] = [];
-  if (f.werktNu) {
-    werk.push(["Werkt nu", `${f.nuUren} uur per week, ${loon(f.nuPer, f.nuLoon, f.nuAllIn)}. Werkt ${f.werktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.`]);
-    if (heeftOpvang(f)) werk.push(["Opvang nu al", f.opvangNu === "ja" ? "ja" : "nee"]);
-  } else werk.push(["Werkt nu", "nee"]);
-  if (f.werktNu && f.verandering === "meer") werk.push(["Straks", `${f.meerUren} uur per week bij het huidige werk.${geschoven}`]);
-  else if (f.werktNu && f.verandering === "erbij") werk.push(["Werk erbij", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
-  else werk.push([f.werktNu ? "Ander werk" : "Nieuw werk", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
-  if (f.medisch) werk.push(["Medische urenbeperking", "ja"]);
+  // Zelfde volgorde als stap 3 (besluit 47): partner, ander inkomen, dan het eigen werk.
   if (paar) {
     werk.push([
       "Partner werkt",
@@ -611,6 +604,14 @@ export function ingevuld(f: Formulier, schuifUren?: number): { kop: string; rege
     if (getal(f.partneralimentatie)) werk.push(["Partneralimentatie", `${euroTekst(f.partneralimentatie)} per maand`]);
     if (getal(f.anderInkomen)) werk.push(["Ander inkomen", `${euroTekst(f.anderInkomen)} netto per maand`]);
   }
+  if (f.werktNu) {
+    werk.push(["Werkt nu", `${f.nuUren} uur per week, ${loon(f.nuPer, f.nuLoon, f.nuAllIn)}. Werkt ${f.werktAl === "lang" ? `al ${vrijlatingMaanden()} maanden of langer` : `korter dan ${vrijlatingMaanden()} maanden`} naast de bijstand.`]);
+    if (heeftOpvang(f)) werk.push(["Opvang nu al", f.opvangNu === "ja" ? "ja" : "nee"]);
+  } else werk.push(["Werkt nu", "nee"]);
+  if (f.medisch) werk.push(["Medische urenbeperking", "ja"]);
+  if (f.werktNu && f.verandering === "meer") werk.push(["Straks", `${f.meerUren} uur per week bij het huidige werk.${geschoven}`]);
+  else if (f.werktNu && f.verandering === "erbij") werk.push(["Werk erbij", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
+  else werk.push([f.werktNu ? "Ander werk" : "Nieuw werk", `${f.uren} uur per week, ${loon(f.per, f.loon, f.allIn)}.${geschoven}`]);
   const kosten = [
     f.reiskosten && `reiskosten ${euroTekst(f.reiskosten)}`,
     f.vergoeding && `reiskostenvergoeding ${euroTekst(f.vergoeding)}`,

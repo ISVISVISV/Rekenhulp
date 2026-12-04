@@ -263,9 +263,9 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 790 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Partneralimentatie€ 300 per maand
 Werkt nunee
 Nieuw werk20 uur per week, € 16 bruto per uur, vakantiegeld apart.
-Partneralimentatie€ 300 per maand
 Kosten per maandgeen ingevuld
 
 ## 20 uur, Vanaf maand 7
@@ -524,7 +524,7 @@ Woninghuurwoning met eigen voordeur, keuken, wc en douche
 Kale huur€ 790 per maand
 Andere bewonersnee
 WERK EN INKOMEN
+Partneralimentatie€ 300 per maand
 Werkt nunee
 Nieuw werk20 uur per week, € 16 bruto per uur, vakantiegeld apart.
-Partneralimentatie€ 300 per maand
 Kosten per maandgeen ingevuld
