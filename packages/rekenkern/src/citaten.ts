@@ -20,8 +20,8 @@ export interface Citaat {
 export const CITATEN = {
   sleutelpasWie: {
     titel: "Leiden, Beleidsregels Sleutelpas 2026, art. 2.2 en 3.1",
-    url: "https://zoek.officielebekendmakingen.nl/gmb-2025-429670.html",
-    versie: "geraadpleegd op 21 november 2026",
+    url: "https://lokaleregelgeving.overheid.nl/CVDR744950",
+    versie: "geldend vanaf 4 december 2026, geraadpleegd op 13 december 2026",
     tekst:
       "Een aantal inwoners is uitgesloten om een aanvraag te doen voor een Sleutelpas, dat zijn: a. Inwoners die in detentie of een instelling te verblijven. […] c. Inwoners die uit Rijkskas bekostigd onderwijs volgen en in verband daarmee aanspraak kunnen maken op studiefinanciering op grond van de Wet studiefinanciering 2000 of de Wet tegemoetkoming onderwijsbijdrage en schoolkosten, tenzij deze persoon zorgt draagt over een ten laste komend kind en het gezinsinkomen niet meer bedraagt dan 130% van het sociaal minimum. […] De Sleutelpas wordt ambtshalve toegekend aan inwoners, die: a. Een algemene bijstandsuitkering ontvangen vanuit de Participatiewet; b. Een uitkering ontvangen vanuit de IOAW, IOAZ of Bbz;",
   },
@@ -101,10 +101,10 @@ export const CITATEN = {
   },
   sleutelpasSchuld: {
     titel: "Leiden, Beleidsregels Sleutelpas 2026, art. 2.3",
-    url: "https://zoek.officielebekendmakingen.nl/gmb-2025-429670.html",
-    versie: "geraadpleegd op 21 november 2026",
+    url: "https://lokaleregelgeving.overheid.nl/CVDR744950",
+    versie: "geldend vanaf 4 december 2026 (gewijzigd bij Gemeenteblad 2026, 562278), geraadpleegd op 13 december 2026",
     tekst:
-      "De rechthebbende heeft geen draagkracht als: a. Het (gezins)inkomen van de rechthebbende niet hoger is dan 130% van het Wettelijk Sociaal Minimum (WSM), en; b. De rechthebbende is toegelaten tot de schuldsaneringsregeling (volgens de WSNP). c. De rechthebbende meedoet aan een schuldregeling die door de gemeente is afgesloten (MSNP). Dit geldt zolang die persoon zich aan de afspraken van de regeling houdt.",
+      "De rechthebbende heeft geen draagkracht als: a. het (gezins-)inkomen van de rechthebbende niet hoger is dan 130% van het Wettelijk Sociaal Minimum (WSM); b. de rechthebbende is toegelaten tot de schuldsaneringsregeling op grond van de Wet schuldsanering natuurlijke personen (WSNP); of c. de rechthebbende deelneemt aan een schuldregeling die door de gemeente is afgesloten (MSNP), zolang de rechthebbende zich aan de afspraken van die regeling houdt.",
   },
   stadsbankSchuldregeling: {
     titel: "Leiden, Bankreglement stadsbank gemeente Leiden 2025, art. 1",
@@ -364,8 +364,8 @@ export const CITATEN = {
   },
   awirPartner2027: {
     titel: "Algemene wet inkomensafhankelijke regelingen, art. 3 lid 1 en 2 (vanaf 1 januari 2027, Stb. 2026, 326)",
-    url: "https://zoek.officielebekendmakingen.nl/stb-2026-326.html",
-    versie: "in werking met ingang van 1 januari 2027",
+    url: "https://wetten.overheid.nl/BWBR0018472/2027-01-01",
+    versie: "toekomstige tekst vanaf 1 januari 2027, geraadpleegd op 13 december 2026",
     tekst:
       "1. De echtgenoot of geregistreerd partner van de belanghebbende wordt als partner van de belanghebbende aangemerkt. […] Indien de belanghebbende geen echtgenoot of geregistreerd partner heeft, wordt als partner van de belanghebbende aangemerkt degene die als ingezetene op hetzelfde woonadres als de belanghebbende is ingeschreven in de basisregistratie personen […], indien zowel diegene als de belanghebbende de leeftijd van 18 jaar heeft bereikt, en: a. met wie de belanghebbende een notarieel samenlevingscontract is aangegaan; […]",
   },
