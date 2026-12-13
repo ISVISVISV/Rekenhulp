@@ -5,23 +5,40 @@ parameters:
   - id: pw.norm.alleenstaande
     omschrijving: Bijstandsnorm alleenstaande (ouder), 21 jaar tot AOW-leeftijd, netto incl. vakantietoeslag
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "1448.05" }
+    status: geverifieerd
+    bron: &stcrt43045
+      titel: Staatscourant 2026, 43045 — Mededeling SZW over de per 1 januari 2027 gewijzigde bedragen (1 december 2026)
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html
+      geraadpleegd_op: 2026-12-13
+    citaat: &cstcJ3
+      kop: "Staatscourant 2026, 43045, onderdeel J.3"
+      tekst: "3. De bedragen, genoemd in artikel 21 van de Participatiewet, bedragen: a. in onderdeel a: € 1.448,05; en b. in onderdeel b: € 2.068,63."
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.norm.gehuwden
     omschrijving: Bijstandsnorm gehuwden/samenwonenden, beiden 21 jaar tot AOW-leeftijd, netto incl. vakantietoeslag
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "2068.63" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ3
   - id: pw.norm.aow.alleenstaande
     omschrijving: Bijstandsnorm alleenstaande (ouder) met de AOW-leeftijd, netto incl. vakantietoeslag (art. 22 a Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "1621.78" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcJ4
+      kop: "Staatscourant 2026, 43045, onderdeel J.4"
+      tekst: "4. De bedragen, genoemd in artikel 22 van de Participatiewet, bedragen: a. in onderdeel a: € 1.621,78; b. in onderdeel b: € 2.223,80; en c. in onderdeel c: € 2.223,80."
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.norm.aow.gehuwden
     omschrijving: Bijstandsnorm gehuwden/samenwonenden van wie een of beiden de AOW-leeftijd hebben, netto incl. vakantietoeslag (art. 22 b en c Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "2223.80" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ4
   - id: pw.bijverdien.percentage
     omschrijving: Bijverdienregeling art. 34a lid 1 onder a Pw, onder de AOW-leeftijd (deel van de inkomsten uit arbeid per maand)
     eenheid: breuk
@@ -109,70 +126,113 @@ parameters:
   - id: pw.norm.inrichting.alleenstaande
     omschrijving: Norm bij verblijf in een inrichting, alleenstaande (ouder), netto incl. vakantietoeslag (art. 23 lid 1 a Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedragen per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "458.47" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcJ6
+      kop: "Staatscourant 2026, 43045, onderdeel J.6"
+      tekst: "6. De bedragen, genoemd in artikel 23 van de Participatiewet, bedragen: a. in het eerste lid, onderdeel a: € 458,47; b. in het eerste lid, onderdeel b: € 713,16; c. in het tweede lid, onderdeel a: € 50,00; en d. in het tweede lid, onderdeel b: € 111,00."
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.norm.inrichting.gehuwden
     omschrijving: Norm bij verblijf in een inrichting, gehuwden, netto incl. vakantietoeslag (art. 23 lid 1 b Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedragen per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "713.16" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ6
   - id: pw.norm.inrichting.verhoging_alleenstaande
     omschrijving: Verhoging van de norm bij verblijf in een inrichting, alleenstaande (ouder) (art. 23 lid 2 a Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedragen per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "50.00" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ6
   - id: pw.norm.inrichting.verhoging_gehuwden
     omschrijving: Verhoging van de norm bij verblijf in een inrichting, gehuwden (art. 23 lid 2 b Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedragen per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "111.00" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ6
   - id: pw.norm.jong.alleenstaande
     omschrijving: Jongerennorm, alleenstaande (ouder) van 18, 19 of 20 jaar, netto incl. vakantietoeslag (art. 20 lid 1 a Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Normenbrief en Staatscourant-mededeling per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "357.46" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcJ2
+      kop: "Staatscourant 2026, 43045, onderdeel J.2"
+      tekst: "2. De bedragen, genoemd in artikel 20 van de Participatiewet, bedragen: a. in het eerste lid, onderdeel a: € 357,46; […] d. in het tweede lid, onderdeel a: € 357,46; […]"
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.vermogensgrens.alleenstaande
     omschrijving: Vermogensgrens bijstand, alleenstaande (art. 34 lid 3 a Pw)
     eenheid: euro
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "8265" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcJ9
+      kop: "Staatscourant 2026, 43045, onderdeel J.9"
+      tekst: "9. De bedragen, genoemd in artikel 34, van de Participatiewet, bedragen: a. in het tweede lid, onderdeel d: € 69.700,00; b. in het derde lid, onderdeel a: € 8.265,00; c. in het derde lid, onderdeel b: € 16.530,00; en d. in het derde lid, onderdeel c: € 16.530,00."
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.vermogensgrens.alleenstaande_ouder
     omschrijving: Vermogensgrens bijstand, alleenstaande ouder (art. 34 lid 3 b Pw)
     eenheid: euro
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "16530" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ9
   - id: pw.vermogensgrens.gehuwden
     omschrijving: Vermogensgrens bijstand, gehuwden samen (art. 34 lid 3 c Pw)
     eenheid: euro
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "16530" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ9
   - id: pw.vermogen.woning_vrij
     omschrijving: Vermogen in de eigen woning dat niet meetelt voor de bijstand (art. 34 lid 2 d Pw)
     eenheid: euro
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "69700" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcJ9
   - id: pw.studietoeslag.18
     omschrijving: Studietoeslag, wettelijk minimum per maand, 18 jaar (art. 7a d)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "198.96" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcG1
+      kop: "Staatscourant 2026, 43045, onderdeel G.1"
+      tekst: "1. De bedragen, genoemd in artikel 7a van het Besluit loonkostensubsidie en minimumbedragen studietoeslag Participatiewet 2021, bedragen: a. in onderdeel a: € 397,91; b. in onderdeel b: € 318,33; c. in onderdeel c: € 238,75; d. in onderdeel d: € 198,96; […]"
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: pw.studietoeslag.19
     omschrijving: Studietoeslag, wettelijk minimum per maand, 19 jaar (art. 7a c)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "238.75" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcG1
   - id: pw.studietoeslag.20
     omschrijving: Studietoeslag, wettelijk minimum per maand, 20 jaar (art. 7a b)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "318.33" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcG1
   - id: pw.studietoeslag.21
     omschrijving: Studietoeslag, wettelijk minimum per maand, 21 jaar en ouder (art. 7a a Besluit, art. 36b Pw)
     eenheid: euro_per_maand
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "397.91" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcG1
   - id: pw.premie.maximum
     omschrijving: Premie die niet meetelt als inkomen, als die helpt bij werk (art. 31 lid 2 onder j Pw), per kalenderjaar
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Bedrag per 1 januari 2027 verwacht begin december 2026.
+    waarde: { soort: bedrag, bedrag: "3509.00" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: &cstcJ7
+      kop: "Staatscourant 2026, 43045, onderdeel J.7"
+      tekst: "7. De bedragen, genoemd in artikel 31, tweede lid, van de Participatiewet, bedragen: a. in onderdeel j: € 3.509,00; en b. in onderdeel m: € 1.250,00;"
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"

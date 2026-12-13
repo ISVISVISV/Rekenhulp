@@ -5,23 +5,37 @@ parameters:
   - id: kgb.per_kind
     omschrijving: Maximaal kindgebonden budget per kind per jaar
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "2716" }
+    status: geverifieerd
+    bron: &stcrt43045
+      titel: Staatscourant 2026, 43045 — Mededeling SZW over de per 1 januari 2027 gewijzigde bedragen (1 december 2026)
+      url: https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html
+      geraadpleegd_op: 2026-12-13
+    citaat: &cstcX2totenmet5
+      kop: "Staatscourant 2026, 43045, onderdeel X.2 tot en met 5"
+      tekst: "2. De bedragen, genoemd in artikel 2, tweede lid, van de Wet op het kindgebonden budget, bedragen: a. in onderdeel a: € 2.716 en b. in onderdeel b: € 2.716. 3. Het bedrag, genoemd in artikel 2, vierde lid, van de Wet op het kindgebonden budget, bedraagt € 743. 4. Het bedrag, genoemd in artikel 2, vijfde lid, van de Wet op het kindgebonden budget, bedraagt € 990. 5. Het bedrag, genoemd in artikel 2, zesde lid, van de Wet op het kindgebonden budget, bedraagt € 3.505."
+      versie: "mededeling van 1 december 2026, geraadpleegd op 13 december 2026"
   - id: kgb.verhoging_12
     omschrijving: Verhoging per kind van 12 tot en met 15 jaar
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "743" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcX2totenmet5
   - id: kgb.verhoging_16
     omschrijving: Verhoging per kind van 16 of 17 jaar
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "990" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcX2totenmet5
   - id: kgb.alleenstaande_ouderkop
     omschrijving: Extra bedrag voor een ouder zonder toeslagpartner
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "3505" }
+    status: geverifieerd
+    bron: *stcrt43045
+    citaat: *cstcX2totenmet5
   - id: kgb.drempel.alleenstaand
     omschrijving: Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner
     eenheid: euro_per_jaar
@@ -35,8 +49,16 @@ parameters:
   - id: kgb.afbouwpercentage
     omschrijving: Afbouw als percentage van het toetsingsinkomen boven de drempel
     eenheid: breuk
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: percentage, breuk: "0.0805" }
+    status: geverifieerd
+    bron:
+      titel: Wet op het kindgebonden budget art. 2 en 3 (wetten.overheid.nl, versie 1 januari 2027)
+      url: https://wetten.overheid.nl/BWBR0022751/2027-01-01
+      geraadpleegd_op: 2026-12-13
+    citaat:
+      kop: "Wet op het kindgebonden budget, art. 3 lid 5 (versie 1 januari 2027)"
+      tekst: "Met ingang van de hieronder genoemde data komen de percentages, genoemd in artikel 2, zevende en achtste lid, te luiden: a. met ingang van 1 januari 2026 7,60%; b. met ingang van 1 januari 2027 8,05%; c. met ingang van 1 januari 2028 8,50%."
+      versie: "toekomstige tekst van 1 januari 2027 tot en met 31 december 2027, geraadpleegd op 13 december 2026"
   - id: kgb.vermogen.zonder_partner
     omschrijving: Kindgebonden budget 2027, hoogste vermogen zonder toeslagpartner
     eenheid: euro

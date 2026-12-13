@@ -158,7 +158,8 @@ describe("Leidengeldwijzer: kindgebonden budget en kinderopvangtoeslag zonder to
 describe("Leidengeldwijzer: art. 24a Pw bij een partner met studiefinanciering", () => {
   const i = (toeslagpartner?: boolean) =>
     check({
-      aanvrager: { leeftijd: 40, inkomen: { loon: 1000 } },
+      // Met € 1.000 loon lag dit stel na de normen van 2027 net onder de grens; € 1.100 ligt er duidelijk boven.
+      aanvrager: { leeftijd: 40, inkomen: { loon: 1100 } },
       partner: { leeftijd: 30, inkomen: { studiefinanciering: 400 } },
       toeslagpartner,
       kinderen: [{ leeftijd: 5 }],
