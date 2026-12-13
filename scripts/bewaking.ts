@@ -232,10 +232,10 @@ async function paginaAanwijzingen(statussen: MomentStatus[], kalender: Bronstroo
   const uit: Aanwijzing[] = [];
   for (const s of statussen) {
     const b = kalender.find((x) => x.naam === s.bron);
-    if (s.status === "binnen" || !b?.pagina) continue;
+    if (s.status === "binnen" || !b?.pagina || !s.zoek) continue;
     const jaar = s.ingang.slice(0, 4);
     const url = b.pagina.url.replaceAll("{jaar}", jaar);
-    const zoek = b.pagina.zoek.replaceAll("{jaar}", jaar);
+    const zoek = s.zoek.replaceAll("{jaar}", jaar);
     try {
       const r = await fetch(url, { headers: { "User-Agent": "Leidenwerkt-bewaking (github.com/ISVISVISV/Rekenhulp)" }, signal: AbortSignal.timeout(30_000) });
       if (!r.ok) continue;

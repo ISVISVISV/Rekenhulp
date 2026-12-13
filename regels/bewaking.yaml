@@ -106,7 +106,8 @@ lokaal:
 #   bronstroom (test in bewaking.test.ts).
 # - momenten: ingang, verwacht_vanaf en te_laat_na als "MM-DD", zonder jaar. Een venster mag over de jaarwisseling lopen.
 # - ritme: wet — verandert alleen bij een wetswijziging; de wettenbank hierboven bewaakt dat.
-# - pagina: een pagina zonder zoekdienst; {jaar} is het jaar van de ingang. Een treffer is alleen een aanwijzing.
+# - pagina: een pagina zonder zoekdienst, met zoek (of zoek per moment); {jaar} is het jaar van de ingang. Een treffer is
+#   alleen een aanwijzing, nooit een fout.
 # De tabel in docs/JAARWISSEL.md komt hieruit (npm run docs).
 kalender:
   - naam: Bijstandsnormen en bedragen Participatiewet
@@ -126,23 +127,28 @@ kalender:
     raakt: [aow.bruto., aow.vakantiegeld.]
     waar: svb.nl, bedragen AOW (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel AOW)
     bestand: "`landelijk/aow/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    # De SVB zet de nieuwe bedragen "eind juni en eind december" op de pagina (13 december 2026 nagelezen).
+    pagina: { url: "https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen" }
     momenten:
-      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
-      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31", zoek: "vanaf 1 januari {jaar}" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30", zoek: "vanaf 1 juli {jaar}" }
   - naam: Kinderbijslag
     raakt: [akw.]
     waar: svb.nl, bedragen kinderbijslag
     bestand: "`landelijk/kinderbijslag/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    # De tabel heeft kolommen per halfjaar; "2027" alleen staat er al (betaaldagen). Daarom de kolomkop.
+    pagina: { url: "https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag" }
     momenten:
-      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
-      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31", zoek: "eerste en tweede kwartaal {jaar}" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30", zoek: "derde en vierde kwartaal {jaar}" }
   - naam: Toeslagenwet (sociaal minimum)
     raakt: [tw.]
     waar: uwv.nl, sociaal minimum (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel Toeslagenwet)
     bestand: "`landelijk/toeslagenwet/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    pagina: { url: "https://www.uwv.nl/nl/toeslag/sociaal-minimum" }
     momenten:
-      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
-      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31", zoek: "sociaal minimum vanaf 1 januari {jaar}" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30", zoek: "sociaal minimum vanaf 1 juli {jaar}" }
   - naam: Belasting (tarieven en heffingskortingen)
     raakt: [ib.]
     waar: Belastingplan in het Staatsblad, en de tabellen van belastingdienst.nl
