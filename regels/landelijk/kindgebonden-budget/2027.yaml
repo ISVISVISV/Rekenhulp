@@ -39,13 +39,23 @@ parameters:
   - id: kgb.drempel.alleenstaand
     omschrijving: Toetsingsinkomen tot waar het maximale bedrag geldt, zonder toeslagpartner
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "30910" }
+    status: geverifieerd
+    bron: &tk2027
+      titel: Dienst Toeslagen, Toeslagenkaart 2027 (TG 710 - 1Z71PL, november 2026)
+      url: https://download.belastingdienst.nl/toeslagen/docs/toeslagenkaart_tg7101z71pl.pdf
+      geraadpleegd_op: 2026-12-13
+    citaat: &ctk2027
+      kop: "Dienst Toeslagen, Toeslagenkaart 2027, Kindgebonden budget"
+      tekst: "Maximale toeslag Aantal kinderen Alleenstaande ouder bij een inkomen tot en met € 30.910 Ouder met toeslagpartner bij een inkomen tot en met € 40.560 […] Afbouwpercentage Voor een inkomen hoger dan € 30.910 (alleenstaande ouder) of € 40.560 (ouder met toeslagpartner) geldt een afbouwpercentage van 8,05%."
+      versie: "november 2026, geraadpleegd op 13 december 2026"
   - id: kgb.drempel.partners
     omschrijving: Toetsingsinkomen tot waar het maximale bedrag geldt, met toeslagpartner
     eenheid: euro_per_jaar
-    status: ontbrekend
-    notitie: Staat in Dienst Toeslagen, Berekening kindgebonden budget 2027. Nog niet gepubliceerd op 29 november 2026.
+    waarde: { soort: bedrag, bedrag: "40560" }
+    status: geverifieerd
+    bron: *tk2027
+    citaat: *ctk2027
   - id: kgb.afbouwpercentage
     omschrijving: Afbouw als percentage van het toetsingsinkomen boven de drempel
     eenheid: breuk
