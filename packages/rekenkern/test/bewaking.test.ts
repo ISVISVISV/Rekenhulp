@@ -46,12 +46,19 @@ describe("Gemeenteblad", () => {
   });
   it("één melding als hetzelfde besluit in het Gemeenteblad en de CVDR staat", () => {
     const g = gemeenteblad(GMB, l)[0];
-    const c = { ...g, sleutel: "cvdr:CVDR999_1" };
+    const c = { ...g, sleutel: "cvdr:CVDR744950_2" };
     const ander = { sleutel: "pub:stcrt-1", titel: g.titel, tekst: "" };
     expect(zonderDubbeleGemeente([g, c, ander], [], "2026-12-13").map((m) => m.sleutel)).toEqual(["gmb:gmb-2026-562278", "pub:stcrt-1"]);
-    // Al eerder gemeld (binnen 90 dagen): geen nieuwe melding. Langer geleden: wel.
-    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-12-03" }], "2026-12-13")).toEqual([]);
-    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-06-01" }], "2026-12-13")).toHaveLength(1);
+    // Al eerder gemeld uit het Gemeenteblad (binnen 30 dagen): geen CVDR-melding. Langer geleden: wel.
+    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-12-03", sleutel: g.sleutel }], "2026-12-13")).toEqual([]);
+    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-11-01", sleutel: g.sleutel }], "2026-12-13")).toHaveLength(1);
+  });
+  it("een tweede wijziging uit dezelfde bron komt altijd door", () => {
+    const g = gemeenteblad(GMB, l)[0];
+    const c2 = { ...g, sleutel: "cvdr:CVDR744950_3" };
+    expect(zonderDubbeleGemeente([c2], [{ titel: g.titel, datum: "2026-12-10", sleutel: "cvdr:CVDR744950_2" }], "2026-12-13")).toHaveLength(1);
+    const g2 = { ...g, sleutel: "gmb:gmb-2026-599999" };
+    expect(zonderDubbeleGemeente([g2], [{ titel: g.titel, datum: "2026-12-10", sleutel: g.sleutel }], "2026-12-13")).toHaveLength(1);
   });
 });
 

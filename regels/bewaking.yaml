@@ -92,11 +92,12 @@ publicaties:
 # Per gemeente twee zoekopdrachten met dezelfde titelwoorden: de geldende regelgeving (CVDR, SRU 1.2) en het
 # Gemeenteblad (SRU 2.0 van repository.overheid.nl, w.publicatienaam==Gemeenteblad and dt.creator==<gemeente>,
 # op 13 december 2026 nagelopen). Het Gemeenteblad bevat ook besluiten die niet in de CVDR komen, zoals nieuwe bedragen.
+# titel_niet geldt voor beide zoekopdrachten (CQL "not dcterms.title any" / "not dt.title any", ook nagelopen).
 lokaal:
   - gemeente: Leiden
     naam: Leidse regelingen (bijstand, inkomenstoeslag, Sleutelpas, kwijtschelding)
-    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie studietoeslag armoede kinderopvang schuldhulpverlening vermogen minimaregelingen armoederegelingen minimabeleid individuele toeslag toeslagen indexering bedragen normbedragen
-    titel_niet: omgevingsvergunning
+    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie studietoeslag armoede kinderopvang schuldhulpverlening vermogen minimaregelingen armoederegelingen minimabeleid individuele toeslag toeslagen indexering bedragen normbedragen bijstandsnorm bijstandsnormen
+    titel_niet: omgevingsvergunning toezichthouder toezichthouders
     raakt: [leiden.]
 
 # Waarschuwing ruim vóór het einde van een geldigheidsperiode zonder opvolger.
