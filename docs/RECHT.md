@@ -42,7 +42,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Loonheffing en kortingen | geverifieerd | – |
 | Zorgtoeslag | geverifieerd | 6 geverifieerd, 1 ontbrekend |
 | Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
-| Kindgebonden budget | geverifieerd | 7 geverifieerd, 2 ontbrekend |
+| Kindgebonden budget | geverifieerd | geverifieerd |
 | Kinderbijslag | geverifieerd | – |
 | Kinderopvangtoeslag | geverifieerd | geverifieerd |
 | AOW | geverifieerd | – |
