@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { bereken, standaardRegels, type Invoer, type Resultaat } from "../src/index.ts";
+import { bereken, RegelSet, ruweParameters, standaardRegels, type Invoer, type Resultaat } from "../src/index.ts";
 import { Lezer } from "../src/regels.ts";
 import { D } from "../src/geld.ts";
 import { nettoLoon, brutoUitNetto, progressief, stuksgewijs } from "../src/modules/belasting.ts";
@@ -78,8 +78,13 @@ describe("bijstand", () => {
     expect(post(bereken(basis({ datum: "2026-07-01" })), "huidig", "bijstand")?.perMaand).toBe("1419.46");
   });
 
-  it("rekent niet met verzonnen normen voor 2027", () => {
-    const r = bereken(basis({ datum: "2027-01-15" }));
+  it("rekent voor 2027 met de norm uit de Staatscourant (Stcrt. 2026, 43045)", () => {
+    expect(post(bereken(basis({ datum: "2027-01-15" })), "huidig", "bijstand")?.perMaand).toBe("1448.05");
+  });
+
+  it("rekent niet met verzonnen normen", () => {
+    const zonder = new RegelSet(ruweParameters.filter((p) => !(p.id === "pw.norm.alleenstaande" && p.geldig_van === "2027-01-01")));
+    const r = bereken(basis({ datum: "2027-01-15" }), zonder);
     const b = post(r, "huidig", "bijstand");
     expect(b?.perMaand).toBeNull();
     expect(b?.ontbrekendeParameter).toBe("pw.norm.alleenstaande");

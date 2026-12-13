@@ -28,21 +28,21 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 
 | Onderwerp | 2026 | 2027 |
 | --- | --- | --- |
-| Bijstandsnorm | geverifieerd | ontbrekend |
+| Bijstandsnorm | geverifieerd | geverifieerd |
 | Kostendelersnorm | geverifieerd | geverifieerd |
 | Inkomstenvrijlating (art. 31) | geverifieerd | – |
-| Premie (art. 31 lid 2 j) | geverifieerd | ontbrekend |
+| Premie (art. 31 lid 2 j) | geverifieerd | geverifieerd |
 | Bijverdienregeling (art. 34a) | – | geverifieerd |
 | Overgangsrecht 2027 | – | geverifieerd |
 | Vakantietoeslag bijstand | geverifieerd | geverifieerd |
 | Aftrek WGA-premie bij verrekenen (2027) | – | geverifieerd |
 | Niet-rechthebbende partner | geverifieerd | – |
-| Vermogen bijstand | geverifieerd | ontbrekend |
-| Studietoeslag | geverifieerd | ontbrekend |
+| Vermogen bijstand | geverifieerd | geverifieerd |
+| Studietoeslag | geverifieerd | geverifieerd |
 | Loonheffing en kortingen | geverifieerd | – |
 | Zorgtoeslag | geverifieerd | 6 geverifieerd, 1 ontbrekend |
 | Huurtoeslag | geverifieerd | 14 geverifieerd, 2 ontbrekend |
-| Kindgebonden budget | geverifieerd | 2 geverifieerd, 7 ontbrekend |
+| Kindgebonden budget | geverifieerd | 7 geverifieerd, 2 ontbrekend |
 | Kinderbijslag | geverifieerd | – |
 | Kinderopvangtoeslag | geverifieerd | geverifieerd |
 | AOW | geverifieerd | – |
