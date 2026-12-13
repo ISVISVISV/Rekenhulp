@@ -95,6 +95,14 @@ describe("de kalender in regels/bewaking.yaml", () => {
   it("de vaste wetsregels zijn geverifieerd", () => {
     expect(wetNietGeverifieerd(cfg.kalender, ruweParameters, "2026-12-13")).toEqual([]);
   });
+  it("een bronstroom met een pagina heeft een zoektekst, voor de bronstroom of voor elk moment", () => {
+    for (const b of cfg.kalender.filter((x) => x.pagina)) for (const m of b.momenten ?? []) expect(m.zoek ?? b.pagina!.zoek, b.naam).toBeTruthy();
+  });
+  it("de zoektekst per moment gaat voor de zoektekst van de bronstroom", () => {
+    const k: Bronstroom[] = [{ naam: "AOW", raakt: ["aow."], waar: "", pagina: { url: "x", zoek: "algemeen" }, momenten: [{ ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30", zoek: "vanaf 1 juli {jaar}" }, { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }] }];
+    const st = kalenderStatus(k, [p("aow.a", "2026-07-01", "2026-12-31")], "2026-12-13");
+    expect(st.map((x) => x.zoek)).toEqual(["vanaf 1 juli {jaar}", "algemeen"]);
+  });
   it("de tabel noemt elke bronstroom", () => {
     const t = kalenderTabel(cfg.kalender);
     for (const b of cfg.kalender) expect(t).toContain(`| ${b.naam} |`);

@@ -12,6 +12,8 @@ export interface Moment {
   ingang: string;
   verwacht_vanaf: string;
   te_laat_na: string;
+  /** Zoektekst op de pagina voor dit moment, als die per moment anders is (bijvoorbeeld "vanaf 1 juli {jaar}"). */
+  zoek?: string;
 }
 
 export interface Bronstroom {
@@ -29,13 +31,15 @@ export interface Bronstroom {
    * Een pagina zonder zoekdienst waar het nieuwe jaar te zien is. {jaar} wordt het jaar van de ingangsdatum.
    * Een treffer is alleen een aanwijzing ("mogelijk al online"), nooit een fout.
    */
-  pagina?: { url: string; zoek: string };
+  pagina?: { url: string; zoek?: string };
 }
 
 export type Status = "binnen" | "nu verwacht" | "te laat";
 
 export interface MomentStatus {
   bron: string;
+  /** De zoektekst voor de pagina bij dit moment (uit het moment of de bronstroom). */
+  zoek?: string;
   ingang: string;
   vanaf: string;
   teLaat: string;
@@ -105,7 +109,7 @@ export function kalenderStatus(kalender: Bronstroom[], params: RuweParameter[], 
         .map(([id]) => id)
         .sort();
       const status: Status = open.length === 0 ? "binnen" : datum <= c.teLaat ? "nu verwacht" : "te laat";
-      uit.push({ bron: b.naam, ...c, status, open });
+      uit.push({ bron: b.naam, ...c, status, open, zoek: m.zoek ?? b.pagina?.zoek });
     }
   }
   return uit;
