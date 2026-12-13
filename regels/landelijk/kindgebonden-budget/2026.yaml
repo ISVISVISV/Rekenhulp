@@ -33,6 +33,7 @@ parameters:
     omschrijving: Extra bedrag voor een ouder zonder toeslagpartner (€ 5.996 − € 2.580 bij één kind)
     eenheid: euro_per_jaar
     waarde: { soort: bedrag, bedrag: "3416" }
+    afgeleid: "€ 5.996 (1 kind, alleenstaande ouder) − € 2.580 (1 kind, ouder met toeslagpartner)."
     status: geverifieerd
     bron: *dt_kgb
     citaat: *cberekening

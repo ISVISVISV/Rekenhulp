@@ -14,3 +14,32 @@ parameters:
     waarde: { soort: bedrag, bedrag: "5" }
     status: onbevestigd
     bron: { titel: Blog, url: "https://www.rekensite.example/x", geraadpleegd_op: 2026-11-08 }
+  - id: test.tikfout
+    omschrijving: Bedrag dat anders is overgenomen dan het citaat
+    eenheid: euro_per_maand
+    waarde: { soort: bedrag, bedrag: "1484.05" }
+    status: geverifieerd
+    bron: { titel: Officieel, url: "https://zoek.officielebekendmakingen.nl/x", geraadpleegd_op: 2026-12-13 }
+    citaat: { kop: "Test", tekst: "a. in onderdeel a: € 1.448,05; en b. in onderdeel b: € 2.068,63.", versie: "test" }
+  - id: test.deel_van_groter_getal
+    omschrijving: Percentage dat alleen als deel van een groter getal in het citaat staat
+    eenheid: breuk
+    waarde: { soort: percentage, breuk: "0.0805" }
+    status: geverifieerd
+    bron: { titel: Officieel, url: "https://zoek.officielebekendmakingen.nl/x", geraadpleegd_op: 2026-12-13 }
+    citaat: { kop: "Test", tekst: "met ingang van 1 januari 2027 18,05%", versie: "test" }
+  - id: test.goed
+    omschrijving: Getallen die wel letterlijk in het citaat staan, op verschillende manieren geschreven
+    eenheid: maanden
+    waarde: { soort: aantal, aantal: "12" }
+    status: geverifieerd
+    bron: { titel: Officieel, url: "https://zoek.officielebekendmakingen.nl/x", geraadpleegd_op: 2026-12-13 }
+    citaat: { kop: "Test", tekst: "binnen twaalf maanden", versie: "test" }
+  - id: test.afgeleid
+    omschrijving: Afgeleid getal met uitleg
+    eenheid: maanden
+    waarde: { soort: aantal, aantal: "804" }
+    afgeleid: "67 jaar × 12."
+    status: geverifieerd
+    bron: { titel: Officieel, url: "https://zoek.officielebekendmakingen.nl/x", geraadpleegd_op: 2026-12-13 }
+    citaat: { kop: "Test", tekst: "67 years for this group", versie: "test" }
