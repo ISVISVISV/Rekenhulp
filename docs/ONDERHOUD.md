@@ -19,6 +19,7 @@ Bedragen veranderen meestal op **1 januari** en **1 juli**, maar niet altijd. De
    - Kinderbijslag: svb.nl, bedragen kinderbijslag.
    - Leiden: lokaleregelgeving.overheid.nl (zoeken op "Leiden") en leiden.nl.
 2. **Maak een nieuw bestand** naast het oude, bijvoorbeeld `regels/landelijk/participatiewet/2027-07.yaml`. Kopieer het vorige bestand en pas aan: `geldig_van`, `geldig_tot` (laatste dag of leeg), per parameter de `waarde`, `bron` en `status`. Heeft een parameter een `citaat` (de letterlijke tekst die de app in de pop-up bij de bron toont), neem dan de tekst over uit de nieuwe versie, woord voor woord, met de nieuwe bedragen. Zet in het vorige bestand `geldig_tot` op de dag ervoor.
+   **Eén citaat, één bron.** Het hele citaat staat letterlijk op de pagina van zijn eigen link. Steunt een regel op twee bronnen, zet de tweede dan in `notitie` of in een eigen citaat. Na een wetswijziging: link naar de geldende tekst (wetten.overheid.nl of lokaleregelgeving.overheid.nl), niet naar de wijzigingswet.
 3. **Status:** `geverifieerd` alleen als u de officiële bron zelf hebt geopend en de waarde letterlijk hebt overgenomen. Anders `onbevestigd`. Onbekend: `ontbrekend` zonder waarde.
 4. **Sprong van meer dan 10%?** Zet in `notitie` waarom (bijvoorbeeld een wetswijziging). Zonder notitie weigert de CI het.
 5. **Controleer:** `npm test`. Daarna `npm run docs` (statustabel en proefpersonen bijwerken) en, als snapshots veranderen, een verklaring in de pull request (`docs/CONTROLE.md`, hoofdstuk 8).

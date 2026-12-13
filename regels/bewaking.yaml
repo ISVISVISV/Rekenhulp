@@ -108,6 +108,3 @@ bronnen_overslaan:
 # Stukjes van een citaat die op de pagina geen tekst zijn. Voorbeeld: op wetten.overheid.nl staat de formule van art. 22a als plaatje.
 tekst_niet_op_pagina:
   - "(40% + A x 30%) / A x B"
-  # Het citaat van pw.wga.gemiddeld_percentage combineert twee bronnen. Art. 7b lid 2 staat in Stcrt. 2025, 33979 (op
-  # 13 december 2026 nagelezen), niet op de pagina van Stcrt. 2026, 24832. De Regeling zelf bewaken we via BWBR0015738.
-  - "Het percentage, bedoeld in het eerste lid, wordt vastgesteld op grond van de volgende formule: gemiddelde percentage x 3 x 50%"
