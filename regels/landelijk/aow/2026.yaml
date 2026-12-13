@@ -6,6 +6,7 @@ parameters:
     omschrijving: AOW-leeftijd in maanden voor wie geboren is van 1 maart 1957 tot en met 31 december 1960 (67 jaar). Wie eerder geboren is, heeft in 2026 de AOW-leeftijd al.
     eenheid: maanden
     waarde: { soort: aantal, aantal: "804" }
+    afgeleid: "804 maanden = 67 jaar × 12."
     status: geverifieerd
     bron: &svb
       titel: SVB — Your AOW pension age
@@ -21,6 +22,7 @@ parameters:
     omschrijving: AOW-leeftijd in maanden voor wie geboren is van 1 januari 1961 tot en met 30 september 1964 (67 jaar en 3 maanden)
     eenheid: maanden
     waarde: { soort: aantal, aantal: "807" }
+    afgeleid: "807 maanden = 67 jaar × 12 + 3 maanden."
     status: geverifieerd
     bron: *svb
     citaat: *tabel

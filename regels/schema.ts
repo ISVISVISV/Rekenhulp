@@ -80,6 +80,11 @@ const Parameter = z
     bron: Bron.optional(),
     citaat: Citaat.optional(),
     notitie: z.string().optional(),
+    /**
+     * Uitleg als de waarde niet letterlijk in het citaat staat, maar eruit is afgeleid (bijvoorbeeld "804 maanden = 67 jaar").
+     * Zonder deze uitleg moet het getal letterlijk in het citaat staan (scripts/bouw-regels.ts).
+     */
+    afgeleid: z.string().optional(),
     /** De regel vervalt met de wet na geldig_tot: dat is geen ontbrekend gegeven (RegelSet.onbekendOp). */
     vervalt: z.literal(true).optional(),
   })

@@ -29,7 +29,8 @@ export interface Melding {
 interface Bewaking {
   wetten: { id: string; naam: string; raakt: string[] }[];
   publicaties: { naam: string; query: string; raakt: string[] }[];
-  lokaal: { gemeente: string; naam: string; titelwoorden: string; raakt: string[] }[];
+  /** titel_niet: woorden die een titel uitsluiten in het Gemeenteblad (bijvoorbeeld vergunningen voor een kinderopvang). */
+  lokaal: { gemeente: string; naam: string; titelwoorden: string; titel_niet?: string; raakt: string[] }[];
   waarschuw_dagen_voor_einde: number;
   halfjaarlijkse_controle_maanden: number[];
   /** Adressen (of een stuk ervan) waar de tekst pas met JavaScript op de pagina komt: geen controle op het citaat. */
@@ -153,6 +154,39 @@ export function lokaalMeldingen(xml: string, l: Bewaking["lokaal"][number]): Mel
   });
 }
 
+/**
+ * Gemeenteblad: elk besluit van de gemeente, ook een besluit dat niet in de geldende regelgeving (CVDR) komt. Bijvoorbeeld
+ * een collegebesluit met de nieuwe bedragen van de individuele inkomenstoeslag.
+ */
+export function gemeenteblad(xml: string, l: Bewaking["lokaal"][number]): Melding[] {
+  return records(xml).map((rec) => {
+    const id = velden(rec, "identifier")[0];
+    const titel = velden(rec, "title")[0] ?? id;
+    const url = velden(rec, "preferredUrl")[0] ?? `https://zoek.officielebekendmakingen.nl/${id}.html`;
+    return {
+      sleutel: `gmb:${id}`,
+      titel: `[bewaking] ${l.gemeente}: ${titel}`,
+      tekst: `Nieuw in het Gemeenteblad van ${l.gemeente}:\n\n> ${titel}\n\n- Link: ${url}\n- Raakt parameters: ${l.raakt.map((r) => `\`${r}*\``).join(", ")}\n\nEen beleidsregel komt later vaak ook in de geldende regelgeving (CVDR). Dat geeft geen tweede melding als de titel gelijk is.`,
+    };
+  });
+}
+
+/**
+ * Een besluit van de gemeente staat eerst in het Gemeenteblad en later vaak ook in de CVDR, met dezelfde titel.
+ * Eén melding is genoeg: een gemeentelijke melding vervalt als er in de afgelopen 90 dagen al een issue of melding met
+ * dezelfde titel is.
+ */
+export function zonderDubbeleGemeente(meldingen: Melding[], bestaand: { titel: string; datum: string }[], datum: string): Melding[] {
+  const sinds = plusDagen(datum, -90);
+  const gezien = new Set(bestaand.filter((b) => b.datum >= sinds).map((b) => b.titel));
+  return meldingen.filter((m) => {
+    if (!/^(gmb|cvdr):/.test(m.sleutel)) return true;
+    if (gezien.has(m.titel)) return false;
+    gezien.add(m.titel);
+    return true;
+  });
+}
+
 // ---------- Controles zonder externe bron ----------
 
 const plusDagen = (d: string, n: number) => {
@@ -207,12 +241,13 @@ export function halfjaarlijks(params: RuweParameter[], datum: string, maanden: n
 
 const markering = (m: Melding) => `<!-- bewaking:${m.sleutel} -->`;
 
-function bestaandeSleutels(): Set<string> {
+function bestaandeIssues(): { sleutels: Set<string>; titels: { titel: string; datum: string }[] } {
   execFileSync("gh", ["label", "create", "bewaking", "--color", "B3101C", "--description", "Automatische melding van een (mogelijke) wijziging", "--force"]);
-  const uit = execFileSync("gh", ["issue", "list", "--label", "bewaking", "--state", "all", "--limit", "1000", "--json", "body"], { encoding: "utf8" });
-  const set = new Set<string>();
-  for (const i of JSON.parse(uit) as { body: string }[]) for (const m of i.body.matchAll(/<!-- bewaking:(.*?) -->/g)) set.add(m[1]);
-  return set;
+  const uit = execFileSync("gh", ["issue", "list", "--label", "bewaking", "--state", "all", "--limit", "1000", "--json", "body,title,createdAt"], { encoding: "utf8" });
+  const sleutels = new Set<string>();
+  const lijst = JSON.parse(uit) as { body: string; title: string; createdAt: string }[];
+  for (const i of lijst) for (const m of i.body.matchAll(/<!-- bewaking:(.*?) -->/g)) sleutels.add(m[1]);
+  return { sleutels, titels: lijst.map((i) => ({ titel: i.title, datum: i.createdAt.slice(0, 10) })) };
 }
 
 async function main() {
@@ -248,6 +283,8 @@ async function main() {
   for (const l of cfg.lokaal) {
     const q = `dcterms.creator="${l.gemeente}" and dcterms.modified>=${sinds} and dcterms.title any "${l.titelwoorden}"`;
     await zoek(l.naam, `${CVDR}&maximumRecords=50&query=${encodeURIComponent(q)}`, (x) => lokaalMeldingen(x, l));
+    const g = `w.publicatienaam==Gemeenteblad and dt.creator==${l.gemeente} and dt.modified>=${sinds} and dt.title any "${l.titelwoorden}"${l.titel_niet ? ` not dt.title any "${l.titel_niet}"` : ""}`;
+    await zoek(`${l.naam} (Gemeenteblad)`, `${REPO}maximumRecords=50&query=${encodeURIComponent(g)}`, (x) => gemeenteblad(x, l));
   }
   // De bronnen zelf: werken de links, en staat onze letterlijke tekst er nog?
   const wortel = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
@@ -279,9 +316,8 @@ async function main() {
       console.log(`::notice title=Samenvatting::${[`Wijzigingen sinds ${sinds}`, ...uniek.map((m) => m.titel), ...fouten].join("%0A").slice(0, 3800)}`);
     return;
   }
-  const bestaand = bestaandeSleutels();
-  for (const m of uniek) {
-    if (bestaand.has(m.sleutel)) continue;
+  const bestaand = bestaandeIssues();
+  for (const m of zonderDubbeleGemeente(uniek.filter((m) => !bestaand.sleutels.has(m.sleutel)), bestaand.titels, datum)) {
     execFileSync("gh", ["issue", "create", "--title", m.titel, "--label", "bewaking", "--body", `${m.tekst}\n\n${markering(m)}`]);
     console.log(`Issue geopend: ${m.titel}`);
   }

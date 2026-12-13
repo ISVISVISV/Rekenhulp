@@ -89,10 +89,14 @@ publicaties:
     query: 'dt.title all "Participatiewet in balans" and (w.publicatienaam==Staatsblad or w.publicatienaam==Staatscourant)'
     raakt: [pw.]
 
+# Per gemeente twee zoekopdrachten met dezelfde titelwoorden: de geldende regelgeving (CVDR, SRU 1.2) en het
+# Gemeenteblad (SRU 2.0 van repository.overheid.nl, w.publicatienaam==Gemeenteblad and dt.creator==<gemeente>,
+# op 13 december 2026 nagelopen). Het Gemeenteblad bevat ook besluiten die niet in de CVDR komen, zoals nieuwe bedragen.
 lokaal:
   - gemeente: Leiden
     naam: Leidse regelingen (bijstand, inkomenstoeslag, Sleutelpas, kwijtschelding)
-    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie studietoeslag armoede kinderopvang schuldhulpverlening vermogen
+    titelwoorden: bijstand inkomenstoeslag inkomensvoorzieningen Participatiewet Sleutelpas Kindtegoed minima kwijtschelding re-integratie studietoeslag armoede kinderopvang schuldhulpverlening vermogen minimaregelingen armoederegelingen minimabeleid individuele toeslag toeslagen indexering bedragen normbedragen
+    titel_niet: omgevingsvergunning
     raakt: [leiden.]
 
 # Waarschuwing ruim vóór het einde van een geldigheidsperiode zonder opvolger.
