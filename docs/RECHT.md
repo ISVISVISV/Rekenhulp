@@ -79,10 +79,10 @@ De engine rekent met `decimal.js` en rondt niet tussentijds af, met deze uitzond
 
 | | 1 jan 2026 | 1 jul 2026 | 1 jan 2027 |
 | --- | --- | --- | --- |
-| Alleenstaande (ouder), 21 tot AOW (art. 21 a) | € 1.401,50 | € 1.419,46 | verwacht begin december 2026 |
-| Gehuwden, beiden 21 tot AOW (art. 21 b) | € 2.002,13 | € 2.027,79 | idem |
+| Alleenstaande (ouder), 21 tot AOW (art. 21 a) | € 1.401,50 | € 1.419,46 | € 1.448,05 |
+| Gehuwden, beiden 21 tot AOW (art. 21 b) | € 2.002,13 | € 2.027,79 | € 2.068,63 |
 
-Bron: [Rijksoverheid, hoogte bijstandsuitkering](https://www.rijksoverheid.nl/themas/werk/arbeidsomstandigheden/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering).
+Bron: [Rijksoverheid, hoogte bijstandsuitkering](https://www.rijksoverheid.nl/themas/werk/arbeidsomstandigheden/vraag-en-antwoord/bijstand/hoe-hoog-is-mijn-bijstandsuitkering). Per 1 januari 2027: [Stcrt. 2026, 43045](https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html), onderdeel J.3.
 
 #### Lagere norm bij geen of lage woonkosten (Leiden)
 
@@ -147,7 +147,7 @@ Bron: art. 34a en 78ff Pw ([versie 1 januari 2027](https://wetten.overheid.nl/BW
 | --- | --- | --- |
 | Onder de AOW-leeftijd (art. 34a lid 1 a) | 15% van de inkomsten uit arbeid per maand, **geen maximumbedrag** | ten hoogste 12 aaneengesloten maanden; het college kan verlengen als uitbreiding van de arbeidsomvang niet mogelijk is (lid 2); opnieuw bij een nieuw dienstverband (lid 3) |
 | Medisch urenbeperkt (lid 1 b) | 15% | geen maximale duur |
-| AOW-leeftijd (lid 1 c) | 25%, tot € 226 | geen maximale duur |
+| AOW-leeftijd (lid 1 c) | 25%, tot € 294,00 per maand (per 1 januari 2027, Stcrt. 2026, 43045, onderdeel J.10) | geen maximale duur |
 
 De uitzondering voor jongeren onder de 27 vervalt per 2027 (art. 31 lid 5 noemt dan alleen nog de onderdelen c en k).
 
