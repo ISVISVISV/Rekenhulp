@@ -1,13 +1,13 @@
 /**
  * Bewaking: verwerking van SRU-antwoorden (vorm zoals op 8 november 2026
- * nagelopen bij zoekservice.overheid.nl en repository.overheid.nl) en de
- * controles zonder externe bron.
+ * nagelopen bij zoekservice.overheid.nl en repository.overheid.nl). De
+ * jaarkalender staat in kalender.test.ts.
  */
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { aflopendeRegels, antwoordFouten, gemeenteblad, halfjaarlijks, lokaalMeldingen, publicatieMeldingen, records, velden, wetMeldingen, zoekVanaf, zonderDubbeleGemeente } from "../../../scripts/bewaking.ts";
-import { ruweParameters, type RuweParameter } from "../src/index.ts";
+import { antwoordFouten, gemeenteblad, lokaalMeldingen, overlapt, publicatieAanwijzingen, publicatieMeldingen, records, velden, wetMeldingen, zoekVanaf, zonderDubbeleGemeente } from "../../../scripts/bewaking.ts";
+import { ruweParameters } from "../src/index.ts";
 
 const BWB = `<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><version>1.2</version><numberOfRecords>1</numberOfRecords><records><record>
 <recordData><gzd><originalData><overheidbwb:meta><owmskern><dcterms:identifier>BWBR0015703</dcterms:identifier><dcterms:title>Participatiewet</dcterms:title>
@@ -62,34 +62,6 @@ describe("Gemeenteblad", () => {
   });
 });
 
-describe("controles zonder externe bron", () => {
-  const p = (id: string, van: string, tot: string | null, status: RuweParameter["status"] = "geverifieerd"): RuweParameter => ({
-    id,
-    omschrijving: id,
-    eenheid: "euro_per_maand",
-    status,
-    geldig_van: van,
-    geldig_tot: tot,
-  });
-  it("meldt ruim vóór geldig_tot als er geen opvolger is", () => {
-    const params = [p("a", "2026-01-01", "2026-12-31"), p("b", "2026-01-01", "2026-12-31"), p("b", "2027-01-01", null)];
-    const m = aflopendeRegels(params, "2026-11-20", 45);
-    expect(m).toHaveLength(1);
-    expect(m[0].tekst).toContain("`a`");
-    expect(m[0].tekst).not.toContain("`b`");
-    expect(aflopendeRegels(params, "2026-10-01", 45)).toHaveLength(0);
-  });
-  it("geen melding voor een regel die met de wet vervalt (vervalt: true)", () => {
-    expect(aflopendeRegels([{ ...p("c", "2026-01-01", "2026-12-31"), vervalt: true }], "2026-11-20", 45)).toHaveLength(0);
-  });
-  it("halfjaarlijkse lijst de hele maand juni en december, één sleutel per maand", () => {
-    const params = [p("x", "2026-01-01", null, "onbevestigd")];
-    expect(halfjaarlijks(params, "2026-12-03", [6, 12])[0].sleutel).toBe("halfjaar:2026-12");
-    expect(halfjaarlijks(params, "2026-12-24", [6, 12])[0].sleutel).toBe("halfjaar:2026-12");
-    expect(halfjaarlijks(params, "2026-11-03", [6, 12])).toHaveLength(0);
-  });
-});
-
 describe("de bewaking faalt niet stil", () => {
   it("een antwoord zonder aantal resultaten is een fout, geen 'niets nieuws'", () => {
     expect(antwoordFouten("Participatiewet", BWB)).toEqual([]);
@@ -112,3 +84,21 @@ describe("de bewaking faalt niet stil", () => {
   });
 });
 
+describe("aanwijzingen uit nieuwe publicaties", () => {
+  it("alleen voor bronstromen die nog niet binnen zijn en dezelfde parameters raken", () => {
+    expect(overlapt(["pw."], ["pw.norm."])).toBe(true);
+    expect(overlapt(["kgb."], ["pw.norm."])).toBe(false);
+    const kalender = [
+      { naam: "Bijstand", raakt: ["pw.norm."], waar: "" },
+      { naam: "Huurtoeslag", raakt: ["ht."], waar: "" },
+    ];
+    const statussen = [
+      { bron: "Bijstand", ingang: "2027-07-01", vanaf: "2027-05-15", teLaat: "2027-06-20", status: "nu verwacht" as const, open: ["pw.norm.alleenstaande"] },
+      { bron: "Huurtoeslag", ingang: "2027-01-01", vanaf: "2026-10-01", teLaat: "2026-12-01", status: "binnen" as const, open: [] },
+    ];
+    const melding = { sleutel: "pub:stcrt-2027-1", titel: "[bewaking] Bijstandsnormen: stcrt-2027-1", tekst: "", raakt: ["pw.", "aow.", "ht."] };
+    const a = publicatieAanwijzingen(statussen, kalender, [{ melding, nummer: "301" }]);
+    expect(a).toHaveLength(1);
+    expect(a[0].tekst).toBe("nieuwe publicatie: Bijstandsnormen: stcrt-2027-1 (#301)");
+  });
+});

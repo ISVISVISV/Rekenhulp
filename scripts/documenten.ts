@@ -2,6 +2,7 @@
  * Genereert de delen van de documentatie die uit data volgen:
  * - docs/PROEFPERSONEN.md uit testgevallen/*.yaml (met invulbladen)
  * - de statustabel in docs/RECHT.md uit regels/**.yaml
+ * - de jaarkalender in docs/JAARWISSEL.md uit regels/bewaking.yaml
  *
  * npm run docs           schrijft de bestanden
  * npm run docs -- --check faalt als de bestanden niet bijgewerkt zijn (CI)
@@ -9,6 +10,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { draai, laadProefpersonen, type Uitkomst } from "./proefpersonen.ts";
 import { ruweParameters, type RuweParameter } from "../packages/rekenkern/src/index.ts";
+import { parse } from "yaml";
+import { kalenderTabel, type Bronstroom } from "./kalender.ts";
 
 const wortel = new URL("..", import.meta.url).pathname;
 const check = process.argv.includes("--check");
@@ -201,6 +204,17 @@ const nieuw =
   "\n\n" +
   rekenregels.slice(rekenregels.indexOf(eind));
 if (schrijf(`${wortel}docs/RECHT.md`, nieuw)) gewijzigd.push("docs/RECHT.md");
+
+/** Vervangt de tekst tussen twee markeringen. */
+function tussen(tekst: string, naam: string, inhoud: string, bron: string): string {
+  const b = `<!-- ${naam}:begin -->`;
+  const e = `<!-- ${naam}:eind -->`;
+  if (!tekst.includes(b) || !tekst.includes(e)) throw new Error(`Markeringen ${b} en ${e} ontbreken`);
+  return `${tekst.slice(0, tekst.indexOf(b) + b.length)}\n<!-- Gegenereerd met \`npm run docs\` uit ${bron}. Niet met de hand aanpassen. -->\n\n${inhoud}\n\n${tekst.slice(tekst.indexOf(e))}`;
+}
+const kalender = (parse(readFileSync(`${wortel}regels/bewaking.yaml`, "utf8")) as { kalender: Bronstroom[] }).kalender;
+const jaarwissel = readFileSync(`${wortel}docs/JAARWISSEL.md`, "utf8");
+if (schrijf(`${wortel}docs/JAARWISSEL.md`, tussen(jaarwissel, "kalender", kalenderTabel(kalender), "regels/bewaking.yaml (kalender)"))) gewijzigd.push("docs/JAARWISSEL.md");
 
 if (check && gewijzigd.length) {
   console.error(`Niet bijgewerkt: ${gewijzigd.join(", ")}. Draai 'npm run docs' en commit het resultaat.`);

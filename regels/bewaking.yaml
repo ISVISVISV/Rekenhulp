@@ -100,10 +100,120 @@ lokaal:
     titel_niet: omgevingsvergunning toezichthouder toezichthouders
     raakt: [leiden.]
 
-# Waarschuwing ruim vóór het einde van een geldigheidsperiode zonder opvolger.
-waarschuw_dagen_voor_einde: 45
-# Begin december en begin juni: issue met alle parameters die ontbrekend of onbevestigd zijn.
-halfjaarlijkse_controle_maanden: [6, 12]
+# Jaarkalender (besluit 48): per bronstroom wanneer en waar nieuwe bedragen verschijnen. scripts/kalender.ts leidt
+# per ingangsdatum af wat binnen is, wat nu verwacht wordt en wat te laat is, en houdt dat bij in één levend issue.
+# - raakt: begin van parameternamen of een volledige naam. Elke parameter die niet vervalt, valt onder ten minste één
+#   bronstroom (test in bewaking.test.ts).
+# - momenten: ingang, verwacht_vanaf en te_laat_na als "MM-DD", zonder jaar. Een venster mag over de jaarwisseling lopen.
+# - ritme: wet — verandert alleen bij een wetswijziging; de wettenbank hierboven bewaakt dat.
+# - pagina: een pagina zonder zoekdienst; {jaar} is het jaar van de ingang. Een treffer is alleen een aanwijzing.
+# De tabel in docs/JAARWISSEL.md komt hieruit (npm run docs).
+kalender:
+  - naam: Bijstandsnormen en bedragen Participatiewet
+    raakt: [pw.norm., pw.studietoeslag., pw.premie., pw.vermogen]
+    waar: Staatscourant, mededeling "gewijzigde bedragen" van SZW (zie publicaties), en wetten.overheid.nl
+    bestand: "`landelijk/participatiewet/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-20" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-20" }
+  - naam: WGA-premie (uniform verrekenen)
+    raakt: [pw.wga.]
+    waar: Staatscourant, Besluit gedifferentieerde premie Whk van het UWV (juni)
+    bestand: "`landelijk/participatiewet/JJJJ-wga.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "06-01", te_laat_na: "09-30" }
+  - naam: AOW-bedragen
+    raakt: [aow.bruto., aow.vakantiegeld.]
+    waar: svb.nl, bedragen AOW (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel AOW)
+    bestand: "`landelijk/aow/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+  - naam: Kinderbijslag
+    raakt: [akw.]
+    waar: svb.nl, bedragen kinderbijslag
+    bestand: "`landelijk/kinderbijslag/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+  - naam: Toeslagenwet (sociaal minimum)
+    raakt: [tw.]
+    waar: uwv.nl, sociaal minimum (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel Toeslagenwet)
+    bestand: "`landelijk/toeslagenwet/JJJJ-01.yaml` en `JJJJ-07.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "12-31" }
+      - { ingang: "07-01", verwacht_vanaf: "05-15", te_laat_na: "06-30" }
+  - naam: Belasting (tarieven en heffingskortingen)
+    raakt: [ib.]
+    waar: Belastingplan in het Staatsblad, en de tabellen van belastingdienst.nl
+    bestand: "`landelijk/belasting/JJJJ.yaml` en `JJJJ-aow.yaml`"
+    pagina:
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-{jaar}
+      zoek: Tabel arbeidskorting {jaar}
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "01-15" }
+  - naam: Bijdrage Zorgverzekeringswet
+    raakt: [zvw.]
+    waar: Staatscourant, regeling van VWS (november)
+    bestand: "`landelijk/belasting/JJJJ-zvw.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "10-15", te_laat_na: "12-15" }
+  - naam: Zorgtoeslag (standaardpremie, percentages, vermogen)
+    raakt: [zt.standaardpremie, zt.normpercentage., zt.afbouwpercentage, zt.vermogen.]
+    waar: Staatscourant (standaardpremie, vermogenstoets) en wetten.overheid.nl (percentages)
+    bestand: "`landelijk/zorgtoeslag/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "10-01", te_laat_na: "12-15" }
+  - naam: Huurtoeslag (Regeling huurtoeslaggrenzen)
+    raakt: [ht.afbouw., ht.aftoppingsgrens., ht.kwaliteitskortingsgrens, ht.maximale_huurgrens, ht.minimum_inkomensijkpunt., ht.subsidie., ht.vermogen., ht.vrijstelling_kind_onder_23]
+    waar: Staatscourant, Regeling huurtoeslaggrenzen, en wetten.overheid.nl
+    bestand: "`landelijk/huurtoeslag/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "10-01", te_laat_na: "12-15" }
+  - naam: Kindgebonden budget (bedragen)
+    raakt: [kgb.per_kind, kgb.verhoging_, kgb.alleenstaande_ouderkop, kgb.afbouwpercentage, kgb.vermogen.]
+    waar: Staatscourant, mededeling "gewijzigde bedragen" van SZW, en wetten.overheid.nl
+    bestand: "`landelijk/kindgebonden-budget/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "10-15", te_laat_na: "12-20" }
+  - naam: Dienst Toeslagen (drempelinkomen en basishuur)
+    raakt: [kgb.drempel., zt.drempelinkomen, ht.basishuur.]
+    waar: belastingdienst.nl, Toeslagenkaart en de brochures "Berekening zorgtoeslag/huurtoeslag/kindgebonden budget"
+    bestand: "`landelijk/kindgebonden-budget/`, `zorgtoeslag/` en `huurtoeslag/JJJJ.yaml`"
+    pagina:
+      url: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/brochures_en_publicaties/toeslagenkaart
+      zoek: Toeslagenkaart {jaar}
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-01", te_laat_na: "01-15" }
+  - naam: Toeslagen algemeen (vermogen en schulden)
+    raakt: [toeslagen.]
+    waar: belastingdienst.nl, vermogensgrenzen toeslagen en de drempel voor schulden in box 3 (Wet IB 2001, Bijstellingsregeling directe belastingen, eind december)
+    bestand: "`landelijk/toeslagen/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "01-15" }
+  - naam: Kinderopvangtoeslag
+    raakt: [kot.]
+    waar: Staatsblad, Besluit kinderopvangtoeslag (soms meer dan één besluit per jaar)
+    bestand: "`landelijk/kinderopvang/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "09-01", te_laat_na: "12-01" }
+  - naam: Studiefinanciering (normbedragen)
+    raakt: [wsf.]
+    waar: wetten.overheid.nl, Wet studiefinanciering 2000, art. 3.18
+    bestand: "`landelijk/studiefinanciering/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "01-31" }
+  - naam: Gemeente Leiden
+    raakt: [leiden.]
+    waar: Gemeenteblad en CVDR van Leiden (zie lokaal), en gemeente.leiden.nl
+    bestand: "`gemeenten/leiden/JJJJ.yaml`"
+    momenten:
+      - { ingang: "01-01", verwacht_vanaf: "12-01", te_laat_na: "02-15" }
+  - naam: Vaste wetsregels
+    ritme: wet
+    raakt: [pw.kostendeler., pw.bijverdien., pw.overgang_n., pw.vakantietoeslag, aow.leeftijd., wml.]
+    waar: wetten.overheid.nl (zie wetten); de AOW-leeftijd ook op svb.nl
+    bestand: "`landelijk/wml/`, `aow/2026.yaml` (leeftijd) en de vaste regels in `participatiewet/`"
 
 # Bronnen: elke week werken alle links nog, en staat elke letterlijke tekst nog op de webpagina (scripts/bronnen.ts)?
 # Hier adressen (of een stuk ervan) waar de tekst pas met JavaScript op de pagina komt. Daar alleen de link controleren.
