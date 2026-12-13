@@ -23,21 +23,35 @@ Gaat een issue over regels die **dit** jaar gelden (bijvoorbeeld een nieuwe vers
 
 Maak per onderwerp een nieuw bestand naast het oude (ONDERHOUD.md, hoofdstuk 2, stap 2). Zet in het oude bestand `geldig_tot` op de dag ervoor, als dat nog niet zo is.
 
-| Map in `regels/` | Nieuw bestand | Bron | Wanneer verwacht |
-| --- | --- | --- | --- |
-| `landelijk/participatiewet/` | `2027-01.yaml` bestaat al, met `ontbrekend` | Staatscourant, "gewijzigde bedragen per 1 januari 2027", en de wettekst op wetten.overheid.nl | begin december |
-| `landelijk/wml/` | geen: `2026.yaml` heeft geen einddatum en bevat alleen het vakantiegeld (8%, art. 15 Wml) | wetten.overheid.nl, Wml art. 15 | alleen als de wet verandert |
-| `landelijk/belasting/` | `2027.yaml` en `2027-aow.yaml` (in `2027-aow.yaml` ook de bijdrage Zvw, `zvw.*`) | belastingdienst.nl, tarieven en heffingskortingen 2027 | december |
-| `landelijk/aow/` | `2027-01.yaml` (de bedragen; `2026-07.yaml` loopt af op 31 december). `2026.yaml` (AOW-leeftijd) heeft geen einddatum | svb.nl, bedragen AOW per 1 januari | december |
-| `landelijk/toeslagenwet/` | `2027-01.yaml` (`2026-07.yaml` loopt af op 31 december) | uwv.nl, sociaal minimum per 1 januari | december |
-| `landelijk/kinderbijslag/` | `2027-01.yaml` | svb.nl, bedragen kinderbijslag | december |
-| `landelijk/zorgtoeslag/` | `2027.yaml` | Dienst Toeslagen, "Berekening zorgtoeslag 2027", en de standaardpremie in de Staatscourant | december |
-| `landelijk/huurtoeslag/` | `2027.yaml` | Regeling huurtoeslaggrenzen 2027 (Staatscourant) en "Berekening huurtoeslag 2027" | november |
-| `landelijk/kindgebonden-budget/` | `2027.yaml` | Dienst Toeslagen, "Berekening kindgebonden budget 2027" | december |
-| `landelijk/kinderopvang/` | `2027.yaml` | Besluit kinderopvangtoeslag in het Staatsblad (let op: soms meer dan één besluit per jaar) | november |
-| `landelijk/studiefinanciering/` | `2027.yaml` bestaat al, met `ontbrekend` | wetten.overheid.nl, Wet studiefinanciering 2000, art. 3.18 (de redactie zet de nieuwe bedragen tussen haken) | december of januari |
-| `landelijk/toeslagen/` | `2027.yaml` | belastingdienst.nl, vermogensgrenzen toeslagen 2027 | oktober tot december |
-| `gemeenten/leiden/` | `2027.yaml` | lokaleregelgeving.overheid.nl (zoeken op "Leiden") en gemeente.leiden.nl | december tot februari |
+De kalender hieronder staat in `regels/bewaking.yaml` (besluit 48). De bewaking houdt elke week in één levend issue bij welke bronstroom binnen is, welke nu verwacht wordt en welke te laat is ("[bewaking] Jaarkalender"). JJJJ is het jaar van de ingang. Bestanden zonder einddatum (zoals `participatiewet/JJJJ-01.yaml`) tellen niet als nieuw bedrag voor de volgende ingang: maak voor elke ingang een eigen bestand.
+
+<!-- kalender:begin -->
+<!-- Gegenereerd met `npm run docs` uit regels/bewaking.yaml (kalender). Niet met de hand aanpassen. -->
+
+| Bronstroom | Bestand in `regels/` | Waar | Ingang | Verwacht vanaf | Te laat na |
+| --- | --- | --- | --- | --- | --- |
+| Bijstandsnormen en bedragen Participatiewet | `landelijk/participatiewet/JJJJ-01.yaml` en `JJJJ-07.yaml` | Staatscourant, mededeling "gewijzigde bedragen" van SZW (zie publicaties), en wetten.overheid.nl | 1 januari | 15 november | 20 december |
+| Bijstandsnormen en bedragen Participatiewet | `landelijk/participatiewet/JJJJ-01.yaml` en `JJJJ-07.yaml` | Staatscourant, mededeling "gewijzigde bedragen" van SZW (zie publicaties), en wetten.overheid.nl | 1 juli | 15 mei | 20 juni |
+| WGA-premie (uniform verrekenen) | `landelijk/participatiewet/JJJJ-wga.yaml` | Staatscourant, Besluit gedifferentieerde premie Whk van het UWV (juni) | 1 januari | 1 juni | 30 september |
+| AOW-bedragen | `landelijk/aow/JJJJ-01.yaml` en `JJJJ-07.yaml` | svb.nl, bedragen AOW (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel AOW) | 1 januari | 15 november | 31 december |
+| AOW-bedragen | `landelijk/aow/JJJJ-01.yaml` en `JJJJ-07.yaml` | svb.nl, bedragen AOW (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel AOW) | 1 juli | 15 mei | 30 juni |
+| Kinderbijslag | `landelijk/kinderbijslag/JJJJ-01.yaml` en `JJJJ-07.yaml` | svb.nl, bedragen kinderbijslag | 1 januari | 15 november | 31 december |
+| Kinderbijslag | `landelijk/kinderbijslag/JJJJ-01.yaml` en `JJJJ-07.yaml` | svb.nl, bedragen kinderbijslag | 1 juli | 15 mei | 30 juni |
+| Toeslagenwet (sociaal minimum) | `landelijk/toeslagenwet/JJJJ-01.yaml` en `JJJJ-07.yaml` | uwv.nl, sociaal minimum (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel Toeslagenwet) | 1 januari | 15 november | 31 december |
+| Toeslagenwet (sociaal minimum) | `landelijk/toeslagenwet/JJJJ-01.yaml` en `JJJJ-07.yaml` | uwv.nl, sociaal minimum (ook in de SZW-mededeling "gewijzigde bedragen", onderdeel Toeslagenwet) | 1 juli | 15 mei | 30 juni |
+| Belasting (tarieven en heffingskortingen) | `landelijk/belasting/JJJJ.yaml` en `JJJJ-aow.yaml` | Belastingplan in het Staatsblad, en de tabellen van belastingdienst.nl | 1 januari | 15 november | 15 januari |
+| Bijdrage Zorgverzekeringswet | `landelijk/belasting/JJJJ-zvw.yaml` | Staatscourant, regeling van VWS (november) | 1 januari | 15 oktober | 15 december |
+| Zorgtoeslag (standaardpremie, percentages, vermogen) | `landelijk/zorgtoeslag/JJJJ.yaml` | Staatscourant (standaardpremie, vermogenstoets) en wetten.overheid.nl (percentages) | 1 januari | 1 oktober | 15 december |
+| Huurtoeslag (Regeling huurtoeslaggrenzen) | `landelijk/huurtoeslag/JJJJ.yaml` | Staatscourant, Regeling huurtoeslaggrenzen, en wetten.overheid.nl | 1 januari | 1 oktober | 1 december |
+| Kindgebonden budget (bedragen) | `landelijk/kindgebonden-budget/JJJJ.yaml` | Staatscourant, mededeling "gewijzigde bedragen" van SZW, en wetten.overheid.nl | 1 januari | 15 oktober | 20 december |
+| Dienst Toeslagen (drempelinkomen en basishuur) | `landelijk/kindgebonden-budget/`, `zorgtoeslag/` en `huurtoeslag/JJJJ.yaml` | belastingdienst.nl, Toeslagenkaart en de brochures "Berekening zorgtoeslag/huurtoeslag/kindgebonden budget" | 1 januari | 1 november | 15 januari |
+| Toeslagen algemeen (vermogen en schulden) | `landelijk/toeslagen/JJJJ.yaml` | belastingdienst.nl, vermogensgrenzen toeslagen | 1 januari | 1 oktober | 31 december |
+| Kinderopvangtoeslag | `landelijk/kinderopvang/JJJJ.yaml` | Staatsblad, Besluit kinderopvangtoeslag (soms meer dan één besluit per jaar) | 1 januari | 1 september | 1 december |
+| Studiefinanciering (normbedragen) | `landelijk/studiefinanciering/JJJJ.yaml` | wetten.overheid.nl, Wet studiefinanciering 2000, art. 3.18 | 1 januari | 15 november | 31 januari |
+| Gemeente Leiden | `gemeenten/leiden/JJJJ.yaml` | Gemeenteblad en CVDR van Leiden (zie lokaal), en gemeente.leiden.nl | 1 januari | 1 december | 15 februari |
+| Vaste wetsregels | `landelijk/wml/`, `aow/2026.yaml` (leeftijd) en de vaste regels in `participatiewet/` | wetten.overheid.nl (zie wetten); de AOW-leeftijd ook op svb.nl | alleen bij een wetswijziging | | |
+
+<!-- kalender:eind -->
 
 Regels:
 

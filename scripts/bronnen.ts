@@ -3,7 +3,8 @@
  * Wordt elke week aangeroepen door scripts/bewaking.ts. Zie docs/ONDERHOUD.md, hoofdstuk 3.
  *
  * - Links: alle adressen uit de regeldata, uit citaten.ts en uit de broncode van de apps en de startpagina.
- *   Een link die een fout geeft (404, 410, 500 …) of niet bereikbaar is, wordt een melding.
+ *   Een link die niet meer bestaat (404, 410 …) wordt een melding. Een tijdelijke fout (5xx, time-out, niet
+ *   bereikbaar) gaat naar het levende linkissue (scripts/kalender.ts, linkIssue).
  * - Citaten: bij elke bron die een gewone webpagina is (geen pdf), moet elk stuk van de letterlijke tekst
  *   (de delen tussen "[…]") nog op de pagina staan. Zo valt het op als een bedrag of zin is veranderd.
  *   We vergelijken zonder leestekens en in delen per zin (zie fragmenten). Zo geeft opmaak geen vals alarm.
@@ -13,6 +14,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import type { Melding } from "./bewaking.ts";
+import type { Linkfout } from "./kalender.ts";
 
 export const MIN_LENGTE = 40;
 
@@ -138,7 +140,11 @@ async function haalPagina(url: string): Promise<{ status: number; html?: string 
  * overslaan: stukken van adressen waar de tekst pas met JavaScript op de pagina komt; die links worden wel gecontroleerd.
  * nietOpPagina: stukjes citaat die op de pagina geen tekst zijn, zoals een formule die als plaatje op de pagina staat.
  */
-export async function controleerBronnen(bronnen: Bronvermelding[], overslaan: string[], nietOpPagina: string[] = []): Promise<{ meldingen: Melding[]; verslag: string[] }> {
+export async function controleerBronnen(
+  bronnen: Bronvermelding[],
+  overslaan: string[],
+  nietOpPagina: string[] = [],
+): Promise<{ meldingen: Melding[]; linkfouten: Linkfout[]; totaal: number; verslag: string[] }> {
   const perUrl = new Map<string, Bronvermelding[]>();
   for (const b of bronnen) {
     if (GEEN_BRON.some((r) => r.test(b.url))) continue;
@@ -146,6 +152,7 @@ export async function controleerBronnen(bronnen: Bronvermelding[], overslaan: st
     perUrl.set(u, [...(perUrl.get(u) ?? []), b]);
   }
   const meldingen: Melding[] = [];
+  const linkfouten: Linkfout[] = [];
   const verslag: string[] = [];
   const urls = [...perUrl.keys()];
   let i = 0;
@@ -160,10 +167,15 @@ export async function controleerBronnen(bronnen: Bronvermelding[], overslaan: st
         pagina = await haalPagina(url).catch(() => haalPagina(url));
       } catch (e) {
         verslag.push(`niet bereikbaar: ${url} (${(e as Error).message})`);
-        meldingen.push({ sleutel: `link:${url}`, titel: `[bewaking] Link niet bereikbaar: ${url.slice(0, 80)}`, tekst: `De link ${url} gaf geen antwoord (${(e as Error).message}). Gebruikt in: ${waar}.\n\nControleer de link met de hand. Werkt hij niet meer? Zoek het nieuwe adres op de officiële site en pas het aan.` });
+        linkfouten.push({ url, fout: `niet bereikbaar: ${(e as Error).message}`, waar });
         continue;
       }
       // 401, 403 en 429: de site weert automatische verzoeken. Dat zegt niets over de link.
+      if (pagina.status >= 500) {
+        verslag.push(`fout ${pagina.status}: ${url}`);
+        linkfouten.push({ url, fout: `fout ${pagina.status}`, waar });
+        continue;
+      }
       if (pagina.status >= 400 && ![401, 403, 429].includes(pagina.status)) {
         verslag.push(`fout ${pagina.status}: ${url}`);
         meldingen.push({ sleutel: `link:${url}`, titel: `[bewaking] Link werkt niet (${pagina.status}): ${url.slice(0, 80)}`, tekst: `De link ${url} geeft fout ${pagina.status}. Gebruikt in: ${waar}.\n\nZoek het nieuwe adres op de officiële site en pas het aan.` });
@@ -185,6 +197,6 @@ export async function controleerBronnen(bronnen: Bronvermelding[], overslaan: st
     }
   };
   await Promise.all(Array.from({ length: 6 }, werker));
-  verslag.unshift(`Bronnen: ${urls.length} adressen nagelopen, ${meldingen.length} meldingen.`);
-  return { meldingen, verslag };
+  verslag.unshift(`Bronnen: ${urls.length} adressen nagelopen, ${meldingen.length} meldingen, ${linkfouten.length} tijdelijke linkfouten.`);
+  return { meldingen, linkfouten, totaal: urls.length, verslag };
 }
