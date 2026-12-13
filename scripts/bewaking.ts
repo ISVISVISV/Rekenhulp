@@ -10,7 +10,7 @@
  * Wat er bewaakt wordt staat in regels/bewaking.yaml.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -278,23 +278,29 @@ function bestaandeIssues(): { sleutels: Set<string>; issues: Issue[] } {
   return { sleutels, issues };
 }
 
-/** Een levend issue: één open issue met deze sleutel, waarvan de tekst elke week wordt vervangen. */
-function werkLevendBij(bestaand: Issue[], sleutel: string, titel: string, tekst: string, reactie: string[], kop: string) {
-  const map = mkdtempSync(join(tmpdir(), "bewaking-"));
-  const bestand = join(map, "body.md");
-  writeFileSync(bestand, `${tekst}\n\n<!-- bewaking:${sleutel} -->`);
+/**
+ * Een levend issue: één open issue met deze sleutel, waarvan de tekst elke week wordt vervangen. Zonder open issue
+ * wordt het alleen aangemaakt als `aanmaken` waar is.
+ */
+function werkLevendBij(bestaand: Issue[], sleutel: string, titel: string, tekst: string, reactie: string[], kop: string, aanmaken = true) {
   const issue = bestaand.find((i) => i.open && i.sleutel === sleutel);
-  let nummer = issue?.nummer;
-  if (nummer) execFileSync("gh", ["issue", "edit", String(nummer), "--body-file", bestand]);
-  else {
-    const url = execFileSync("gh", ["issue", "create", "--title", titel, "--label", "bewaking", "--body-file", bestand], { encoding: "utf8" });
-    nummer = Number(url.trim().split("/").pop());
-    console.log(`Issue geopend: ${titel}`);
-  }
-  // Een nieuw issue is zelf al een melding; een reactie alleen op een bestaand issue.
-  if (issue && reactie.length) {
-    writeFileSync(bestand, `${kop}\n\n${reactie.join("\n")}`);
-    execFileSync("gh", ["issue", "comment", String(nummer), "--body-file", bestand]);
+  if (!issue && !aanmaken) return;
+  const map = mkdtempSync(join(tmpdir(), "bewaking-"));
+  try {
+    const bestand = join(map, "body.md");
+    writeFileSync(bestand, `${tekst}\n\n<!-- bewaking:${sleutel} -->`);
+    if (issue) execFileSync("gh", ["issue", "edit", String(issue.nummer), "--body-file", bestand]);
+    else {
+      execFileSync("gh", ["issue", "create", "--title", titel, "--label", "bewaking", "--body-file", bestand]);
+      console.log(`Issue geopend: ${titel}`);
+    }
+    // Een nieuw issue is zelf al een melding; een reactie alleen op een bestaand issue.
+    if (issue && reactie.length) {
+      writeFileSync(bestand, `${kop}\n\n${reactie.join("\n")}`);
+      execFileSync("gh", ["issue", "comment", String(issue.nummer), "--body-file", bestand]);
+    }
+  } finally {
+    rmSync(map, { recursive: true, force: true });
   }
 }
 
@@ -387,7 +393,7 @@ async function main() {
   werkLevendBij(bestaand.issues, "kalender", KALENDER_TITEL, cyclus.tekst, cyclus.reactie, `Verandering in de jaarkalender (${datum}):`);
   const vorigeLinks = bestaand.issues.find((i) => i.open && i.sleutel === "links");
   const links = linkIssue(bron.linkfouten, leesLinks(vorigeLinks?.body), datum, bron.totaal);
-  werkLevendBij(bestaand.issues, "links", LINKS_TITEL, links.tekst, links.reactie, `Links die twee weken op rij niet werken (${datum}):`);
+  werkLevendBij(bestaand.issues, "links", LINKS_TITEL, links.tekst, links.reactie, `Links die twee weken op rij niet werken (${datum}):`, links.aanmaken);
 }
 
 const KALENDER_TITEL = "[bewaking] Jaarkalender: wat is binnen, wat wordt verwacht";

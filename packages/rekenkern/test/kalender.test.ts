@@ -130,6 +130,10 @@ describe("levend cyclusissue", () => {
     const pub = [{ bron: "Leiden", ingang: "2027-01-01", soort: "publicatie" as const, tekst: "nieuwe publicatie: X (#5)" }];
     expect(cyclusIssue(st, [], pub, leesToestand(een.tekst), kalender, "2026-12-17").reactie).toHaveLength(1);
   });
+  it("een toekomstige vaste wetsregel die niet geverifieerd is, telt ook mee", () => {
+    const wet: Bronstroom[] = [{ naam: "Wet", ritme: "wet", raakt: ["wml."], waar: "" }];
+    expect(wetNietGeverifieerd(wet, [p("wml.a", "2026-01-01", "2026-12-31"), p("wml.a", "2027-01-01", null, "onbevestigd")], "2026-12-13")).toEqual(["wml.a"]);
+  });
   it("een ingang waarvan alles binnen is, krijgt één regel; vaste wetsregels apart", () => {
     const klaar = [...params, p("leiden.a", "2027-01-01", null), p("kgb.a", "2027-01-01", null)];
     const t = cyclusIssue(kalenderStatus(kalender, klaar, "2027-01-20"), ["wml.x"], [], leesToestand(undefined), kalender, "2027-01-20").tekst;
@@ -150,6 +154,8 @@ describe("levend linkissue", () => {
     const hersteld = linkIssue([], leesLinks(week3.tekst), "2027-01-04");
     expect(hersteld.reactie).toEqual([]);
     expect(hersteld.tekst).toContain("Op dit moment werken alle links.");
+    expect(hersteld.aanmaken).toBe(false);
+    expect(week1.aanmaken).toBe(true);
     expect(leesLinks(hersteld.tekst)).toEqual({});
   });
   it("faalt meer dan de helft van de links tegelijk, dan telt de week niet (storing bij de bewaking)", () => {

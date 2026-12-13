@@ -42,10 +42,10 @@ De kalender hieronder staat in `regels/bewaking.yaml` (besluit 48). De bewaking 
 | Belasting (tarieven en heffingskortingen) | `landelijk/belasting/JJJJ.yaml` en `JJJJ-aow.yaml` | Belastingplan in het Staatsblad, en de tabellen van belastingdienst.nl | 1 januari | 15 november | 15 januari |
 | Bijdrage Zorgverzekeringswet | `landelijk/belasting/JJJJ-zvw.yaml` | Staatscourant, regeling van VWS (november) | 1 januari | 15 oktober | 15 december |
 | Zorgtoeslag (standaardpremie, percentages, vermogen) | `landelijk/zorgtoeslag/JJJJ.yaml` | Staatscourant (standaardpremie, vermogenstoets) en wetten.overheid.nl (percentages) | 1 januari | 1 oktober | 15 december |
-| Huurtoeslag (Regeling huurtoeslaggrenzen) | `landelijk/huurtoeslag/JJJJ.yaml` | Staatscourant, Regeling huurtoeslaggrenzen, en wetten.overheid.nl | 1 januari | 1 oktober | 1 december |
+| Huurtoeslag (Regeling huurtoeslaggrenzen) | `landelijk/huurtoeslag/JJJJ.yaml` | Staatscourant, Regeling huurtoeslaggrenzen, en wetten.overheid.nl | 1 januari | 1 oktober | 15 december |
 | Kindgebonden budget (bedragen) | `landelijk/kindgebonden-budget/JJJJ.yaml` | Staatscourant, mededeling "gewijzigde bedragen" van SZW, en wetten.overheid.nl | 1 januari | 15 oktober | 20 december |
 | Dienst Toeslagen (drempelinkomen en basishuur) | `landelijk/kindgebonden-budget/`, `zorgtoeslag/` en `huurtoeslag/JJJJ.yaml` | belastingdienst.nl, Toeslagenkaart en de brochures "Berekening zorgtoeslag/huurtoeslag/kindgebonden budget" | 1 januari | 1 november | 15 januari |
-| Toeslagen algemeen (vermogen en schulden) | `landelijk/toeslagen/JJJJ.yaml` | belastingdienst.nl, vermogensgrenzen toeslagen | 1 januari | 1 oktober | 31 december |
+| Toeslagen algemeen (vermogen en schulden) | `landelijk/toeslagen/JJJJ.yaml` | belastingdienst.nl, vermogensgrenzen toeslagen en de drempel voor schulden in box 3 (Wet IB 2001, Bijstellingsregeling directe belastingen, eind december) | 1 januari | 15 november | 15 januari |
 | Kinderopvangtoeslag | `landelijk/kinderopvang/JJJJ.yaml` | Staatsblad, Besluit kinderopvangtoeslag (soms meer dan één besluit per jaar) | 1 januari | 1 september | 1 december |
 | Studiefinanciering (normbedragen) | `landelijk/studiefinanciering/JJJJ.yaml` | wetten.overheid.nl, Wet studiefinanciering 2000, art. 3.18 | 1 januari | 15 november | 31 januari |
 | Gemeente Leiden | `gemeenten/leiden/JJJJ.yaml` | Gemeenteblad en CVDR van Leiden (zie lokaal), en gemeente.leiden.nl | 1 januari | 1 december | 15 februari |

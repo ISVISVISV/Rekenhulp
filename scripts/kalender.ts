@@ -88,10 +88,10 @@ const vervallen = (lijst: RuweParameter[], datum: string) => {
   return !!laatste.vervalt && !!laatste.geldig_tot && laatste.geldig_tot < datum;
 };
 
-/** Binnen: op de ingangsdatum geldt een periode die op of na die datum begint, en die is geverifieerd. */
+/** Binnen: de periode die op de ingangsdatum geldt, begint precies op die datum en is geverifieerd. */
 function binnen(lijst: RuweParameter[], ingang: string): boolean {
   const p = lijst.find((x) => x.geldig_van <= ingang && (!x.geldig_tot || x.geldig_tot >= ingang));
-  return !!p && p.geldig_van >= ingang && p.status === "geverifieerd";
+  return !!p && p.geldig_van === ingang && p.status === "geverifieerd";
 }
 
 export function kalenderStatus(kalender: Bronstroom[], params: RuweParameter[], datum: string): MomentStatus[] {
@@ -117,14 +117,13 @@ export function nietGedekt(kalender: Bronstroom[], params: RuweParameter[]): str
   return [...perId(params)].filter(([id, lijst]) => !lijst.at(-1)!.vervalt && !valtOnder(id, raakt)).map(([id]) => id);
 }
 
-/** Vaste wetsregels die nu gelden maar niet geverifieerd zijn. */
+/** Vaste wetsregels die nu of later gelden en niet geverifieerd zijn. */
 export function wetNietGeverifieerd(kalender: Bronstroom[], params: RuweParameter[], datum: string): string[] {
   const raakt = kalender.filter((b) => b.ritme === "wet").flatMap((b) => b.raakt);
   return [...perId(params)]
     .filter(([id, lijst]) => {
       if (!valtOnder(id, raakt)) return false;
-      const p = lijst.find((x) => x.geldig_van <= datum && (!x.geldig_tot || x.geldig_tot >= datum));
-      return !!p && p.status !== "geverifieerd";
+      return lijst.some((x) => (!x.geldig_tot || x.geldig_tot >= datum) && x.status !== "geverifieerd");
     })
     .map(([id]) => id);
 }
@@ -253,12 +252,13 @@ export function leesLinks(body: string | undefined): Record<string, number> {
  * Het levende linkissue voor tijdelijke fouten (5xx, time-out, niet bereikbaar). Per link het aantal weken op rij.
  * Een reactie alleen als een link voor de tweede week op rij faalt; herstel geeft geen reactie.
  */
-export function linkIssue(fouten: Linkfout[], vorige: Record<string, number>, datum: string, totaal = Infinity): { tekst: string; reactie: string[] } {
+export function linkIssue(fouten: Linkfout[], vorige: Record<string, number>, datum: string, totaal = Infinity): { tekst: string; reactie: string[]; aanmaken: boolean } {
   // Faalt meer dan de helft van alle links tegelijk, dan ligt het aan het netwerk van de bewaking zelf: deze week telt niet.
   if (fouten.length > totaal / 2)
     return {
       tekst: `Stand op ${datumTekst(datum)}: ${fouten.length} van de ${totaal} links gaven een fout. Dat wijst op een storing bij de bewaking zelf, niet bij de links. Deze week telt niet mee.\n\n<!-- links-toestand: ${JSON.stringify(vorige)} -->`,
       reactie: [],
+      aanmaken: false,
     };
   const weken: Record<string, number> = {};
   for (const f of fouten) weken[f.url] = (vorige[f.url] ?? 0) + 1;
@@ -272,7 +272,8 @@ export function linkIssue(fouten: Linkfout[], vorige: Record<string, number>, da
     "",
     `<!-- links-toestand: ${JSON.stringify(weken)} -->`,
   ];
-  return { tekst: regels.join("\n"), reactie };
+  // Pas een issue aanmaken als er een linkfout is; een bestaand issue wordt altijd bijgewerkt.
+  return { tekst: regels.join("\n"), reactie, aanmaken: fouten.length > 0 };
 }
 
 // ---------- Tabel voor docs/JAARWISSEL.md ----------

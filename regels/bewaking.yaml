@@ -169,7 +169,7 @@ kalender:
     waar: Staatscourant, Regeling huurtoeslaggrenzen, en wetten.overheid.nl
     bestand: "`landelijk/huurtoeslag/JJJJ.yaml`"
     momenten:
-      - { ingang: "01-01", verwacht_vanaf: "10-01", te_laat_na: "12-01" }
+      - { ingang: "01-01", verwacht_vanaf: "10-01", te_laat_na: "12-15" }
   - naam: Kindgebonden budget (bedragen)
     raakt: [kgb.per_kind, kgb.verhoging_, kgb.alleenstaande_ouderkop, kgb.afbouwpercentage, kgb.vermogen.]
     waar: Staatscourant, mededeling "gewijzigde bedragen" van SZW, en wetten.overheid.nl
@@ -187,10 +187,10 @@ kalender:
       - { ingang: "01-01", verwacht_vanaf: "11-01", te_laat_na: "01-15" }
   - naam: Toeslagen algemeen (vermogen en schulden)
     raakt: [toeslagen.]
-    waar: belastingdienst.nl, vermogensgrenzen toeslagen
+    waar: belastingdienst.nl, vermogensgrenzen toeslagen en de drempel voor schulden in box 3 (Wet IB 2001, Bijstellingsregeling directe belastingen, eind december)
     bestand: "`landelijk/toeslagen/JJJJ.yaml`"
     momenten:
-      - { ingang: "01-01", verwacht_vanaf: "10-01", te_laat_na: "12-31" }
+      - { ingang: "01-01", verwacht_vanaf: "11-15", te_laat_na: "01-15" }
   - naam: Kinderopvangtoeslag
     raakt: [kot.]
     waar: Staatsblad, Besluit kinderopvangtoeslag (soms meer dan één besluit per jaar)
