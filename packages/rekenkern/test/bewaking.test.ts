@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { aflopendeRegels, antwoordFouten, halfjaarlijks, lokaalMeldingen, publicatieMeldingen, records, velden, wetMeldingen, zoekVanaf } from "../../../scripts/bewaking.ts";
+import { aflopendeRegels, antwoordFouten, gemeenteblad, halfjaarlijks, lokaalMeldingen, publicatieMeldingen, records, velden, wetMeldingen, zoekVanaf, zonderDubbeleGemeente } from "../../../scripts/bewaking.ts";
 import { ruweParameters, type RuweParameter } from "../src/index.ts";
 
 const BWB = `<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><version>1.2</version><numberOfRecords>1</numberOfRecords><records><record>
@@ -31,6 +31,34 @@ describe("SRU-antwoorden", () => {
     expect(p[0].sleutel).toBe("pub:stcrt-2025-39783");
     const l = lokaalMeldingen(CVDR, { gemeente: "Leiden", naam: "Leiden", titelwoorden: "", raakt: ["leiden."] });
     expect(l[0].tekst).toContain("https://lokaleregelgeving.overheid.nl/CVDR747564");
+  });
+});
+
+const GMB = `<sru:searchRetrieveResponse xmlns:sru="http://docs.oasis-open.org/ns/search-ws/sruResponse"><sru:version>2.0</sru:version><sru:numberOfRecords>1</sru:numberOfRecords><sru:records><sru:record><sru:recordData><gzd:gzd><gzd:originalData><overheidwetgeving:meta><overheidwetgeving:owmskern><dcterms:identifier>gmb-2026-562278</dcterms:identifier><dcterms:title>Beleidsregels Sleutelpas gemeente Leiden 2026</dcterms:title><dcterms:creator scheme="overheid:Gemeente">Leiden</dcterms:creator></overheidwetgeving:owmskern></overheidwetgeving:meta></gzd:originalData><gzd:enrichedData><gzd:preferredUrl>https://zoek.officielebekendmakingen.nl/gmb-2026-562278.html</gzd:preferredUrl></gzd:enrichedData></gzd:gzd></sru:recordData></sru:record></sru:records></sru:searchRetrieveResponse>`;
+
+describe("Gemeenteblad", () => {
+  const l = { gemeente: "Leiden", naam: "Leiden", titelwoorden: "", raakt: ["leiden."] };
+  it("maakt een melding met de link naar het Gemeenteblad", () => {
+    const m = gemeenteblad(GMB, l);
+    expect(m[0].sleutel).toBe("gmb:gmb-2026-562278");
+    expect(m[0].titel).toBe("[bewaking] Leiden: Beleidsregels Sleutelpas gemeente Leiden 2026");
+    expect(m[0].tekst).toContain("https://zoek.officielebekendmakingen.nl/gmb-2026-562278.html");
+  });
+  it("één melding als hetzelfde besluit in het Gemeenteblad en de CVDR staat", () => {
+    const g = gemeenteblad(GMB, l)[0];
+    const c = { ...g, sleutel: "cvdr:CVDR744950_2" };
+    const ander = { sleutel: "pub:stcrt-1", titel: g.titel, tekst: "" };
+    expect(zonderDubbeleGemeente([g, c, ander], [], "2026-12-13").map((m) => m.sleutel)).toEqual(["gmb:gmb-2026-562278", "pub:stcrt-1"]);
+    // Al eerder gemeld uit het Gemeenteblad (binnen 30 dagen): geen CVDR-melding. Langer geleden: wel.
+    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-12-03", sleutel: g.sleutel }], "2026-12-13")).toEqual([]);
+    expect(zonderDubbeleGemeente([c], [{ titel: g.titel, datum: "2026-11-01", sleutel: g.sleutel }], "2026-12-13")).toHaveLength(1);
+  });
+  it("een tweede wijziging uit dezelfde bron komt altijd door", () => {
+    const g = gemeenteblad(GMB, l)[0];
+    const c2 = { ...g, sleutel: "cvdr:CVDR744950_3" };
+    expect(zonderDubbeleGemeente([c2], [{ titel: g.titel, datum: "2026-12-10", sleutel: "cvdr:CVDR744950_2" }], "2026-12-13")).toHaveLength(1);
+    const g2 = { ...g, sleutel: "gmb:gmb-2026-599999" };
+    expect(zonderDubbeleGemeente([g2], [{ titel: g.titel, datum: "2026-12-10", sleutel: g.sleutel }], "2026-12-13")).toHaveLength(1);
   });
 });
 

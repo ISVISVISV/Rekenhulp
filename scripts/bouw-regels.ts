@@ -50,6 +50,31 @@ function getalVan(w: any): number | null {
   return v === null ? null : Number(v);
 }
 
+/** Getallen zoals ze in een Nederlandse tekst kunnen staan: "1.448,05", "2.716", "8,05", "twaalf". */
+const TELWOORDEN = "nul een twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien achttien negentien twintig".split(" ");
+const metPunten = (heel: string) => heel.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+export function schrijfwijzen(w: any): string[] {
+  if (w?.soort === "bedrag") {
+    const [heel, dec = ""] = Number(w.bedrag).toFixed(2).split(".");
+    return [`${metPunten(heel)},${dec}`, `${heel},${dec}`, ...(dec === "00" ? [metPunten(heel), heel] : [])];
+  }
+  if (w?.soort === "percentage") {
+    // "8,05", "1,930" of "65": met of zonder nullen achteraan; "%" of "procent" erachter mag ook.
+    const p = +(Number(w.breuk) * 100).toFixed(6);
+    return [0, 1, 2, 3, 4].map((k) => p.toFixed(k)).filter((x) => Number(x) === p).map((x) => x.replace(".", ","));
+  }
+  if (w?.soort === "aantal") return [String(w.aantal), ...(TELWOORDEN[Number(w.aantal)] ? [TELWOORDEN[Number(w.aantal)]] : [])];
+  return [];
+}
+/** Staat het getal los in de tekst, dus niet als deel van een groter getal (8,05% niet in 18,05%)? */
+export function staatInTekst(tekst: string, vormen: string[]): boolean {
+  const t = tekst.replace(/\s+/g, " ").toLowerCase();
+  return vormen.some((v) => {
+    const re = new RegExp(`(^|[^0-9a-z.,])${v.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![0-9a-z]|[.,][0-9])`);
+    return re.test(t);
+  });
+}
+
 const fouten: string[] = [];
 const items: Record<string, unknown>[] = [];
 
@@ -66,6 +91,12 @@ for (const pad of zoekYaml(regelMap).sort()) {
     if (p.bron && !officieelDomein(p.bron.url)) fouten.push(`${naam}: ${p.id}: bron ${new URL(p.bron.url).hostname} is geen officieel domein`);
     if (p.status === "geverifieerd" && !p.bron) fouten.push(`${naam}: ${p.id}: 'geverifieerd' mag alleen met een bron`);
     if (p.citaat && !p.bron) fouten.push(`${naam}: ${p.id}: een citaat hoort bij een bron`);
+    // Tegen tikfouten: een overgenomen getal staat letterlijk in het citaat, of 'afgeleid' legt uit hoe het is berekend.
+    if (p.status === "geverifieerd" && p.citaat && !p.afgeleid) {
+      const vormen = schrijfwijzen(p.waarde);
+      if (vormen.length && !staatInTekst(p.citaat.tekst, vormen))
+        fouten.push(`${naam}: ${p.id}: ${vormen[0]} staat niet letterlijk in het citaat; controleer het getal, of leg in 'afgeleid' uit hoe het is berekend`);
+    }
     if (p.citaat?.url && !officieelDomein(p.citaat.url)) fouten.push(`${naam}: ${p.id}: citaat-url ${new URL(p.citaat.url).hostname} is geen officieel domein`);
     items.push({ ...p, geldig_van: b.geldig_van, geldig_tot: b.geldig_tot, bestand: naam });
   }
