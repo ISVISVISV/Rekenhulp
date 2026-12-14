@@ -49,6 +49,22 @@ describe("Leidenwerkt: geen toeslagpartner", () => {
     const samen = Number(post(werk(), "zorgtoeslag")!.perMaand);
     expect(Number(post(i, "zorgtoeslag")!.perMaand) + Number(post(i, "zorgtoeslag_partner")!.perMaand)).toBeGreaterThanOrEqual(samen);
   });
+  it("nee: de grens van € 24 per jaar (art. 14 lid 5 Awir) geldt voor ieder apart, niet voor de som", () => {
+    // Zoek een loon van de partner waarbij alleen de zorgtoeslag van de partner onder de grens valt.
+    const minder = (t: string) => t.replace(/\s/g, " ").startsWith("Minder dan € 24 per jaar");
+    let gevonden = false;
+    for (let loon = 2800; loon <= 3600 && !gevonden; loon += 5) {
+      const i = werk({ toeslagpartner: false, partner: { leeftijd: 35, werk: { brutoMaandloon: loon } } });
+      const partner = post(i, "zorgtoeslag_partner")!;
+      if (!partner.stappen.some((s) => minder(s.tekst))) continue;
+      gevonden = true;
+      expect(partner.perMaand).toBe("0.00");
+      const u = post(i, "zorgtoeslag")!;
+      expect(Number(u.perMaand)).toBeGreaterThan(0);
+      expect(u.stappen.some((s) => minder(s.tekst))).toBe(false);
+    }
+    expect(gevonden).toBe(true);
+  });
   it("nee in 2026: geen verschil, de regel geldt pas vanaf 2027", () => {
     const i = werk({ datum: "2026-11-10", toeslagpartner: false });
     expect(bereken(i).werk.posten.find((p) => p.id === "zorgtoeslag_partner")).toBeUndefined();
