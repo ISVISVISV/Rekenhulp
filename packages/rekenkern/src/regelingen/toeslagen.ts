@@ -1,7 +1,7 @@
 /** Landelijke toeslagen van Dienst Toeslagen, met de rekenkern van Leidenwerkt. De kinderbijslag staat bij de SVB. */
-import { CITATEN } from "../citaten.ts";
+import { CITATEN, type Citaat } from "../citaten.ts";
 import { D, NUL, max, type Bedrag } from "../geld.ts";
-import { huurtoeslag as huurtoeslagBerekenen, kindgebondenBudget, kinderopvangtoeslag, MAX_UURPRIJS, maandbedragToeslag, zorgtoeslag as zorgtoeslagBerekenen } from "../modules/toeslagen.ts";
+import { huurtoeslag as huurtoeslagBerekenen, kindgebondenBudget, kinderopvangtoeslag, MAX_UURPRIJS, toeslagPerMaand, zorgtoeslag as zorgtoeslagBerekenen } from "../modules/toeslagen.ts";
 import type { Kind } from "../types.ts";
 import type { CheckPersoon } from "./types.ts";
 import { URL, bron, heeft, heel, probeer, telbaarVermogen, toetsingsinkomen, toetsingsinkomenPerPersoon, vermogenToets, type MogelijkeUitslag } from "./basis.ts";
@@ -60,6 +60,15 @@ function vermogenToeslag(c: Context, soort: "zt" | "kgb" | "ht"): { kans: Kans; 
   return { kans: "misschien", grens, zin: PER_PERSOON };
 }
 
+/** Art. 14 lid 5 Awir: een toeslag van minder dan € 24 per jaar betaalt Dienst Toeslagen niet uit. */
+function onderMinimum(l: Context["l"], naam: string, basis: { bronnen: Citaat[] }): { kans: "nee"; waarom: string; bronnen: Citaat[] } {
+  return {
+    kans: "nee",
+    waarom: `Met dit inkomen is de ${naam} minder dan ${heel(l.bedrag("awir.minimum_tegemoetkoming"))} per jaar. Dat betaalt Dienst Toeslagen niet uit.`,
+    bronnen: [...basis.bronnen, ...bron(l, "awir.minimum_tegemoetkoming")],
+  };
+}
+
 export function zorgtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
   const { l, paar } = c;
   const v = vermogenToeslag(c, "zt");
@@ -76,9 +85,20 @@ export function zorgtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
   if (c.apart) {
     // Geen toeslagpartners: ieder krijgt apart zorgtoeslag, met het eigen inkomen.
     if (!z.eigen) return { ...basis, kans: "misschien", waarom: `U en uw partner zijn geen toeslagpartners. U vraagt zorgtoeslag ieder apart aan. ${z.geenBedrag}${extra}` };
-    const u = maandbedragToeslag(zorgtoeslagBerekenen(l, z.eigen.aanvrager, false).div(12));
-    const p = maandbedragToeslag(zorgtoeslagBerekenen(l, z.eigen.partner, false).div(12));
-    if (u.lte(0) && p.lte(0)) return { ...basis, kans: "nee", waarom: "Met dit inkomen krijgen u en uw partner waarschijnlijk geen zorgtoeslag." };
+    // De grens van € 24 per jaar geldt voor ieder apart (art. 14 lid 5 Awir).
+    const tu = toeslagPerMaand(l, zorgtoeslagBerekenen(l, z.eigen.aanvrager, false));
+    const tp = toeslagPerMaand(l, zorgtoeslagBerekenen(l, z.eigen.partner, false));
+    const u = tu.perMaand;
+    const p = tp.perMaand;
+    if (u.lte(0) && p.lte(0)) {
+      const minimum = tu.onderMinimum || tp.onderMinimum ? ` Een toeslag van minder dan ${heel(l.bedrag("awir.minimum_tegemoetkoming"))} per jaar betaalt Dienst Toeslagen niet uit.` : "";
+      return {
+        ...basis,
+        kans: "nee",
+        waarom: `Met dit inkomen krijgen u en uw partner waarschijnlijk geen zorgtoeslag.${minimum}`,
+        ...(minimum ? { bronnen: [...basis.bronnen, ...bron(l, "awir.minimum_tegemoetkoming")] } : {}),
+      };
+    }
     const wie =
       u.gt(0) && p.gt(0)
         ? "U en uw partner krijgen allebei zorgtoeslag. U vraagt dit ieder zelf aan."
@@ -89,7 +109,9 @@ export function zorgtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
     return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(u.plus(p))} per maand`, waarom: `${wie} Leidengeldwijzer heeft de toeslag uitgerekend ${met}. ${v.zin}` };
   }
   if (!z.ti) return { ...basis, kans: "misschien", waarom: z.geenBedrag };
-  const bedrag = maandbedragToeslag(zorgtoeslagBerekenen(l, z.ti, paar).div(12));
+  const t = toeslagPerMaand(l, zorgtoeslagBerekenen(l, z.ti, paar));
+  const bedrag = t.perMaand;
+  if (t.onderMinimum) return { ...basis, ...onderMinimum(l, "zorgtoeslag", basis) };
   if (bedrag.lte(0)) return { ...basis, kans: "nee", waarom: "Met dit inkomen krijgt u waarschijnlijk geen zorgtoeslag." };
   return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(bedrag)} per maand`, waarom: `Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. ${v.zin}` };
 }
@@ -110,7 +132,9 @@ export function kgb(c: Context, z: ToeslagContext): MogelijkeUitslag {
   const ti = c.apart ? z.eigen?.aanvrager : z.ti;
   if (!ti) return { ...basis, kans: "misschien", waarom: `${z.geenBedrag}${v.kans === "misschien" ? ` ${v.zin}` : ""}${kinderbijslagZin}` };
   const kinderen: Kind[] = invoer.kinderen.map((k) => ({ leeftijd: k.leeftijd }));
-  const bedrag = maandbedragToeslag(kindgebondenBudget(l, ti, kinderen, paar).div(12));
+  const t = toeslagPerMaand(l, kindgebondenBudget(l, ti, kinderen, paar));
+  const bedrag = t.perMaand;
+  if (t.onderMinimum) return { ...basis, ...onderMinimum(l, "toeslag", basis) };
   if (bedrag.lte(0)) return { ...basis, kans: "nee", waarom: "Met dit inkomen krijgt u waarschijnlijk geen kindgebonden budget." };
   return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(bedrag)} per maand`, waarom: `Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. ${v.zin}${kinderbijslagZin}` };
 }
@@ -150,7 +174,9 @@ export function huurtoeslag(c: Context, z: ToeslagContext): MogelijkeUitslag {
   if (!z.ti || invoer.kaleHuurPerMaand === undefined) return { ...basis, kans: "misschien", waarom: `${z.geenBedrag}${v.kans === "misschien" ? ` ${v.zin}` : ""}` };
   const personenAantal = personen.length + invoer.kinderen.length + (invoer.andereBewoners ? (invoer.andereBewonersAantal ?? 0) : 0);
   const r = huurtoeslagBerekenen(l, D(invoer.kaleHuurPerMaand), z.ti.plus(inkomenAnderen), personenAantal);
-  const bedrag = maandbedragToeslag(r.perMaand);
+  const t = toeslagPerMaand(l, r.perMaand.times(12));
+  const bedrag = t.perMaand;
+  if (t.onderMinimum) return { ...basis, ...onderMinimum(l, "huurtoeslag", basis) };
   if (bedrag.lte(0)) return { ...basis, kans: "nee", waarom: `Met deze huur en dit inkomen krijgt u waarschijnlijk geen huurtoeslag.${anderenZin}` };
   return { ...basis, kans: v.kans, bedrag: `ongeveer ${heel(bedrag)} per maand`, waarom: `Leidengeldwijzer heeft de toeslag uitgerekend met uw inkomen. ${v.zin}${anderenZin}` };
 }
@@ -201,7 +227,9 @@ export function kot(c: Context, z: ToeslagContext): MogelijkeUitslag {
   const ti = c.apart ? z.eigen?.aanvrager : z.ti;
   if (!ti) return { ...basis, kans: "misschien", waarom: `${z.geenBedrag}${eigenKind}` };
   const r = kinderopvangtoeslag(l, ti, opvang as Kind[]);
-  const bedrag = maandbedragToeslag(r.toeslagPerMaand);
+  const t = toeslagPerMaand(l, r.toeslagPerMaand.times(12));
+  const bedrag = t.perMaand;
+  if (t.onderMinimum) return { ...basis, ...onderMinimum(l, "kinderopvangtoeslag", basis) };
   if (bedrag.lte(0)) return { ...basis, kans: "nee", waarom: "Met dit inkomen krijgt u waarschijnlijk geen kinderopvangtoeslag." };
   const geschat = opvang.some((k) => k.opvang!.uurprijsGeschat);
   // Kosten en eigen bijdrage, zodat duidelijk is dat de toeslag niet alles vergoedt (art. 1.7 Wko). De eigen bijdrage is

@@ -16,6 +16,25 @@ export function maandbedragToeslag(perMaand: Bedrag): Bedrag {
   return max(NUL, perMaand.toDecimalPlaces(0, Decimal.ROUND_DOWN));
 }
 
+/**
+ * Art. 14 lid 4 en 5 Awir: het bedrag van de tegemoetkoming wordt rekenkundig afgerond op hele euro's, en een
+ * tegemoetkoming van minder dan € 24 wordt niet toegekend (awir.minimum_tegemoetkoming). Dit geldt per toeslag en per
+ * aanvrager (ook voor partners die geen toeslagpartners zijn), over het hele berekeningsjaar.
+ *
+ * Let op: de apps rekenen altijd met een heel jaar in dezelfde situatie. Komt er een berekening voor een deel van het
+ * jaar (bijvoorbeeld werk vanaf juli, of opvang voor enkele maanden), dan geldt de grens voor het totaal van dat jaar,
+ * niet per maand.
+ */
+export function toeslagPerMaand(l: Lezer, jaar: Bedrag): { perMaand: Bedrag; onderMinimum: boolean } {
+  const afgerond = jaar.toDecimalPlaces(0, Decimal.ROUND_HALF_UP);
+  // De parameter alleen als gebruikt noteren als de grens de uitkomst verandert.
+  if (afgerond.gt(0) && afgerond.lt(l.zonderNoteren(() => l.bedrag("awir.minimum_tegemoetkoming")))) {
+    l.bedrag("awir.minimum_tegemoetkoming");
+    return { perMaand: NUL, onderMinimum: true };
+  }
+  return { perMaand: maandbedragToeslag(jaar.div(12)), onderMinimum: false };
+}
+
 /** Toetsingsinkomen in hele euro's (de tabellen van Toeslagen gaan per hele euro). */
 function heleEuros(b: Bedrag): Bedrag {
   return b.toDecimalPlaces(0, Decimal.ROUND_DOWN);

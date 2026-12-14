@@ -1,0 +1,18 @@
+gebied: Algemene wet inkomensafhankelijke regelingen (vaste regels voor alle toeslagen)
+geldig_van: 2026-01-01
+geldig_tot: null
+parameters:
+  - id: awir.minimum_tegemoetkoming
+    omschrijving: Een toeslag van minder dan dit bedrag per jaar wordt niet toegekend. Eerst wordt het jaarbedrag rekenkundig afgerond op hele euro's (lid 4), daarna getoetst (lid 5). Vast bedrag, niet geïndexeerd.
+    eenheid: euro
+    waarde: { soort: bedrag, bedrag: "24" }
+    status: geverifieerd
+    bron:
+      titel: Algemene wet inkomensafhankelijke regelingen, art. 14
+      url: https://wetten.overheid.nl/BWBR0018472/2026-10-01
+      geraadpleegd_op: 2026-12-14
+    citaat:
+      kop: "Algemene wet inkomensafhankelijke regelingen, art. 14 lid 4 en 5"
+      tekst: "4 Het bedrag van de tegemoetkoming wordt rekenkundig afgerond op hele euro’s. 5 Een tegemoetkoming wordt niet toegekend indien deze minder dan € 24 zou bedragen."
+      versie: "geldend vanaf 1 oktober 2026; ongewijzigd in de toekomstige tekst vanaf 1 januari 2027 (beide geraadpleegd op 14 december 2026)"
+    notitie: "De grens geldt per tegemoetkoming over het hele berekeningsjaar. De apps rekenen altijd met een heel jaar in dezelfde situatie; bij een berekening voor een deel van het jaar telt het totaal van dat jaar."

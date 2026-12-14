@@ -10,7 +10,7 @@ import { Lezer, OntbrekendeParameter, standaardRegels, type RegelSet } from "./r
 import { nettoLoon, brutoUitNetto, brutoMaandUitNetto, stuksgewijs, progressief, benutteKorting, type LoonUitkomst } from "./modules/belasting.ts";
 import { bijstandsnorm, aanvulling, woonkorting } from "./modules/bijstand.ts";
 import { vrijlating } from "./modules/vrijlating.ts";
-import { zorgtoeslag, kindgebondenBudget, huurtoeslag, kinderopvangtoeslag, maandbedragToeslag } from "./modules/toeslagen.ts";
+import { zorgtoeslag, kindgebondenBudget, huurtoeslag, kinderopvangtoeslag, toeslagPerMaand } from "./modules/toeslagen.ts";
 import { regimeOp } from "./regimes.ts";
 import { CITATEN, naarCitaat, type Citaat } from "./citaten.ts";
 import type {
@@ -258,6 +258,16 @@ interface Kern {
 }
 
 const AFGEROND = "Afgerond naar beneden op hele euro's, zoals Dienst Toeslagen doet";
+
+/**
+ * Toeslag per maand na art. 14 lid 4 en 5 Awir (minder dan € 24 per jaar: niet uitbetaald), met een uitlegstap als
+ * de grens de uitkomst verandert.
+ */
+function toeslagMetMinimum(l: Lezer, jaar: Bedrag, stap: (tekst: string, bedrag?: Bedrag) => void): Bedrag {
+  const t = toeslagPerMaand(l, jaar);
+  if (t.onderMinimum) stap(`Minder dan ${euro(l.bedrag("awir.minimum_tegemoetkoming"), true)} per jaar: Dienst Toeslagen betaalt dit niet uit`, jaar);
+  return t.perMaand;
+}
 
 /** Vanaf 2027: een partner die geen toeslagpartner is (art. 3 Awir). Tot en met 2026 is iedere partner ook toeslagpartner. */
 function geenToeslagpartner(invoer: Pick<Invoer, "leefvorm" | "toeslagpartner" | "datum">): boolean {
@@ -553,7 +563,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     maakPost(regels, datum, "zorgtoeslag", apart ? "Zorgtoeslag voor u" : "Zorgtoeslag", "toeslag", ({ l, stap, aanname }) => {
       const ti = toetsingsinkomen(l, stap, aanname, apart ? "aanvrager" : "huishouden");
       const jaar = zorgtoeslag(l, ti, paar && !apart);
-      const maand = maandbedragToeslag(jaar.div(12));
+      const maand = toeslagMetMinimum(l, jaar, stap);
       stap(`Zorgtoeslag per maand. ${AFGEROND}`, maand);
       return maand;
     }),
@@ -563,7 +573,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
     posten.push(
       maakPost(regels, datum, "zorgtoeslag_partner", "Zorgtoeslag voor uw partner", "toeslag", ({ l, stap, aanname }) => {
         const ti = toetsingsinkomen(l, stap, aanname, "partner");
-        const maand = maandbedragToeslag(zorgtoeslag(l, ti, false).div(12));
+        const maand = toeslagMetMinimum(l, zorgtoeslag(l, ti, false), stap);
         stap(`Zorgtoeslag per maand. ${AFGEROND}`, maand);
         stap("Uw partner vraagt dit zelf aan.");
         return maand;
@@ -615,7 +625,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         if (!h.deelB.isZero()) stap("Deel B: het deel tot de aftoppingsgrens, 65% vergoed", h.deelB);
         if (!h.deelC.isZero()) stap("Deel C: het deel boven de aftoppingsgrens, 40% vergoed", h.deelC);
         if (!h.correctie.isZero()) stap("Min de correctie omdat het inkomen boven het minimum-inkomensijkpunt ligt", h.correctie);
-        const maand = maandbedragToeslag(h.perMaand);
+        const maand = toeslagMetMinimum(l, h.perMaand.times(12), stap);
         stap(`Huurtoeslag per maand. ${AFGEROND}`, maand);
         if (wonen.servicekostenPerMaand) aanname("Servicekosten tellen sinds 2026 niet meer mee voor de huurtoeslag.");
         return maand;
@@ -631,7 +641,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
         const ti = toetsingsinkomen(l, stap, aanname, apart ? "aanvrager" : "huishouden");
         const jaar = kindgebondenBudget(l, ti, invoer.kinderen, paar && !apart);
         if (apart) stap("Alleen de ouder met de kinderbijslag krijgt dit geld.");
-        const maand = maandbedragToeslag(jaar.div(12));
+        const maand = toeslagMetMinimum(l, jaar, stap);
         stap(`Kindgebonden budget per maand. ${AFGEROND}`, maand);
         stap("Het kindgebonden budget telt niet mee als inkomen voor de bijstand.");
         return maand;
@@ -669,7 +679,7 @@ function situatie(invoer: Invoer, regels: RegelSet, naam: "huidig" | "werk", wer
           stap(`${i === 0 ? "Eerste kind" : "Volgend kind"} (${k.leeftijd} jaar, ${k.uren} uur): ${k.percentage.times(100).toString().replace(".", ",")}% vergoed`, k.toeslag),
         );
         kostenPerMaand = r.kostenPerMaand;
-        const maand = maandbedragToeslag(r.toeslagPerMaand);
+        const maand = toeslagMetMinimum(l, r.toeslagPerMaand.times(12), stap);
         kotPerMaand = maand;
         stap(`Kinderopvangtoeslag per maand. ${AFGEROND}`, maand);
         aanname("De opvanguren zijn zoals u ze invulde, ook als u de urenschuif verplaatst.");

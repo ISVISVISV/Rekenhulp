@@ -144,6 +144,21 @@ export const PERSONEN: Persoon[] = [
     verwacht: [...proef("Zorgtoeslag", 129, 129), ...proef("Huurtoeslag", 476, 476), ...proef("Kindgebonden budget", 580, 580)],
   },
   { naam: "Joke: partneralimentatie, bij haar zus in huis", f: formulier({ geboren: "01-03-1974", heeftAnderInkomen: true, partneralimentatie: "350", woont: "kostgeld", kaleHuur: "250", kostendelers: "1", ...uurloon("14", "16") }) },
+  // Art. 14 lid 5 Awir: een toeslag van minder dan € 24 per jaar wordt niet toegekend. Met dit loon komt de zorgtoeslag
+  // op ongeveer € 10 per jaar uit; Dienst Toeslagen betaalt dan niets.
+  {
+    naam: "Thijs: alleenstaand, voltijd, zorgtoeslag net onder € 24 per jaar",
+    f: formulier({ geboren: "01-03-1991", ...huur("650"), per: "maand", loon: "3160", uren: "40" }),
+    verwacht: [
+      {
+        onderdeel: "Zorgtoeslag",
+        situatie: "met_werk",
+        waarde: 0,
+        bron: { titel: "Algemene wet inkomensafhankelijke regelingen, art. 14 lid 5, en Toeslagenkaart 2026 (maximaal inkomen € 40.857)", url: "https://wetten.overheid.nl/BWBR0018472/2026-10-01", datum: "2026-12-14" },
+        toelichting: "Toetsingsinkomen ongeveer € 40.954, boven het maximum van € 40.857 op de Toeslagenkaart 2026.",
+      },
+    ],
+  },
   { naam: "Lars: 25, woont bij zijn vader, voltijd", f: formulier({ geboren: "01-03-2001", woont: "kostgeld", kaleHuur: "200", kostendelers: "1", per: "maand", loon: "2400", uren: "40" }) },
   {
     naam: "Ahmed en Leila: stel, kinderen van 4 en 19, Leila werkt kort",

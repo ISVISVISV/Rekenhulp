@@ -48,7 +48,7 @@ wetten:
     raakt: [ib.]
   - id: BWBR0018472
     naam: Algemene wet inkomensafhankelijke regelingen
-    raakt: [zt., ht., kgb., kot., toeslagen.]
+    raakt: [zt., ht., kgb., kot., toeslagen., awir.]
   - id: BWBR0002221
     naam: Algemene Ouderdomswet
     raakt: [aow.]
@@ -217,7 +217,7 @@ kalender:
       - { ingang: "01-01", verwacht_vanaf: "12-01", te_laat_na: "02-15" }
   - naam: Vaste wetsregels
     ritme: wet
-    raakt: [pw.kostendeler., pw.bijverdien., pw.overgang_n., pw.vakantietoeslag, aow.leeftijd., wml.]
+    raakt: [pw.kostendeler., pw.bijverdien., pw.overgang_n., pw.vakantietoeslag, aow.leeftijd., wml., awir.]
     waar: wetten.overheid.nl (zie wetten); de AOW-leeftijd ook op svb.nl
     bestand: "`landelijk/wml/`, `aow/2026.yaml` (leeftijd) en de vaste regels in `participatiewet/`"
 

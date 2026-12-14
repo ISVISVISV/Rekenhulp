@@ -51,6 +51,7 @@ Alleen officiële bronnen tellen: wetten.overheid.nl, officielebekendmakingen.nl
 | Studiefinanciering | geverifieerd | ontbrekend |
 | Zorgverzekeringswet | geverifieerd | geverifieerd |
 | Toeslagen: vermogen | geverifieerd | – |
+| Toeslagen: minimum € 24 per jaar | geverifieerd | – |
 | Leidse regelingen | geverifieerd | – |
 
 <!-- statustabel:eind -->
@@ -69,6 +70,7 @@ Bij de vrijlating, de gebruikte regels en elke melding toont de app de naam van 
 De engine rekent met `decimal.js` en rondt niet tussentijds af, met deze uitzondering:
 
 - **Toeslagen per maand**: naar beneden afgerond op hele euro's. Dit staat in alle vier de brochures "Berekening … 2026" van Dienst Toeslagen ("Bedrag afronden naar beneden op hele euro's"; rekenvoorbeelden zorgtoeslag € 129,20 → € 129, huurtoeslag € 492,03 → € 492).
+- **Toeslag van minder dan € 24 per jaar**: niet uitbetaald. Art. 14 lid 4 Awir: "Het bedrag van de tegemoetkoming wordt rekenkundig afgerond op hele euro’s." Lid 5: "Een tegemoetkoming wordt niet toegekend indien deze minder dan € 24 zou bedragen." Eerst wordt het jaarbedrag afgerond, daarna getoetst (€ 23,50 wordt € 24 en wordt dus uitbetaald). De grens geldt per toeslag en per aanvrager; partners die geen toeslagpartners zijn, worden ieder apart getoetst. Getoetst tegen de Toeslagenkaart 2026: het maximale inkomen voor zorgtoeslag (€ 40.857 alleen, € 51.142 met toeslagpartner) is precies het hoogste inkomen waarbij de afgeronde toeslag nog € 24 is (`awir-minimum.test.ts`). Parameter `awir.minimum_tegemoetkoming` (vaste wetsregel). **Let op:** de apps rekenen altijd met een heel jaar in dezelfde situatie. Komt er ooit een berekening voor een deel van het jaar (werk vanaf juli, opvang voor enkele maanden), dan geldt de grens voor het totaal van dat jaar, niet per maand.
 - **Toetsingsinkomen voor de kinderopvangtoeslagtabel**: in hele euro's, omdat de tabel per hele euro loopt (van € 24.150 tot € 25.756).
 - **Weergave op de uitkomst**: elke rij van de tabel wordt op hele euro's afgerond. Totalen, "U houdt over", de kop, "Zonder vrijlating" en "De eerste 12 maanden samen" rekenen met die afgeronde rijen, zodat elk bedrag op de pagina na te rekenen is met de tabel.
 - Bijstand en netto loon: geen tussentijdse afronding gevonden in de wet; afronding alleen bij weergave. De werkgever gebruikt loonheffingstabellen, die zelf afronden; daardoor kan de loonstrook een paar euro afwijken.

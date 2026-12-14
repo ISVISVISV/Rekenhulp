@@ -156,6 +156,7 @@ const ONDERWERPEN: [string, string][] = [
   ["wsf.", "Studiefinanciering"],
   ["zvw.", "Zorgverzekeringswet"],
   ["toeslagen.", "Toeslagen: vermogen"],
+  ["awir.", "Toeslagen: minimum € 24 per jaar"],
   ["leiden.", "Leidse regelingen"],
 ];
 
